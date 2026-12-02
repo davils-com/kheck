@@ -1,0 +1,284 @@
+// Klib ABI Dump
+// Targets: [wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.davils:kheck-katalog>
+final enum class com.davils.kheck.katalog.rotation/RotationInterval : kotlin/Enum<com.davils.kheck.katalog.rotation/RotationInterval> { // com.davils.kheck.katalog.rotation/RotationInterval|null[0]
+    enum entry Daily // com.davils.kheck.katalog.rotation/RotationInterval.Daily|null[0]
+    enum entry Hourly // com.davils.kheck.katalog.rotation/RotationInterval.Hourly|null[0]
+
+    final val entries // com.davils.kheck.katalog.rotation/RotationInterval.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.davils.kheck.katalog.rotation/RotationInterval> // com.davils.kheck.katalog.rotation/RotationInterval.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.davils.kheck.katalog.rotation/RotationInterval // com.davils.kheck.katalog.rotation/RotationInterval.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.davils.kheck.katalog.rotation/RotationInterval> // com.davils.kheck.katalog.rotation/RotationInterval.values|values#static(){}[0]
+}
+
+final enum class com.davils.kheck.katalog/LockMode : kotlin/Enum<com.davils.kheck.katalog/LockMode> { // com.davils.kheck.katalog/LockMode|null[0]
+    enum entry Exclusive // com.davils.kheck.katalog/LockMode.Exclusive|null[0]
+    enum entry None // com.davils.kheck.katalog/LockMode.None|null[0]
+
+    final val entries // com.davils.kheck.katalog/LockMode.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.davils.kheck.katalog/LockMode> // com.davils.kheck.katalog/LockMode.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.davils.kheck.katalog/LockMode // com.davils.kheck.katalog/LockMode.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.davils.kheck.katalog/LockMode> // com.davils.kheck.katalog/LockMode.values|values#static(){}[0]
+}
+
+sealed interface com.davils.kheck.katalog/Durability { // com.davils.kheck.katalog/Durability|null[0]
+    final class Interval : com.davils.kheck.katalog/Durability { // com.davils.kheck.katalog/Durability.Interval|null[0]
+        constructor <init>(kotlin.time/Duration) // com.davils.kheck.katalog/Durability.Interval.<init>|<init>(kotlin.time.Duration){}[0]
+
+        final val interval // com.davils.kheck.katalog/Durability.Interval.interval|{}interval[0]
+            final fun <get-interval>(): kotlin.time/Duration // com.davils.kheck.katalog/Durability.Interval.interval.<get-interval>|<get-interval>(){}[0]
+
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kheck.katalog/Durability.Interval.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.davils.kheck.katalog/Durability.Interval.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.davils.kheck.katalog/Durability.Interval.toString|toString(){}[0]
+    }
+
+    final object EachBatch : com.davils.kheck.katalog/Durability { // com.davils.kheck.katalog/Durability.EachBatch|null[0]
+        final fun toString(): kotlin/String // com.davils.kheck.katalog/Durability.EachBatch.toString|toString(){}[0]
+    }
+
+    final object OnClose : com.davils.kheck.katalog/Durability { // com.davils.kheck.katalog/Durability.OnClose|null[0]
+        final fun toString(): kotlin/String // com.davils.kheck.katalog/Durability.OnClose.toString|toString(){}[0]
+    }
+}
+
+sealed interface com.davils.kheck.katalog/LogCompression { // com.davils.kheck.katalog/LogCompression|null[0]
+    final class Gzip : com.davils.kheck.katalog/LogCompression { // com.davils.kheck.katalog/LogCompression.Gzip|null[0]
+        constructor <init>(kotlin/Int = ...) // com.davils.kheck.katalog/LogCompression.Gzip.<init>|<init>(kotlin.Int){}[0]
+
+        final val level // com.davils.kheck.katalog/LogCompression.Gzip.level|{}level[0]
+            final fun <get-level>(): kotlin/Int // com.davils.kheck.katalog/LogCompression.Gzip.level.<get-level>|<get-level>(){}[0]
+
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kheck.katalog/LogCompression.Gzip.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.davils.kheck.katalog/LogCompression.Gzip.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.davils.kheck.katalog/LogCompression.Gzip.toString|toString(){}[0]
+
+        final object Companion { // com.davils.kheck.katalog/LogCompression.Gzip.Companion|null[0]
+            final const val DEFAULT_LEVEL // com.davils.kheck.katalog/LogCompression.Gzip.Companion.DEFAULT_LEVEL|{}DEFAULT_LEVEL[0]
+                final fun <get-DEFAULT_LEVEL>(): kotlin/Int // com.davils.kheck.katalog/LogCompression.Gzip.Companion.DEFAULT_LEVEL.<get-DEFAULT_LEVEL>|<get-DEFAULT_LEVEL>(){}[0]
+            final const val MAX_LEVEL // com.davils.kheck.katalog/LogCompression.Gzip.Companion.MAX_LEVEL|{}MAX_LEVEL[0]
+                final fun <get-MAX_LEVEL>(): kotlin/Int // com.davils.kheck.katalog/LogCompression.Gzip.Companion.MAX_LEVEL.<get-MAX_LEVEL>|<get-MAX_LEVEL>(){}[0]
+            final const val MIN_LEVEL // com.davils.kheck.katalog/LogCompression.Gzip.Companion.MIN_LEVEL|{}MIN_LEVEL[0]
+                final fun <get-MIN_LEVEL>(): kotlin/Int // com.davils.kheck.katalog/LogCompression.Gzip.Companion.MIN_LEVEL.<get-MIN_LEVEL>|<get-MIN_LEVEL>(){}[0]
+        }
+    }
+
+    final object None : com.davils.kheck.katalog/LogCompression { // com.davils.kheck.katalog/LogCompression.None|null[0]
+        final fun toString(): kotlin/String // com.davils.kheck.katalog/LogCompression.None.toString|toString(){}[0]
+    }
+}
+
+sealed interface com.davils.kheck.katalog/LogVerification { // com.davils.kheck.katalog/LogVerification|null[0]
+    final class Unchecked : com.davils.kheck.katalog/LogVerification { // com.davils.kheck.katalog/LogVerification.Unchecked|null[0]
+        constructor <init>(com.davils.katalog.core.path/Path, kotlin/Long) // com.davils.kheck.katalog/LogVerification.Unchecked.<init>|<init>(com.davils.katalog.core.path.Path;kotlin.Long){}[0]
+
+        final val maxSize // com.davils.kheck.katalog/LogVerification.Unchecked.maxSize|{}maxSize[0]
+            final fun <get-maxSize>(): kotlin/Long // com.davils.kheck.katalog/LogVerification.Unchecked.maxSize.<get-maxSize>|<get-maxSize>(){}[0]
+        final val path // com.davils.kheck.katalog/LogVerification.Unchecked.path|{}path[0]
+            final fun <get-path>(): com.davils.katalog.core.path/Path // com.davils.kheck.katalog/LogVerification.Unchecked.path.<get-path>|<get-path>(){}[0]
+
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kheck.katalog/LogVerification.Unchecked.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.davils.kheck.katalog/LogVerification.Unchecked.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.davils.kheck.katalog/LogVerification.Unchecked.toString|toString(){}[0]
+    }
+
+    final class Unreadable : com.davils.kheck.katalog/LogVerification { // com.davils.kheck.katalog/LogVerification.Unreadable|null[0]
+        constructor <init>(com.davils.katalog.core.path/Path, com.davils.katalog.core.file/FileFailure) // com.davils.kheck.katalog/LogVerification.Unreadable.<init>|<init>(com.davils.katalog.core.path.Path;com.davils.katalog.core.file.FileFailure){}[0]
+
+        final val failure // com.davils.kheck.katalog/LogVerification.Unreadable.failure|{}failure[0]
+            final fun <get-failure>(): com.davils.katalog.core.file/FileFailure // com.davils.kheck.katalog/LogVerification.Unreadable.failure.<get-failure>|<get-failure>(){}[0]
+        final val path // com.davils.kheck.katalog/LogVerification.Unreadable.path|{}path[0]
+            final fun <get-path>(): com.davils.katalog.core.path/Path // com.davils.kheck.katalog/LogVerification.Unreadable.path.<get-path>|<get-path>(){}[0]
+
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kheck.katalog/LogVerification.Unreadable.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.davils.kheck.katalog/LogVerification.Unreadable.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.davils.kheck.katalog/LogVerification.Unreadable.toString|toString(){}[0]
+    }
+
+    final class Verified : com.davils.kheck.katalog/LogVerification { // com.davils.kheck.katalog/LogVerification.Verified|null[0]
+        constructor <init>(com.davils.kheck.core.integrity/IntegrityReport) // com.davils.kheck.katalog/LogVerification.Verified.<init>|<init>(com.davils.kheck.core.integrity.IntegrityReport){}[0]
+
+        final val report // com.davils.kheck.katalog/LogVerification.Verified.report|{}report[0]
+            final fun <get-report>(): com.davils.kheck.core.integrity/IntegrityReport // com.davils.kheck.katalog/LogVerification.Verified.report.<get-report>|<get-report>(){}[0]
+
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kheck.katalog/LogVerification.Verified.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.davils.kheck.katalog/LogVerification.Verified.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.davils.kheck.katalog/LogVerification.Verified.toString|toString(){}[0]
+    }
+}
+
+final class com.davils.kheck.katalog.retention/RetentionBuilder : com.davils.kore.core.dsl/ValidatingBuilder<com.davils.kheck.katalog.retention/RetentionConfiguration> { // com.davils.kheck.katalog.retention/RetentionBuilder|null[0]
+    final var maxAge // com.davils.kheck.katalog.retention/RetentionBuilder.maxAge|{}maxAge[0]
+        final fun <get-maxAge>(): kotlin.time/Duration? // com.davils.kheck.katalog.retention/RetentionBuilder.maxAge.<get-maxAge>|<get-maxAge>(){}[0]
+        final fun <set-maxAge>(kotlin.time/Duration?) // com.davils.kheck.katalog.retention/RetentionBuilder.maxAge.<set-maxAge>|<set-maxAge>(kotlin.time.Duration?){}[0]
+    final var maxFiles // com.davils.kheck.katalog.retention/RetentionBuilder.maxFiles|{}maxFiles[0]
+        final fun <get-maxFiles>(): kotlin/Int? // com.davils.kheck.katalog.retention/RetentionBuilder.maxFiles.<get-maxFiles>|<get-maxFiles>(){}[0]
+        final fun <set-maxFiles>(kotlin/Int?) // com.davils.kheck.katalog.retention/RetentionBuilder.maxFiles.<set-maxFiles>|<set-maxFiles>(kotlin.Int?){}[0]
+    final var maxTotalSize // com.davils.kheck.katalog.retention/RetentionBuilder.maxTotalSize|{}maxTotalSize[0]
+        final fun <get-maxTotalSize>(): com.davils.kore.core.size/DataSize? // com.davils.kheck.katalog.retention/RetentionBuilder.maxTotalSize.<get-maxTotalSize>|<get-maxTotalSize>(){}[0]
+        final fun <set-maxTotalSize>(com.davils.kore.core.size/DataSize?) // com.davils.kheck.katalog.retention/RetentionBuilder.maxTotalSize.<set-maxTotalSize>|<set-maxTotalSize>(com.davils.kore.core.size.DataSize?){}[0]
+
+    final object Companion { // com.davils.kheck.katalog.retention/RetentionBuilder.Companion|null[0]
+        final const val DEFAULT_MAX_FILES // com.davils.kheck.katalog.retention/RetentionBuilder.Companion.DEFAULT_MAX_FILES|{}DEFAULT_MAX_FILES[0]
+            final fun <get-DEFAULT_MAX_FILES>(): kotlin/Int // com.davils.kheck.katalog.retention/RetentionBuilder.Companion.DEFAULT_MAX_FILES.<get-DEFAULT_MAX_FILES>|<get-DEFAULT_MAX_FILES>(){}[0]
+
+        final val DEFAULT_MAX_AGE // com.davils.kheck.katalog.retention/RetentionBuilder.Companion.DEFAULT_MAX_AGE|{}DEFAULT_MAX_AGE[0]
+            final fun <get-DEFAULT_MAX_AGE>(): kotlin.time/Duration // com.davils.kheck.katalog.retention/RetentionBuilder.Companion.DEFAULT_MAX_AGE.<get-DEFAULT_MAX_AGE>|<get-DEFAULT_MAX_AGE>(){}[0]
+    }
+}
+
+final class com.davils.kheck.katalog.retention/RetentionConfiguration : com.davils.kore.core.validation/Validatable { // com.davils.kheck.katalog.retention/RetentionConfiguration|null[0]
+    final val maxAge // com.davils.kheck.katalog.retention/RetentionConfiguration.maxAge|{}maxAge[0]
+        final fun <get-maxAge>(): kotlin.time/Duration? // com.davils.kheck.katalog.retention/RetentionConfiguration.maxAge.<get-maxAge>|<get-maxAge>(){}[0]
+    final val maxFiles // com.davils.kheck.katalog.retention/RetentionConfiguration.maxFiles|{}maxFiles[0]
+        final fun <get-maxFiles>(): kotlin/Int? // com.davils.kheck.katalog.retention/RetentionConfiguration.maxFiles.<get-maxFiles>|<get-maxFiles>(){}[0]
+    final val maxTotalSize // com.davils.kheck.katalog.retention/RetentionConfiguration.maxTotalSize|{}maxTotalSize[0]
+        final fun <get-maxTotalSize>(): com.davils.kore.core.size/DataSize? // com.davils.kheck.katalog.retention/RetentionConfiguration.maxTotalSize.<get-maxTotalSize>|<get-maxTotalSize>(){}[0]
+
+    final fun (com.davils.kore.core.validation/ValidationScope).validate() // com.davils.kheck.katalog.retention/RetentionConfiguration.validate|validate@com.davils.kore.core.validation.ValidationScope(){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kheck.katalog.retention/RetentionConfiguration.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.kheck.katalog.retention/RetentionConfiguration.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.kheck.katalog.retention/RetentionConfiguration.toString|toString(){}[0]
+}
+
+final class com.davils.kheck.katalog.rotation/RotationBuilder : com.davils.kore.core.dsl/ValidatingBuilder<com.davils.kheck.katalog.rotation/RotationConfiguration> { // com.davils.kheck.katalog.rotation/RotationBuilder|null[0]
+    final var interval // com.davils.kheck.katalog.rotation/RotationBuilder.interval|{}interval[0]
+        final fun <get-interval>(): com.davils.kheck.katalog.rotation/RotationInterval? // com.davils.kheck.katalog.rotation/RotationBuilder.interval.<get-interval>|<get-interval>(){}[0]
+        final fun <set-interval>(com.davils.kheck.katalog.rotation/RotationInterval?) // com.davils.kheck.katalog.rotation/RotationBuilder.interval.<set-interval>|<set-interval>(com.davils.kheck.katalog.rotation.RotationInterval?){}[0]
+    final var isRotatedOnStart // com.davils.kheck.katalog.rotation/RotationBuilder.isRotatedOnStart|{}isRotatedOnStart[0]
+        final fun <get-isRotatedOnStart>(): kotlin/Boolean // com.davils.kheck.katalog.rotation/RotationBuilder.isRotatedOnStart.<get-isRotatedOnStart>|<get-isRotatedOnStart>(){}[0]
+        final fun <set-isRotatedOnStart>(kotlin/Boolean) // com.davils.kheck.katalog.rotation/RotationBuilder.isRotatedOnStart.<set-isRotatedOnStart>|<set-isRotatedOnStart>(kotlin.Boolean){}[0]
+    final var maxSize // com.davils.kheck.katalog.rotation/RotationBuilder.maxSize|{}maxSize[0]
+        final fun <get-maxSize>(): com.davils.kore.core.size/DataSize? // com.davils.kheck.katalog.rotation/RotationBuilder.maxSize.<get-maxSize>|<get-maxSize>(){}[0]
+        final fun <set-maxSize>(com.davils.kore.core.size/DataSize?) // com.davils.kheck.katalog.rotation/RotationBuilder.maxSize.<set-maxSize>|<set-maxSize>(com.davils.kore.core.size.DataSize?){}[0]
+    final var zone // com.davils.kheck.katalog.rotation/RotationBuilder.zone|{}zone[0]
+        final fun <get-zone>(): kotlinx.datetime/TimeZone // com.davils.kheck.katalog.rotation/RotationBuilder.zone.<get-zone>|<get-zone>(){}[0]
+        final fun <set-zone>(kotlinx.datetime/TimeZone) // com.davils.kheck.katalog.rotation/RotationBuilder.zone.<set-zone>|<set-zone>(kotlinx.datetime.TimeZone){}[0]
+
+    final object Companion { // com.davils.kheck.katalog.rotation/RotationBuilder.Companion|null[0]
+        final val DEFAULT_MAX_SIZE // com.davils.kheck.katalog.rotation/RotationBuilder.Companion.DEFAULT_MAX_SIZE|{}DEFAULT_MAX_SIZE[0]
+            final fun <get-DEFAULT_MAX_SIZE>(): com.davils.kore.core.size/DataSize // com.davils.kheck.katalog.rotation/RotationBuilder.Companion.DEFAULT_MAX_SIZE.<get-DEFAULT_MAX_SIZE>|<get-DEFAULT_MAX_SIZE>(){}[0]
+    }
+}
+
+final class com.davils.kheck.katalog.rotation/RotationConfiguration : com.davils.kore.core.validation/Validatable { // com.davils.kheck.katalog.rotation/RotationConfiguration|null[0]
+    final val interval // com.davils.kheck.katalog.rotation/RotationConfiguration.interval|{}interval[0]
+        final fun <get-interval>(): com.davils.kheck.katalog.rotation/RotationInterval? // com.davils.kheck.katalog.rotation/RotationConfiguration.interval.<get-interval>|<get-interval>(){}[0]
+    final val isRotatedOnStart // com.davils.kheck.katalog.rotation/RotationConfiguration.isRotatedOnStart|{}isRotatedOnStart[0]
+        final fun <get-isRotatedOnStart>(): kotlin/Boolean // com.davils.kheck.katalog.rotation/RotationConfiguration.isRotatedOnStart.<get-isRotatedOnStart>|<get-isRotatedOnStart>(){}[0]
+    final val maxSize // com.davils.kheck.katalog.rotation/RotationConfiguration.maxSize|{}maxSize[0]
+        final fun <get-maxSize>(): com.davils.kore.core.size/DataSize? // com.davils.kheck.katalog.rotation/RotationConfiguration.maxSize.<get-maxSize>|<get-maxSize>(){}[0]
+    final val zone // com.davils.kheck.katalog.rotation/RotationConfiguration.zone|{}zone[0]
+        final fun <get-zone>(): kotlinx.datetime/TimeZone // com.davils.kheck.katalog.rotation/RotationConfiguration.zone.<get-zone>|<get-zone>(){}[0]
+
+    final fun (com.davils.kore.core.validation/ValidationScope).validate() // com.davils.kheck.katalog.rotation/RotationConfiguration.validate|validate@com.davils.kore.core.validation.ValidationScope(){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kheck.katalog.rotation/RotationConfiguration.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.kheck.katalog.rotation/RotationConfiguration.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.kheck.katalog.rotation/RotationConfiguration.toString|toString(){}[0]
+
+    final object Companion { // com.davils.kheck.katalog.rotation/RotationConfiguration.Companion|null[0]
+        final val MIN_SIZE // com.davils.kheck.katalog.rotation/RotationConfiguration.Companion.MIN_SIZE|{}MIN_SIZE[0]
+            final fun <get-MIN_SIZE>(): com.davils.kore.core.size/DataSize // com.davils.kheck.katalog.rotation/RotationConfiguration.Companion.MIN_SIZE.<get-MIN_SIZE>|<get-MIN_SIZE>(){}[0]
+    }
+}
+
+final class com.davils.kheck.katalog/FileSinkBuilder : com.davils.kheck.core.sink/LogSinkBuilder<com.davils.kheck.katalog/FileSinkConfiguration> { // com.davils.kheck.katalog/FileSinkBuilder|null[0]
+    final var clock // com.davils.kheck.katalog/FileSinkBuilder.clock|{}clock[0]
+        final fun <get-clock>(): kotlin.time/Clock // com.davils.kheck.katalog/FileSinkBuilder.clock.<get-clock>|<get-clock>(){}[0]
+        final fun <set-clock>(kotlin.time/Clock) // com.davils.kheck.katalog/FileSinkBuilder.clock.<set-clock>|<set-clock>(kotlin.time.Clock){}[0]
+    final var compression // com.davils.kheck.katalog/FileSinkBuilder.compression|{}compression[0]
+        final fun <get-compression>(): com.davils.kheck.katalog/LogCompression // com.davils.kheck.katalog/FileSinkBuilder.compression.<get-compression>|<get-compression>(){}[0]
+        final fun <set-compression>(com.davils.kheck.katalog/LogCompression) // com.davils.kheck.katalog/FileSinkBuilder.compression.<set-compression>|<set-compression>(com.davils.kheck.katalog.LogCompression){}[0]
+    final var durability // com.davils.kheck.katalog/FileSinkBuilder.durability|{}durability[0]
+        final fun <get-durability>(): com.davils.kheck.katalog/Durability // com.davils.kheck.katalog/FileSinkBuilder.durability.<get-durability>|<get-durability>(){}[0]
+        final fun <set-durability>(com.davils.kheck.katalog/Durability) // com.davils.kheck.katalog/FileSinkBuilder.durability.<set-durability>|<set-durability>(com.davils.kheck.katalog.Durability){}[0]
+    final var lock // com.davils.kheck.katalog/FileSinkBuilder.lock|{}lock[0]
+        final fun <get-lock>(): com.davils.kheck.katalog/LockMode // com.davils.kheck.katalog/FileSinkBuilder.lock.<get-lock>|<get-lock>(){}[0]
+        final fun <set-lock>(com.davils.kheck.katalog/LockMode) // com.davils.kheck.katalog/FileSinkBuilder.lock.<set-lock>|<set-lock>(com.davils.kheck.katalog.LockMode){}[0]
+    final var lockTimeout // com.davils.kheck.katalog/FileSinkBuilder.lockTimeout|{}lockTimeout[0]
+        final fun <get-lockTimeout>(): kotlin.time/Duration // com.davils.kheck.katalog/FileSinkBuilder.lockTimeout.<get-lockTimeout>|<get-lockTimeout>(){}[0]
+        final fun <set-lockTimeout>(kotlin.time/Duration) // com.davils.kheck.katalog/FileSinkBuilder.lockTimeout.<set-lockTimeout>|<set-lockTimeout>(kotlin.time.Duration){}[0]
+    final var maxWrite // com.davils.kheck.katalog/FileSinkBuilder.maxWrite|{}maxWrite[0]
+        final fun <get-maxWrite>(): com.davils.kore.core.size/DataSize // com.davils.kheck.katalog/FileSinkBuilder.maxWrite.<get-maxWrite>|<get-maxWrite>(){}[0]
+        final fun <set-maxWrite>(com.davils.kore.core.size/DataSize) // com.davils.kheck.katalog/FileSinkBuilder.maxWrite.<set-maxWrite>|<set-maxWrite>(com.davils.kore.core.size.DataSize){}[0]
+
+    final fun retention(kotlin/Function1<com.davils.kheck.katalog.retention/RetentionBuilder, kotlin/Unit>) // com.davils.kheck.katalog/FileSinkBuilder.retention|retention(kotlin.Function1<com.davils.kheck.katalog.retention.RetentionBuilder,kotlin.Unit>){}[0]
+    final fun rotation(kotlin/Function1<com.davils.kheck.katalog.rotation/RotationBuilder, kotlin/Unit>) // com.davils.kheck.katalog/FileSinkBuilder.rotation|rotation(kotlin.Function1<com.davils.kheck.katalog.rotation.RotationBuilder,kotlin.Unit>){}[0]
+
+    final object Companion { // com.davils.kheck.katalog/FileSinkBuilder.Companion|null[0]
+        final val DEFAULT_LOCK_TIMEOUT // com.davils.kheck.katalog/FileSinkBuilder.Companion.DEFAULT_LOCK_TIMEOUT|{}DEFAULT_LOCK_TIMEOUT[0]
+            final fun <get-DEFAULT_LOCK_TIMEOUT>(): kotlin.time/Duration // com.davils.kheck.katalog/FileSinkBuilder.Companion.DEFAULT_LOCK_TIMEOUT.<get-DEFAULT_LOCK_TIMEOUT>|<get-DEFAULT_LOCK_TIMEOUT>(){}[0]
+        final val DEFAULT_MAX_WRITE // com.davils.kheck.katalog/FileSinkBuilder.Companion.DEFAULT_MAX_WRITE|{}DEFAULT_MAX_WRITE[0]
+            final fun <get-DEFAULT_MAX_WRITE>(): com.davils.kore.core.size/DataSize // com.davils.kheck.katalog/FileSinkBuilder.Companion.DEFAULT_MAX_WRITE.<get-DEFAULT_MAX_WRITE>|<get-DEFAULT_MAX_WRITE>(){}[0]
+    }
+}
+
+final class com.davils.kheck.katalog/FileSinkConfiguration : com.davils.kheck.core.sink/LogSinkConfiguration { // com.davils.kheck.katalog/FileSinkConfiguration|null[0]
+    final val clock // com.davils.kheck.katalog/FileSinkConfiguration.clock|{}clock[0]
+        final fun <get-clock>(): kotlin.time/Clock // com.davils.kheck.katalog/FileSinkConfiguration.clock.<get-clock>|<get-clock>(){}[0]
+    final val compression // com.davils.kheck.katalog/FileSinkConfiguration.compression|{}compression[0]
+        final fun <get-compression>(): com.davils.kheck.katalog/LogCompression // com.davils.kheck.katalog/FileSinkConfiguration.compression.<get-compression>|<get-compression>(){}[0]
+    final val durability // com.davils.kheck.katalog/FileSinkConfiguration.durability|{}durability[0]
+        final fun <get-durability>(): com.davils.kheck.katalog/Durability // com.davils.kheck.katalog/FileSinkConfiguration.durability.<get-durability>|<get-durability>(){}[0]
+    final val fileSystem // com.davils.kheck.katalog/FileSinkConfiguration.fileSystem|{}fileSystem[0]
+        final fun <get-fileSystem>(): com.davils.katalog.core/FileSystem // com.davils.kheck.katalog/FileSinkConfiguration.fileSystem.<get-fileSystem>|<get-fileSystem>(){}[0]
+    final val lock // com.davils.kheck.katalog/FileSinkConfiguration.lock|{}lock[0]
+        final fun <get-lock>(): com.davils.kheck.katalog/LockMode // com.davils.kheck.katalog/FileSinkConfiguration.lock.<get-lock>|<get-lock>(){}[0]
+    final val lockTimeout // com.davils.kheck.katalog/FileSinkConfiguration.lockTimeout|{}lockTimeout[0]
+        final fun <get-lockTimeout>(): kotlin.time/Duration // com.davils.kheck.katalog/FileSinkConfiguration.lockTimeout.<get-lockTimeout>|<get-lockTimeout>(){}[0]
+    final val maxWrite // com.davils.kheck.katalog/FileSinkConfiguration.maxWrite|{}maxWrite[0]
+        final fun <get-maxWrite>(): com.davils.kore.core.size/DataSize // com.davils.kheck.katalog/FileSinkConfiguration.maxWrite.<get-maxWrite>|<get-maxWrite>(){}[0]
+    final val options // com.davils.kheck.katalog/FileSinkConfiguration.options|{}options[0]
+        final fun <get-options>(): com.davils.kheck.core.sink/LogSinkOptions // com.davils.kheck.katalog/FileSinkConfiguration.options.<get-options>|<get-options>(){}[0]
+    final val path // com.davils.kheck.katalog/FileSinkConfiguration.path|{}path[0]
+        final fun <get-path>(): com.davils.katalog.core.path/Path // com.davils.kheck.katalog/FileSinkConfiguration.path.<get-path>|<get-path>(){}[0]
+    final val retention // com.davils.kheck.katalog/FileSinkConfiguration.retention|{}retention[0]
+        final fun <get-retention>(): com.davils.kheck.katalog.retention/RetentionConfiguration // com.davils.kheck.katalog/FileSinkConfiguration.retention.<get-retention>|<get-retention>(){}[0]
+    final val rotation // com.davils.kheck.katalog/FileSinkConfiguration.rotation|{}rotation[0]
+        final fun <get-rotation>(): com.davils.kheck.katalog.rotation/RotationConfiguration // com.davils.kheck.katalog/FileSinkConfiguration.rotation.<get-rotation>|<get-rotation>(){}[0]
+
+    final fun (com.davils.kore.core.validation/ValidationScope).validate() // com.davils.kheck.katalog/FileSinkConfiguration.validate|validate@com.davils.kore.core.validation.ValidationScope(){}[0]
+    final fun toString(): kotlin/String // com.davils.kheck.katalog/FileSinkConfiguration.toString|toString(){}[0]
+
+    final object Companion { // com.davils.kheck.katalog/FileSinkConfiguration.Companion|null[0]
+        final val MAX_WRITE // com.davils.kheck.katalog/FileSinkConfiguration.Companion.MAX_WRITE|{}MAX_WRITE[0]
+            final fun <get-MAX_WRITE>(): com.davils.kore.core.size/DataSize // com.davils.kheck.katalog/FileSinkConfiguration.Companion.MAX_WRITE.<get-MAX_WRITE>|<get-MAX_WRITE>(){}[0]
+    }
+}
+
+final object com.davils.kheck.katalog/FileSinkViolationCodes { // com.davils.kheck.katalog/FileSinkViolationCodes|null[0]
+    final val FILE_SIZE_LIMIT // com.davils.kheck.katalog/FileSinkViolationCodes.FILE_SIZE_LIMIT|{}FILE_SIZE_LIMIT[0]
+        final fun <get-FILE_SIZE_LIMIT>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.kheck.katalog/FileSinkViolationCodes.FILE_SIZE_LIMIT.<get-FILE_SIZE_LIMIT>|<get-FILE_SIZE_LIMIT>(){}[0]
+    final val INVALID_COMPRESSION // com.davils.kheck.katalog/FileSinkViolationCodes.INVALID_COMPRESSION|{}INVALID_COMPRESSION[0]
+        final fun <get-INVALID_COMPRESSION>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.kheck.katalog/FileSinkViolationCodes.INVALID_COMPRESSION.<get-INVALID_COMPRESSION>|<get-INVALID_COMPRESSION>(){}[0]
+    final val INVALID_DURABILITY // com.davils.kheck.katalog/FileSinkViolationCodes.INVALID_DURABILITY|{}INVALID_DURABILITY[0]
+        final fun <get-INVALID_DURABILITY>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.kheck.katalog/FileSinkViolationCodes.INVALID_DURABILITY.<get-INVALID_DURABILITY>|<get-INVALID_DURABILITY>(){}[0]
+    final val INVALID_RETENTION // com.davils.kheck.katalog/FileSinkViolationCodes.INVALID_RETENTION|{}INVALID_RETENTION[0]
+        final fun <get-INVALID_RETENTION>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.kheck.katalog/FileSinkViolationCodes.INVALID_RETENTION.<get-INVALID_RETENTION>|<get-INVALID_RETENTION>(){}[0]
+    final val INVALID_SIZE // com.davils.kheck.katalog/FileSinkViolationCodes.INVALID_SIZE|{}INVALID_SIZE[0]
+        final fun <get-INVALID_SIZE>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.kheck.katalog/FileSinkViolationCodes.INVALID_SIZE.<get-INVALID_SIZE>|<get-INVALID_SIZE>(){}[0]
+    final val INVALID_TIMEOUT // com.davils.kheck.katalog/FileSinkViolationCodes.INVALID_TIMEOUT|{}INVALID_TIMEOUT[0]
+        final fun <get-INVALID_TIMEOUT>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.kheck.katalog/FileSinkViolationCodes.INVALID_TIMEOUT.<get-INVALID_TIMEOUT>|<get-INVALID_TIMEOUT>(){}[0]
+    final val NOT_MOUNTED // com.davils.kheck.katalog/FileSinkViolationCodes.NOT_MOUNTED|{}NOT_MOUNTED[0]
+        final fun <get-NOT_MOUNTED>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.kheck.katalog/FileSinkViolationCodes.NOT_MOUNTED.<get-NOT_MOUNTED>|<get-NOT_MOUNTED>(){}[0]
+    final val NO_FILE // com.davils.kheck.katalog/FileSinkViolationCodes.NO_FILE|{}NO_FILE[0]
+        final fun <get-NO_FILE>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.kheck.katalog/FileSinkViolationCodes.NO_FILE.<get-NO_FILE>|<get-NO_FILE>(){}[0]
+    final val UNBOUNDED_FILE // com.davils.kheck.katalog/FileSinkViolationCodes.UNBOUNDED_FILE|{}UNBOUNDED_FILE[0]
+        final fun <get-UNBOUNDED_FILE>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.kheck.katalog/FileSinkViolationCodes.UNBOUNDED_FILE.<get-UNBOUNDED_FILE>|<get-UNBOUNDED_FILE>(){}[0]
+    final val UNSUPPORTED_MOUNT // com.davils.kheck.katalog/FileSinkViolationCodes.UNSUPPORTED_MOUNT|{}UNSUPPORTED_MOUNT[0]
+        final fun <get-UNSUPPORTED_MOUNT>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.kheck.katalog/FileSinkViolationCodes.UNSUPPORTED_MOUNT.<get-UNSUPPORTED_MOUNT>|<get-UNSUPPORTED_MOUNT>(){}[0]
+}
+
+final val com.davils.kheck.katalog/DEFAULT_VERIFY_LIMIT // com.davils.kheck.katalog/DEFAULT_VERIFY_LIMIT|{}DEFAULT_VERIFY_LIMIT[0]
+    final fun <get-DEFAULT_VERIFY_LIMIT>(): com.davils.kore.core.size/DataSize // com.davils.kheck.katalog/DEFAULT_VERIFY_LIMIT.<get-DEFAULT_VERIFY_LIMIT>|<get-DEFAULT_VERIFY_LIMIT>(){}[0]
+
+final fun (com.davils.kheck.core/LoggingBuilder).com.davils.kheck.katalog/file(com.davils.katalog.core/FileSystem, com.davils.katalog.core.path/Path, kotlin/String = ..., kotlin/Function1<com.davils.kheck.katalog/FileSinkBuilder, kotlin/Unit> = ...) // com.davils.kheck.katalog/file|file@com.davils.kheck.core.LoggingBuilder(com.davils.katalog.core.FileSystem;com.davils.katalog.core.path.Path;kotlin.String;kotlin.Function1<com.davils.kheck.katalog.FileSinkBuilder,kotlin.Unit>){}[0]
+final fun (com.davils.knot.shutdown/ShutdownPlanBuilder<*>).com.davils.kheck.katalog/fileLogging(com.davils.kheck.core/Logging, com.davils.katalog.core/FileSystem, kotlin.time/Duration = ..., kotlin/String = ...) // com.davils.kheck.katalog/fileLogging|fileLogging@com.davils.knot.shutdown.ShutdownPlanBuilder<*>(com.davils.kheck.core.Logging;com.davils.katalog.core.FileSystem;kotlin.time.Duration;kotlin.String){}[0]
+final suspend fun (com.davils.katalog.core/FileSystem).com.davils.kheck.katalog/verifyLog(com.davils.katalog.core.path/Path, com.davils.krypt.primitive/Crypto, com.davils.krypt.primitive.key/SecretKey, com.davils.krypt.core.algorithm/MacAlgorithm = ..., com.davils.kore.core.size/DataSize = ...): com.davils.kheck.katalog/LogVerification // com.davils.kheck.katalog/verifyLog|verifyLog@com.davils.katalog.core.FileSystem(com.davils.katalog.core.path.Path;com.davils.krypt.primitive.Crypto;com.davils.krypt.primitive.key.SecretKey;com.davils.krypt.core.algorithm.MacAlgorithm;com.davils.kore.core.size.DataSize){}[0]

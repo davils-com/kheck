@@ -1,0 +1,225 @@
+public abstract interface class com/davils/kheck/katalog/Durability {
+}
+
+public final class com/davils/kheck/katalog/Durability$EachBatch : com/davils/kheck/katalog/Durability {
+	public static final field INSTANCE Lcom/davils/kheck/katalog/Durability$EachBatch;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kheck/katalog/Durability$Interval : com/davils/kheck/katalog/Durability {
+	public synthetic fun <init> (JLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getInterval-UwyO8pc ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kheck/katalog/Durability$OnClose : com/davils/kheck/katalog/Durability {
+	public static final field INSTANCE Lcom/davils/kheck/katalog/Durability$OnClose;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kheck/katalog/FileLoggingShutdownsKt {
+	public static final fun fileLogging-zkXUZaI (Lcom/davils/knot/shutdown/ShutdownPlanBuilder;Lcom/davils/kheck/core/Logging;Lcom/davils/katalog/core/FileSystem;JLjava/lang/String;)V
+	public static synthetic fun fileLogging-zkXUZaI$default (Lcom/davils/knot/shutdown/ShutdownPlanBuilder;Lcom/davils/kheck/core/Logging;Lcom/davils/katalog/core/FileSystem;JLjava/lang/String;ILjava/lang/Object;)V
+}
+
+public final class com/davils/kheck/katalog/FileSinkBuilder : com/davils/kheck/core/sink/LogSinkBuilder {
+	public static final field Companion Lcom/davils/kheck/katalog/FileSinkBuilder$Companion;
+	public synthetic fun assemble ()Lcom/davils/kore/core/validation/Validatable;
+	public final fun getClock ()Lkotlin/time/Clock;
+	public final fun getCompression ()Lcom/davils/kheck/katalog/LogCompression;
+	public final fun getDurability ()Lcom/davils/kheck/katalog/Durability;
+	public final fun getLock ()Lcom/davils/kheck/katalog/LockMode;
+	public final fun getLockTimeout-UwyO8pc ()J
+	public final fun getMaxWrite-L6kYtKc ()J
+	public final fun retention (Lkotlin/jvm/functions/Function1;)V
+	public final fun rotation (Lkotlin/jvm/functions/Function1;)V
+	public final fun setClock (Lkotlin/time/Clock;)V
+	public final fun setCompression (Lcom/davils/kheck/katalog/LogCompression;)V
+	public final fun setDurability (Lcom/davils/kheck/katalog/Durability;)V
+	public final fun setLock (Lcom/davils/kheck/katalog/LockMode;)V
+	public final fun setLockTimeout-LRDsOJo (J)V
+	public final fun setMaxWrite-GAg41k0 (J)V
+}
+
+public final class com/davils/kheck/katalog/FileSinkBuilder$Companion {
+	public final fun getDEFAULT_LOCK_TIMEOUT-UwyO8pc ()J
+	public final fun getDEFAULT_MAX_WRITE-L6kYtKc ()J
+}
+
+public final class com/davils/kheck/katalog/FileSinkConfiguration : com/davils/kheck/core/sink/LogSinkConfiguration {
+	public static final field Companion Lcom/davils/kheck/katalog/FileSinkConfiguration$Companion;
+	public final fun getClock ()Lkotlin/time/Clock;
+	public final fun getCompression ()Lcom/davils/kheck/katalog/LogCompression;
+	public final fun getDurability ()Lcom/davils/kheck/katalog/Durability;
+	public final fun getFileSystem ()Lcom/davils/katalog/core/FileSystem;
+	public final fun getLock ()Lcom/davils/kheck/katalog/LockMode;
+	public final fun getLockTimeout-UwyO8pc ()J
+	public final fun getMaxWrite-L6kYtKc ()J
+	public fun getOptions ()Lcom/davils/kheck/core/sink/LogSinkOptions;
+	public final fun getPath ()Lcom/davils/katalog/core/path/Path;
+	public final fun getRetention ()Lcom/davils/kheck/katalog/retention/RetentionConfiguration;
+	public final fun getRotation ()Lcom/davils/kheck/katalog/rotation/RotationConfiguration;
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public final class com/davils/kheck/katalog/FileSinkConfiguration$Companion {
+	public final fun getMAX_WRITE-L6kYtKc ()J
+}
+
+public final class com/davils/kheck/katalog/FileSinkViolationCodes {
+	public static final field INSTANCE Lcom/davils/kheck/katalog/FileSinkViolationCodes;
+	public final fun getFILE_SIZE_LIMIT-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_COMPRESSION-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_DURABILITY-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_RETENTION-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_SIZE-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_TIMEOUT-J_S2PC0 ()Ljava/lang/String;
+	public final fun getNOT_MOUNTED-J_S2PC0 ()Ljava/lang/String;
+	public final fun getNO_FILE-J_S2PC0 ()Ljava/lang/String;
+	public final fun getUNBOUNDED_FILE-J_S2PC0 ()Ljava/lang/String;
+	public final fun getUNSUPPORTED_MOUNT-J_S2PC0 ()Ljava/lang/String;
+}
+
+public final class com/davils/kheck/katalog/FileSinksKt {
+	public static final fun file (Lcom/davils/kheck/core/LoggingBuilder;Lcom/davils/katalog/core/FileSystem;Lcom/davils/katalog/core/path/Path;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V
+	public static synthetic fun file$default (Lcom/davils/kheck/core/LoggingBuilder;Lcom/davils/katalog/core/FileSystem;Lcom/davils/katalog/core/path/Path;Ljava/lang/String;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
+}
+
+public final class com/davils/kheck/katalog/LockMode : java/lang/Enum {
+	public static final field Exclusive Lcom/davils/kheck/katalog/LockMode;
+	public static final field None Lcom/davils/kheck/katalog/LockMode;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/kheck/katalog/LockMode;
+	public static fun values ()[Lcom/davils/kheck/katalog/LockMode;
+}
+
+public abstract interface class com/davils/kheck/katalog/LogCompression {
+}
+
+public final class com/davils/kheck/katalog/LogCompression$Gzip : com/davils/kheck/katalog/LogCompression {
+	public static final field Companion Lcom/davils/kheck/katalog/LogCompression$Gzip$Companion;
+	public static final field DEFAULT_LEVEL I
+	public static final field MAX_LEVEL I
+	public static final field MIN_LEVEL I
+	public fun <init> ()V
+	public fun <init> (I)V
+	public synthetic fun <init> (IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLevel ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kheck/katalog/LogCompression$Gzip$Companion {
+}
+
+public final class com/davils/kheck/katalog/LogCompression$None : com/davils/kheck/katalog/LogCompression {
+	public static final field INSTANCE Lcom/davils/kheck/katalog/LogCompression$None;
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/davils/kheck/katalog/LogVerification {
+}
+
+public final class com/davils/kheck/katalog/LogVerification$Unchecked : com/davils/kheck/katalog/LogVerification {
+	public fun <init> (Lcom/davils/katalog/core/path/Path;J)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMaxSize ()J
+	public final fun getPath ()Lcom/davils/katalog/core/path/Path;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kheck/katalog/LogVerification$Unreadable : com/davils/kheck/katalog/LogVerification {
+	public fun <init> (Lcom/davils/katalog/core/path/Path;Lcom/davils/katalog/core/file/FileFailure;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFailure ()Lcom/davils/katalog/core/file/FileFailure;
+	public final fun getPath ()Lcom/davils/katalog/core/path/Path;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kheck/katalog/LogVerification$Verified : com/davils/kheck/katalog/LogVerification {
+	public fun <init> (Lcom/davils/kheck/core/integrity/IntegrityReport;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getReport ()Lcom/davils/kheck/core/integrity/IntegrityReport;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kheck/katalog/LogVerificationsKt {
+	public static final fun getDEFAULT_VERIFY_LIMIT ()J
+	public static final fun verifyLog-cwYReF4 (Lcom/davils/katalog/core/FileSystem;Lcom/davils/katalog/core/path/Path;Lcom/davils/krypt/primitive/Crypto;Lcom/davils/krypt/primitive/key/SecretKey;Lcom/davils/krypt/core/algorithm/MacAlgorithm;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun verifyLog-cwYReF4$default (Lcom/davils/katalog/core/FileSystem;Lcom/davils/katalog/core/path/Path;Lcom/davils/krypt/primitive/Crypto;Lcom/davils/krypt/primitive/key/SecretKey;Lcom/davils/krypt/core/algorithm/MacAlgorithm;JLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class com/davils/kheck/katalog/retention/RetentionBuilder : com/davils/kore/core/dsl/ValidatingBuilder {
+	public static final field Companion Lcom/davils/kheck/katalog/retention/RetentionBuilder$Companion;
+	public static final field DEFAULT_MAX_FILES I
+	public synthetic fun assemble ()Lcom/davils/kore/core/validation/Validatable;
+	public final fun getMaxAge-FghU774 ()Lkotlin/time/Duration;
+	public final fun getMaxFiles ()Ljava/lang/Integer;
+	public final fun getMaxTotalSize-Lr1ItkE ()Lcom/davils/kore/core/size/DataSize;
+	public final fun setMaxAge-BwNAW2A (Lkotlin/time/Duration;)V
+	public final fun setMaxFiles (Ljava/lang/Integer;)V
+	public final fun setMaxTotalSize-cEY08yc (Lcom/davils/kore/core/size/DataSize;)V
+}
+
+public final class com/davils/kheck/katalog/retention/RetentionBuilder$Companion {
+	public final fun getDEFAULT_MAX_AGE-UwyO8pc ()J
+}
+
+public final class com/davils/kheck/katalog/retention/RetentionConfiguration : com/davils/kore/core/validation/Validatable {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMaxAge-FghU774 ()Lkotlin/time/Duration;
+	public final fun getMaxFiles ()Ljava/lang/Integer;
+	public final fun getMaxTotalSize-Lr1ItkE ()Lcom/davils/kore/core/size/DataSize;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public final class com/davils/kheck/katalog/rotation/RotationBuilder : com/davils/kore/core/dsl/ValidatingBuilder {
+	public static final field Companion Lcom/davils/kheck/katalog/rotation/RotationBuilder$Companion;
+	public synthetic fun assemble ()Lcom/davils/kore/core/validation/Validatable;
+	public final fun getInterval ()Lcom/davils/kheck/katalog/rotation/RotationInterval;
+	public final fun getMaxSize-Lr1ItkE ()Lcom/davils/kore/core/size/DataSize;
+	public final fun getZone ()Lkotlinx/datetime/TimeZone;
+	public final fun isRotatedOnStart ()Z
+	public final fun setInterval (Lcom/davils/kheck/katalog/rotation/RotationInterval;)V
+	public final fun setMaxSize-cEY08yc (Lcom/davils/kore/core/size/DataSize;)V
+	public final fun setRotatedOnStart (Z)V
+	public final fun setZone (Lkotlinx/datetime/TimeZone;)V
+}
+
+public final class com/davils/kheck/katalog/rotation/RotationBuilder$Companion {
+	public final fun getDEFAULT_MAX_SIZE-L6kYtKc ()J
+}
+
+public final class com/davils/kheck/katalog/rotation/RotationConfiguration : com/davils/kore/core/validation/Validatable {
+	public static final field Companion Lcom/davils/kheck/katalog/rotation/RotationConfiguration$Companion;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getInterval ()Lcom/davils/kheck/katalog/rotation/RotationInterval;
+	public final fun getMaxSize-Lr1ItkE ()Lcom/davils/kore/core/size/DataSize;
+	public final fun getZone ()Lkotlinx/datetime/TimeZone;
+	public fun hashCode ()I
+	public final fun isRotatedOnStart ()Z
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public final class com/davils/kheck/katalog/rotation/RotationConfiguration$Companion {
+	public final fun getMIN_SIZE-L6kYtKc ()J
+}
+
+public final class com/davils/kheck/katalog/rotation/RotationInterval : java/lang/Enum {
+	public static final field Daily Lcom/davils/kheck/katalog/rotation/RotationInterval;
+	public static final field Hourly Lcom/davils/kheck/katalog/rotation/RotationInterval;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/kheck/katalog/rotation/RotationInterval;
+	public static fun values ()[Lcom/davils/kheck/katalog/rotation/RotationInterval;
+}
+

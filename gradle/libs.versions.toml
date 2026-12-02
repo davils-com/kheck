@@ -7,6 +7,7 @@ konfetti = "1.1.3"
 kontinuity = "1.2.1"
 krypt = "1.2.0"
 knot = "2.0.0"
+katalog = "1.1.0"
 coroutines = "1.11.0"
 serialization = "1.13.0"
 datetime = "0.8.0"
@@ -34,6 +35,9 @@ knot-platform = { module = "com.davils:knot-platform", version.ref = "knot" }
 knot-shutdown = { module = "com.davils:knot-shutdown", version.ref = "knot" }
 knot-failure = { module = "com.davils:knot-failure", version.ref = "knot" }
 knot-testing = { module = "com.davils:knot-testing", version.ref = "knot" }
+katalog-core = { module = "com.davils:katalog-core", version.ref = "katalog" }
+katalog-local = { module = "com.davils:katalog-local", version.ref = "katalog" }
+katalog-testing = { module = "com.davils:katalog-testing", version.ref = "katalog" }
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
 kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization" }
