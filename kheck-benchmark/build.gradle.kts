@@ -22,10 +22,11 @@ kreate {
     project {
         description = "Throughput benchmarks of kheck, the logging library of Davils, measured with JMH on the JVM: " +
             "the call of a disabled logger, the pipeline with the hash mask and the integrity chain, and the " +
-            "verification of a chain. Never published."
+            "verification of a chain, and the file sink on a file system of katalog. Never published."
     }
 }
 
 configurations.matching { configuration -> configuration.name == "benchmarksImplementation" }.configureEach {
     dependencies.add(project.dependencies.project(":kheck-core"))
+    dependencies.add(project.dependencies.project(":kheck-katalog"))
 }
