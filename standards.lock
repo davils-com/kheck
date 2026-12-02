@@ -3,15 +3,15 @@
     "standards": [
         {
             "id": "document:ecma-48",
-            "reviewedOn": "2026-11-27",
-            "note": "The control functions of the plain layout and its colors from 16 to true color. Reviewed again on 2026-11-27: the page still names the 5th edition of June 1991; only its markup changed.",
+            "reviewedOn": "2026-12-02",
+            "note": "The control functions of the plain layout and its colors from 16 to true color. Reviewed again on 2026-12-02: the page still names the 5th edition of June 1991; only its markup changed.",
             "snapshot": {
                 "title": "document:ecma-48",
                 "withdrawn": false,
                 "replacedBy": [],
                 "updatedBy": [],
                 "errata": {},
-                "fingerprint": "sha256:a0c3c7dc172891a95eb34863d20f0b9698ca67a1ef88320dd601b23b7a523e52"
+                "fingerprint": "sha256:09f937e4d5f5b820f15b1a0d3594aa5f5f12a2606af5097dadf7944e212690e2"
             }
         },
         {
