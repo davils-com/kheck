@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.davils.kheck.knot.fixture
+package com.davils.kheck.core.fixture
 
 import com.davils.kheck.core.sink.LogLine
 import com.davils.kheck.core.sink.LogSink

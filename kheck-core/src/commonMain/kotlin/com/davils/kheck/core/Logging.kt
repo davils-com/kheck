@@ -41,7 +41,8 @@ import kotlin.time.Duration
  *
  * Every member is safe to call from any thread. [close] flushes and closes every sink; a logging must be closed, or
  * the records in its queues are lost when the scope ends. kheck registers no shutdown hook: the application closes the
- * logging at its end, directly, with a timeout, or as the last task of a knot shutdown through `kheck-knot`.
+ * logging at its end, directly, with a timeout, or as the last task of a knot shutdown through
+ * [com.davils.kheck.core.lifecycle.logging].
  *
  * @since 1.0.0
  */

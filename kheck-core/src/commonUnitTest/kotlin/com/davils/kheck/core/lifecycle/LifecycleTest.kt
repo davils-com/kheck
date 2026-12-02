@@ -14,14 +14,15 @@
  * limitations under the License.
  */
 
-package com.davils.kheck.knot
+package com.davils.kheck.core.lifecycle
 
 import com.davils.kheck.api.LogLevel
 import com.davils.kheck.api.info
 import com.davils.kheck.api.record.LogValue
+import com.davils.kheck.core.fixture.CAPTURE
+import com.davils.kheck.core.fixture.HangingSink
+import com.davils.kheck.core.fixture.testLogging
 import com.davils.kheck.core.sink.custom.sink
-import com.davils.kheck.knot.fixture.HangingSink
-import com.davils.kheck.knot.fixture.started
 import com.davils.kheck.testing.CapturingSink
 import com.davils.knot.failure.FailureOrigin
 import com.davils.knot.failure.failures
@@ -34,14 +35,12 @@ import io.kotest.matchers.types.shouldBeInstanceOf
 import kotlinx.coroutines.test.runTest
 import kotlin.time.Duration.Companion.seconds
 
-private const val CAPTURE: String = "capture"
-
-class KnotBindingsTest : FunSpec({
+class LifecycleTest : FunSpec({
     context("shutdown") {
         test("closes the logging as the last task of a shutdown") {
             runTest {
                 val sink = CapturingSink()
-                val logging = started { sink(CAPTURE, sink) }
+                val logging = testLogging { sink(CAPTURE, sink) }
                 logging.logger("app").info { "bye" }
 
                 val report = shutdown(backgroundScope) { logging(logging) }.initiate()
@@ -56,7 +55,7 @@ class KnotBindingsTest : FunSpec({
 
         test("joins a shutdown that runs already") {
             runTest {
-                val logging = started { sink(CAPTURE, CapturingSink()) }
+                val logging = testLogging { sink(CAPTURE, CapturingSink()) }
                 val shutdown = shutdown(backgroundScope)
 
                 val registration = shutdown.adopt(logging)
@@ -71,7 +70,7 @@ class KnotBindingsTest : FunSpec({
 
         test("does not let a sink that hangs hold the shutdown") {
             runTest {
-                val logging = started { sink("slow", HangingSink()) }
+                val logging = testLogging { sink("slow", HangingSink()) }
                 logging.logger("app").info { "stuck" }
 
                 val report = shutdown(backgroundScope) { logging(logging = logging, timeout = 1.seconds) }.initiate()
@@ -87,7 +86,7 @@ class KnotBindingsTest : FunSpec({
         test("writes an unexpected failure as an error record") {
             runTest {
                 val sink = CapturingSink()
-                val logging = started { sink(CAPTURE, sink) }
+                val logging = testLogging { sink(CAPTURE, sink) }
                 val origin = FailureOrigin.Component(kind = "worker", name = "indexer")
 
                 failures(backgroundScope) { sinks { sink("log", logging.failureSink()) } }.use { handler ->

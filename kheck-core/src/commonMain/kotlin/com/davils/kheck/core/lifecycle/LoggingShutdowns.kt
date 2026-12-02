@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.davils.kheck.knot
+package com.davils.kheck.core.lifecycle
 
 import com.davils.kheck.core.Logging
 import com.davils.knot.shutdown.Shutdown
@@ -39,7 +39,7 @@ private val closeMargin: Duration = 1.seconds
  * @param logging the logging to close.
  * @param timeout the longest wait for the sinks.
  * @param name the name of the task without its suffix; `logging` by default.
- * @since 1.0.0
+ * @since 2.0.0
  */
 public fun ShutdownPlanBuilder<*>.logging(
     logging: Logging,
@@ -65,7 +65,7 @@ public fun ShutdownPlanBuilder<*>.logging(
  * @param timeout the longest wait for the sinks.
  * @param name the name of the task without its suffix; `logging` by default.
  * @return the registration, or why the shutdown refused it, such as when it already runs.
- * @since 1.0.0
+ * @since 2.0.0
  */
 public fun Shutdown.adopt(
     logging: Logging,

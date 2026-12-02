@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.davils.kheck.knot
+package com.davils.kheck.core.lifecycle
 
 import com.davils.kheck.api.error
 import com.davils.kheck.core.Logging
@@ -33,7 +33,7 @@ private const val MESSAGE: String = "Unexpected failure"
  * @receiver the logging that writes the failures.
  * @param logger the name of the logger; `failures` by default.
  * @return the sink, for `sinks { sink(name, logging.failureSink()) }` of a failure handler of knot.
- * @since 1.0.0
+ * @since 2.0.0
  */
 public fun Logging.failureSink(logger: String = DEFAULT_LOGGER): FailureSink {
     val target = logger(logger)

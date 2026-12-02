@@ -33,6 +33,8 @@ dependencies {
     commonMainApi(libs.kontinuity.policy)
     commonMainApi(libs.krypt.primitive)
     commonMainApi(libs.knot.environment)
+    commonMainApi(libs.knot.shutdown)
+    commonMainApi(libs.knot.failure)
     commonMainApi(libs.konfetti.core)
     commonMainApi(libs.kollect.core)
     commonMainImplementation(libs.knot.platform)
