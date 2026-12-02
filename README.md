@@ -7,17 +7,21 @@ retries, circuit breakers, time limiters and fallbacks, tamper-evident integrity
 events, and bridges for SLF4J 2 and `java.util.logging`, for Kotlin on the JVM and on WebAssembly (`wasmJs`). It is
 built on [Kore](https://github.com/davils-com/kore) and the Davils libraries
 [kontinuity](https://github.com/davils-com/kontinuity), [krypt](https://github.com/davils-com/krypt),
-[knot](https://github.com/davils-com/knot), [konfetti](https://github.com/davils-com/konfetti) and
-[kollect](https://github.com/davils-com/kollect), and published under the [Apache License 2.0](LICENSE). kheck writes
-no file and opens no connection: a sink of the application decides where records go.
+[knot](https://github.com/davils-com/knot), [konfetti](https://github.com/davils-com/konfetti),
+[kollect](https://github.com/davils-com/kollect), [katalog](https://github.com/davils-com/katalog) and
+[konfig](https://github.com/davils-com/konfig), and published under the [Apache License 2.0](LICENSE). The engine
+writes no file and opens no connection: `kheck-katalog` writes logs only through a file system of katalog the
+application hands over, `kheck-konfig` reads the logging from a configuration file of konfig, and every other
+destination is a sink of the application.
 
 | Module | Artifact | What it holds |
 |---|---|---|
 | `kheck-api` | `com.davils:kheck-api` | What a library needs to log: `Logger`, `LogLevel`, `LoggerName` and the typed events, fields, markers and values |
-| `kheck-core` | `com.davils:kheck-core` | The engine: configuration, routing, filters, enrichment, masking, sampling, the plain and JSON layouts, the console and custom sinks, resilience and integrity chains of sinks, statistics, meters, health and events |
+| `kheck-core` | `com.davils:kheck-core` | The engine: configuration, routing, filters, enrichment, masking, sampling, the plain and JSON layouts, the console and custom sinks, resilience and integrity chains of sinks, statistics, meters, health and events, the closing of the logging in a [knot](https://github.com/davils-com/knot) shutdown and the unexpected failures of knot written as records |
+| `kheck-katalog` | `com.davils:kheck-katalog` | The file sink on the file system of [katalog](https://github.com/davils-com/katalog): rotation by size and time, dated archives, retention, gzip, an exclusive lock, crash recovery and integrity chains across files with their verification |
+| `kheck-konfig` | `com.davils:kheck-konfig` | The whole logging with its sinks from a configuration file of [konfig](https://github.com/davils-com/konfig): validated, overridable by the environment, with secrets by reference, and followed when the file changes |
 | `kheck-slf4j` | `com.davils:kheck-slf4j` | The SLF4J 2 provider: loggers, MDC, markers and key value pairs routed into kheck; JVM only |
 | `kheck-jul` | `com.davils:kheck-jul` | The bridge of `java.util.logging` with the levels of kheck mirrored into JUL; JVM only |
-| `kheck-knot` | `com.davils:kheck-knot` | The logging closed as the last task of a [knot](https://github.com/davils-com/knot) shutdown and the unexpected failures of knot written as records |
 | `kheck-testing` | `com.davils:kheck-testing` | Test support: recording loggers, capturing sinks, a fake terminal, record builders, recorded diagnostics and the contract of a sink |
 | `kheck-bom` | `com.davils:kheck-bom` | One version for every module |
 
@@ -43,7 +47,7 @@ dependencyResolutionManagement {
 ```kotlin
 // build.gradle.kts
 dependencies {
-    implementation(platform("com.davils:kheck-bom:1.0.3"))
+    implementation(platform("com.davils:kheck-bom:2.0.0"))
     implementation("com.davils:kheck-core")
     runtimeOnly("com.davils:kheck-slf4j")
     testImplementation("com.davils:kheck-testing")
@@ -138,25 +142,117 @@ val health = logging.healthIndicator()
 - **Events** go to the listeners of `onEvent { }` and, with `events(bus)`, to the topic `kheck.logging` of a
   [konfetti](https://github.com/davils-com/konfetti) bus. **Meters** and the **health indicator** are those of
   [kollect](https://github.com/davils-com/kollect).
-- **Shutdown**: `close(timeout)` gives up on sinks that hang and counts what was lost. With `kheck-knot`, the logging
-  closes as the last task of a knot shutdown, after every other task has logged:
+- **Shutdown and failures**: `close(timeout)` gives up on sinks that hang and counts what was lost. `logging(...)` of
+  `com.davils.kheck.core.lifecycle` closes the logging as the last task of a knot shutdown, after every other task has
+  logged, and `logging.failureSink()` writes every unexpected failure that knot catches as an error record. kheck
+  installs no hook of its own; the application installs the shutdown and the handler of uncaught failures:
 
   ```kotlin
   val shutdown = shutdown(applicationScope) {
       logging(logging, timeout = 5.seconds)
       release { task("slf4j-detach") { action { Slf4jBridge.detach() } } }
   }
+  val failures = failures(applicationScope) { sinks { sink("log", logging.failureSink()) } }
   ```
 
 - **Own sinks** implement `LogSink` and can check themselves with `LogSinkContract.verify { MySink() }` of
   kheck-testing; `LoggingBuilder.register` gives them a typed DSL of their own.
 
+## Logs in files
+
+`kheck-katalog` writes a log through a file system of [katalog](https://github.com/davils-com/katalog): the local disk
+on the JVM, the origin private file system in a browser, or any provider the application mounts.
+
+```kotlin
+val files = fileSystem(applicationScope) { storage(directories { application = "inventory" }) { context = Dispatchers.IO } }
+
+val logging = logging(applicationScope, Dispatchers.Default) {
+    file(files, Path.parse("logs://inventory.log")) {
+        format = json { layout = JsonLayout.Ecs }
+        rotation { maxSize = 64.mebibytes; interval = RotationInterval.Daily; zone = TimeZone.UTC }
+        retention { maxFiles = 90; maxAge = 90.days; maxTotalSize = 4.gibibytes }
+        integrity { key = auditKey }
+        fallback = "console"
+    }
+    console { level = LogLevel.Warn; isExclusive = true }
+}
+
+shutdown(applicationScope) { fileLogging(logging, files) }
+```
+
+- **Durability**: by default every batch is made durable before the next one, the log before its chain; on the local
+  disk that is `fsync`. `Durability.Interval` and `Durability.OnClose` trade safety for throughput.
+- **Rotation and retention**: the log rotates before a line that would make it too large and at the start of every
+  hour or day, into `inventory.2026-12-02.1.log.gz`; archives beyond the count, the age or the total size are deleted,
+  together with their chains. Only the names the sink gives are ever deleted.
+- **One writer**: `LockMode.Exclusive` locks `<file>.lock`, so a second process cannot write the same log; its records
+  go to its fallback.
+- **Crash safety**: an archive a crash left uncompressed is compressed again; a log that ends in a cut line or whose
+  chain does not match it is set aside into an archive, and the diagnostics name why. Archives and chains stay
+  verifiable with `files.verifyLog(path, crypto, key)`, which reads at most 256 MiB, also after inflating.
+- **Failures**: a write the disk refuses, such as when it is full, goes through the stages and to the fallback of the
+  sink and is counted; the sink recovers with the next batch.
+- **Shutdown**: `fileLogging(logging, files)` closes the logging and then the file system, both in the last phase of the
+  shutdown. Closing the file system of the logs with `fileSystem(...)` of katalog would close it before the logging.
+
+## Configuration from a file
+
+`kheck-konfig` reads the logging from the configuration `logging` of a [konfig](https://github.com/davils-com/konfig)
+store, such as `logging.yaml` in the configuration directory, and follows it when it changes:
+
+```yaml
+level: info
+loggers:
+  com.example.inventory:
+    level: debug
+masking:
+  rules: [secrets, personal-data]
+  mask: hash
+  hashKey: ${env:LOG_HASH_KEY}
+sampling:
+  deduplication: { window: 30s }
+  limit: { records: 1000, per: 1s, key: logger }
+sinks:
+  console:
+    type: console
+    target: stderr
+    level: warn
+  audit:
+    type: file
+    path: logs://audit.log
+    markers: [AUDIT]
+    exclusive: true
+    format: { type: json, layout: ecs }
+    rotation: { maxSize: 64 MiB, interval: hourly, zone: UTC }
+    retention: { maxFiles: 90, maxAge: 90d }
+    compression: gzip:9
+    integrity: { key: "${file:/run/secrets/log-chain-key}" }
+    fallback: console
+```
+
+```kotlin
+val store = configStore(applicationScope) {
+    inFiles(files)
+    secrets { resolver(environmentSecrets()) }
+}
+val followed = store.logging(applicationScope, Dispatchers.Default, files) { sink("collector", collector) }
+val logger = followed.logging.logger("com.example.inventory")
+```
+
+- **Strict start**: a file that cannot be read or settings the logging refuses throw before the application runs; a
+  missing file means the defaults. Keys the file does not know and secrets written as plain text are refused.
+- **Changes** are applied as a whole and atomically; a change the logging refuses keeps the running logging, and the
+  diagnostics and the event `ConfigurationRejected` name why. The intake changes only with a restart.
+- **The environment** overrides the file, such as `LOGGING_LEVEL=debug`; keys of masking and of integrity chains are
+  references such as `${env:…}` or `${file:…}` and never appear in a text or an event.
+- **The code** adds what the file leaves out, such as custom sinks; a section, sink or logger declared in both is
+  reported as a duplicate.
+
 ## What kheck leaves out
 
 | Left out | Why |
 |---|---|
-| File sinks, rotation, retention, compression | kheck touches no file system; a sink of the application stores records and, with `ChainLines`, their seals |
-| Configuration from files | The configuration is a validated DSL; reading a file is the application's |
+| Network sinks of its own | A sink of the application sends records, with the resilience and integrity of every sink |
 | Secrets with a value in a record | `secret(name)` holds no value, so no sink can leak it |
 | Random sampling | Sampling is deterministic, and kheck never jitters a backoff |
 
@@ -188,6 +284,8 @@ val health = logging.healthIndicator()
 | Names of anonymous and local classes (`LoggerName.of`) | the binary name, such as `Service$1` | the simple name or the root |
 | Hash mask and integrity chains | JCA through krypt | WebCrypto through krypt, which a browser offers only in a secure context |
 | Windows hosts for the colors of the console | detected by knot | detected by knot, also under Node.js |
+| Files of `kheck-katalog` | the local disk of katalog, appended with `O_APPEND` and made durable with `fsync` | the origin private file system of a browser, committed on every flush; under Node.js not available, so records go to the fallback |
+| gzip of archives | deflated as they are read, at the configured level | `CompressionStream` of the runtime, in memory and without a level; without it, archives stay uncompressed and the diagnostics say so |
 
 ## Building
 
