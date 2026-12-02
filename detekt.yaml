@@ -103,6 +103,8 @@ libraries:
       - '**/katalog/LogVerification.kt'
       - '**/katalog/internal/StoredChain.kt'
       - '**/katalog/fixture/Disk.kt'
+      - '**/konfig/FollowedLogging.kt'
+      - '**/konfig/settings/*.kt'
       - '**/engine/*.kt'
       - '**/engine/**/*.kt'
       - '**/internal/platform/*.kt'
@@ -170,6 +172,8 @@ style:
       - '**/katalog/LogVerification.kt'
       - '**/katalog/internal/StoredChain.kt'
       - '**/katalog/fixture/Disk.kt'
+      - '**/konfig/FollowedLogging.kt'
+      - '**/konfig/settings/*.kt'
       - '**/engine/*.kt'
       - '**/engine/**/*.kt'
       - '**/internal/platform/*.kt'
@@ -279,9 +283,12 @@ complexity:
     allowedFunctionsPerEnum: 25
   # Value types such as a diagnostic, a mark or the limits of a parser carry many properties, each a named constructor
   # parameter.
+  # The constructor of a serializable settings class is the schema of a section of a configuration file.
   LongParameterList:
     allowedFunctionParameters: 8
     allowedConstructorParameters: 10
+    ignoreAnnotated:
+      - 'kotlinx.serialization.Serializable'
   LabeledExpression:
     active: true
     ignoredLabels:

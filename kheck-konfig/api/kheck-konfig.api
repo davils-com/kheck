@@ -1,0 +1,473 @@
+public final class com/davils/kheck/konfig/FollowedLogging {
+	public final fun close-VtjQ1oo (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun close-VtjQ1oo$default (Lcom/davils/kheck/konfig/FollowedLogging;JLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun getConfig ()Lcom/davils/konfig/store/Config;
+	public final fun getLogging ()Lcom/davils/kheck/core/Logging;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kheck/konfig/LoggingConfigurationsKt {
+	public static final field DEFAULT_ENVIRONMENT_PREFIX Ljava/lang/String;
+	public static final fun follow (Lcom/davils/kheck/core/Logging;Lcom/davils/konfig/store/Config;Lkotlinx/coroutines/CoroutineScope;Lcom/davils/katalog/core/FileSystem;Lcom/davils/kheck/konfig/settings/LoggingSettings;Lkotlin/jvm/functions/Function1;)Lkotlinx/coroutines/Job;
+	public static synthetic fun follow$default (Lcom/davils/kheck/core/Logging;Lcom/davils/konfig/store/Config;Lkotlinx/coroutines/CoroutineScope;Lcom/davils/katalog/core/FileSystem;Lcom/davils/kheck/konfig/settings/LoggingSettings;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lkotlinx/coroutines/Job;
+	public static final fun getLoggingConfiguration ()Lcom/davils/konfig/core/ConfigDefinition;
+	public static final fun logging (Lcom/davils/konfig/store/ConfigStore;Lkotlinx/coroutines/CoroutineScope;Lkotlinx/coroutines/CoroutineDispatcher;Lcom/davils/katalog/core/FileSystem;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun logging$default (Lcom/davils/konfig/store/ConfigStore;Lkotlinx/coroutines/CoroutineScope;Lkotlinx/coroutines/CoroutineDispatcher;Lcom/davils/katalog/core/FileSystem;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static final fun settings (Lcom/davils/kheck/core/LoggingBuilder;Lcom/davils/kheck/konfig/settings/LoggingSettings;Lcom/davils/katalog/core/FileSystem;)V
+	public static synthetic fun settings$default (Lcom/davils/kheck/core/LoggingBuilder;Lcom/davils/kheck/konfig/settings/LoggingSettings;Lcom/davils/katalog/core/FileSystem;ILjava/lang/Object;)V
+}
+
+public final class com/davils/kheck/konfig/SettingsViolationCodes {
+	public static final field INSTANCE Lcom/davils/kheck/konfig/SettingsViolationCodes;
+	public final fun getINVALID_MARKER-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_PATH-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_SAMPLING-J_S2PC0 ()Ljava/lang/String;
+	public final fun getUNKNOWN_MASKING_RULE-J_S2PC0 ()Ljava/lang/String;
+	public final fun getUNKNOWN_ZONE-J_S2PC0 ()Ljava/lang/String;
+	public final fun getWEAK_KEY-J_S2PC0 ()Ljava/lang/String;
+}
+
+public final class com/davils/kheck/konfig/settings/ConsoleSinkSettings : com/davils/kheck/konfig/settings/SinkSettings {
+	public static final field Companion Lcom/davils/kheck/konfig/settings/ConsoleSinkSettings$Companion;
+	public fun <init> ()V
+	public fun <init> (Lcom/davils/kheck/core/terminal/ConsoleTarget;Lcom/davils/kheck/api/LogLevel;Lcom/davils/kheck/konfig/settings/FormatSettings;Lcom/davils/kheck/core/sink/LogOverflow;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/util/List;ZLjava/lang/String;Lcom/davils/kheck/konfig/settings/IntegritySettings;)V
+	public synthetic fun <init> (Lcom/davils/kheck/core/terminal/ConsoleTarget;Lcom/davils/kheck/api/LogLevel;Lcom/davils/kheck/konfig/settings/FormatSettings;Lcom/davils/kheck/core/sink/LogOverflow;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/util/List;ZLjava/lang/String;Lcom/davils/kheck/konfig/settings/IntegritySettings;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getCapacity ()Ljava/lang/Integer;
+	public fun getFallback ()Ljava/lang/String;
+	public fun getFormat ()Lcom/davils/kheck/konfig/settings/FormatSettings;
+	public fun getIntegrity ()Lcom/davils/kheck/konfig/settings/IntegritySettings;
+	public fun getLevel ()Lcom/davils/kheck/api/LogLevel;
+	public fun getMarkers ()Ljava/util/List;
+	public fun getMaxBatch ()Ljava/lang/Integer;
+	public fun getOverflow ()Lcom/davils/kheck/core/sink/LogOverflow;
+	public final fun getTarget ()Lcom/davils/kheck/core/terminal/ConsoleTarget;
+	public fun hashCode ()I
+	public fun isExclusive ()Z
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public final synthetic class com/davils/kheck/konfig/settings/ConsoleSinkSettings$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/davils/kheck/konfig/settings/ConsoleSinkSettings$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/davils/kheck/konfig/settings/ConsoleSinkSettings;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/davils/kheck/konfig/settings/ConsoleSinkSettings;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+}
+
+public final class com/davils/kheck/konfig/settings/ConsoleSinkSettings$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/kheck/konfig/settings/DeduplicationSettings : com/davils/kore/core/validation/Validatable {
+	public static final field Companion Lcom/davils/kheck/konfig/settings/DeduplicationSettings$Companion;
+	public fun <init> ()V
+	public synthetic fun <init> (JIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (JILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMaxEntries ()I
+	public final fun getWindow-UwyO8pc ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public final synthetic class com/davils/kheck/konfig/settings/DeduplicationSettings$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/davils/kheck/konfig/settings/DeduplicationSettings$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/davils/kheck/konfig/settings/DeduplicationSettings;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/davils/kheck/konfig/settings/DeduplicationSettings;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+}
+
+public final class com/davils/kheck/konfig/settings/DeduplicationSettings$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/kheck/konfig/settings/EnrichmentSettings {
+	public static final field Companion Lcom/davils/kheck/konfig/settings/EnrichmentSettings$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/util/Map;ZZZ)V
+	public synthetic fun <init> (Ljava/util/Map;ZZZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFields ()Ljava/util/Map;
+	public fun hashCode ()I
+	public final fun isHostnameIncluded ()Z
+	public final fun isProcessIdIncluded ()Z
+	public final fun isUserIncluded ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/davils/kheck/konfig/settings/EnrichmentSettings$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/davils/kheck/konfig/settings/EnrichmentSettings$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/davils/kheck/konfig/settings/EnrichmentSettings;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/davils/kheck/konfig/settings/EnrichmentSettings;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+}
+
+public final class com/davils/kheck/konfig/settings/EnrichmentSettings$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/kheck/konfig/settings/FileSinkSettings : com/davils/kheck/konfig/settings/SinkSettings {
+	public static final field Companion Lcom/davils/kheck/konfig/settings/FileSinkSettings$Companion;
+	public fun <init> ()V
+	public synthetic fun <init> (Ljava/lang/String;Lcom/davils/kheck/konfig/settings/RotationSettings;Lcom/davils/kheck/konfig/settings/RetentionSettings;Lcom/davils/kheck/katalog/LogCompression;Lcom/davils/kheck/katalog/Durability;Lcom/davils/kheck/katalog/LockMode;Lkotlin/time/Duration;Lcom/davils/kore/core/size/DataSize;Lcom/davils/kheck/api/LogLevel;Lcom/davils/kheck/konfig/settings/FormatSettings;Lcom/davils/kheck/core/sink/LogOverflow;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/util/List;ZLjava/lang/String;Lcom/davils/kheck/konfig/settings/IntegritySettings;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Lcom/davils/kheck/konfig/settings/RotationSettings;Lcom/davils/kheck/konfig/settings/RetentionSettings;Lcom/davils/kheck/katalog/LogCompression;Lcom/davils/kheck/katalog/Durability;Lcom/davils/kheck/katalog/LockMode;Lkotlin/time/Duration;Lcom/davils/kore/core/size/DataSize;Lcom/davils/kheck/api/LogLevel;Lcom/davils/kheck/konfig/settings/FormatSettings;Lcom/davils/kheck/core/sink/LogOverflow;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/util/List;ZLjava/lang/String;Lcom/davils/kheck/konfig/settings/IntegritySettings;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getCapacity ()Ljava/lang/Integer;
+	public final fun getCompression ()Lcom/davils/kheck/katalog/LogCompression;
+	public final fun getDurability ()Lcom/davils/kheck/katalog/Durability;
+	public fun getFallback ()Ljava/lang/String;
+	public fun getFormat ()Lcom/davils/kheck/konfig/settings/FormatSettings;
+	public fun getIntegrity ()Lcom/davils/kheck/konfig/settings/IntegritySettings;
+	public fun getLevel ()Lcom/davils/kheck/api/LogLevel;
+	public final fun getLock ()Lcom/davils/kheck/katalog/LockMode;
+	public final fun getLockTimeout-FghU774 ()Lkotlin/time/Duration;
+	public fun getMarkers ()Ljava/util/List;
+	public fun getMaxBatch ()Ljava/lang/Integer;
+	public final fun getMaxWrite-Lr1ItkE ()Lcom/davils/kore/core/size/DataSize;
+	public fun getOverflow ()Lcom/davils/kheck/core/sink/LogOverflow;
+	public final fun getPath ()Ljava/lang/String;
+	public final fun getRetention ()Lcom/davils/kheck/konfig/settings/RetentionSettings;
+	public final fun getRotation ()Lcom/davils/kheck/konfig/settings/RotationSettings;
+	public fun hashCode ()I
+	public fun isExclusive ()Z
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public final synthetic class com/davils/kheck/konfig/settings/FileSinkSettings$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/davils/kheck/konfig/settings/FileSinkSettings$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/davils/kheck/konfig/settings/FileSinkSettings;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/davils/kheck/konfig/settings/FileSinkSettings;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+}
+
+public final class com/davils/kheck/konfig/settings/FileSinkSettings$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/kheck/konfig/settings/FormatSettings : com/davils/kore/core/validation/Validatable {
+	public static final field Companion Lcom/davils/kheck/konfig/settings/FormatSettings$Companion;
+	public fun <init> ()V
+	public fun <init> (Lcom/davils/kheck/konfig/settings/FormatType;Lcom/davils/kheck/core/format/json/JsonLayout;Lcom/davils/kheck/core/style/ColorMode;Ljava/lang/String;)V
+	public synthetic fun <init> (Lcom/davils/kheck/konfig/settings/FormatType;Lcom/davils/kheck/core/format/json/JsonLayout;Lcom/davils/kheck/core/style/ColorMode;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getColors ()Lcom/davils/kheck/core/style/ColorMode;
+	public final fun getLayout ()Lcom/davils/kheck/core/format/json/JsonLayout;
+	public final fun getType ()Lcom/davils/kheck/konfig/settings/FormatType;
+	public final fun getZone ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public final synthetic class com/davils/kheck/konfig/settings/FormatSettings$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/davils/kheck/konfig/settings/FormatSettings$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/davils/kheck/konfig/settings/FormatSettings;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/davils/kheck/konfig/settings/FormatSettings;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+}
+
+public final class com/davils/kheck/konfig/settings/FormatSettings$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/kheck/konfig/settings/FormatType : java/lang/Enum {
+	public static final field Json Lcom/davils/kheck/konfig/settings/FormatType;
+	public static final field Plain Lcom/davils/kheck/konfig/settings/FormatType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/kheck/konfig/settings/FormatType;
+	public static fun values ()[Lcom/davils/kheck/konfig/settings/FormatType;
+}
+
+public final class com/davils/kheck/konfig/settings/IntakeSettings {
+	public static final field Companion Lcom/davils/kheck/konfig/settings/IntakeSettings$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/Integer;Lcom/davils/kheck/core/sink/LogOverflow;)V
+	public synthetic fun <init> (Ljava/lang/Integer;Lcom/davils/kheck/core/sink/LogOverflow;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCapacity ()Ljava/lang/Integer;
+	public final fun getOverflow ()Lcom/davils/kheck/core/sink/LogOverflow;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/davils/kheck/konfig/settings/IntakeSettings$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/davils/kheck/konfig/settings/IntakeSettings$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/davils/kheck/konfig/settings/IntakeSettings;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/davils/kheck/konfig/settings/IntakeSettings;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+}
+
+public final class com/davils/kheck/konfig/settings/IntakeSettings$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/kheck/konfig/settings/IntegritySettings : com/davils/kore/core/validation/Validatable {
+	public static final field Companion Lcom/davils/kheck/konfig/settings/IntegritySettings$Companion;
+	public fun <init> ()V
+	public fun <init> (Lcom/davils/konfig/core/secret/Secret;Lcom/davils/krypt/core/algorithm/MacAlgorithm;)V
+	public synthetic fun <init> (Lcom/davils/konfig/core/secret/Secret;Lcom/davils/krypt/core/algorithm/MacAlgorithm;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAlgorithm ()Lcom/davils/krypt/core/algorithm/MacAlgorithm;
+	public final fun getKey ()Lcom/davils/konfig/core/secret/Secret;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public final synthetic class com/davils/kheck/konfig/settings/IntegritySettings$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/davils/kheck/konfig/settings/IntegritySettings$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/davils/kheck/konfig/settings/IntegritySettings;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/davils/kheck/konfig/settings/IntegritySettings;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+}
+
+public final class com/davils/kheck/konfig/settings/IntegritySettings$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/kheck/konfig/settings/LoggerSettings {
+	public static final field Companion Lcom/davils/kheck/konfig/settings/LoggerSettings$Companion;
+	public fun <init> ()V
+	public fun <init> (Lcom/davils/kheck/api/LogLevel;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/util/List;)V
+	public synthetic fun <init> (Lcom/davils/kheck/api/LogLevel;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLevel ()Lcom/davils/kheck/api/LogLevel;
+	public final fun getSinks ()Ljava/util/List;
+	public fun hashCode ()I
+	public final fun isAdditive ()Ljava/lang/Boolean;
+	public final fun isCallerIncluded ()Ljava/lang/Boolean;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/davils/kheck/konfig/settings/LoggerSettings$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/davils/kheck/konfig/settings/LoggerSettings$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/davils/kheck/konfig/settings/LoggerSettings;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/davils/kheck/konfig/settings/LoggerSettings;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+}
+
+public final class com/davils/kheck/konfig/settings/LoggerSettings$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/kheck/konfig/settings/LoggingSettings : com/davils/kore/core/validation/Validatable {
+	public static final field Companion Lcom/davils/kheck/konfig/settings/LoggingSettings$Companion;
+	public fun <init> ()V
+	public fun <init> (Lcom/davils/kheck/api/LogLevel;Ljava/util/Map;Lcom/davils/kheck/konfig/settings/MaskingSettings;Lcom/davils/kheck/konfig/settings/SamplingSettings;Lcom/davils/kheck/konfig/settings/IntakeSettings;Lcom/davils/kheck/konfig/settings/EnrichmentSettings;Ljava/util/Map;)V
+	public synthetic fun <init> (Lcom/davils/kheck/api/LogLevel;Ljava/util/Map;Lcom/davils/kheck/konfig/settings/MaskingSettings;Lcom/davils/kheck/konfig/settings/SamplingSettings;Lcom/davils/kheck/konfig/settings/IntakeSettings;Lcom/davils/kheck/konfig/settings/EnrichmentSettings;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEnrichment ()Lcom/davils/kheck/konfig/settings/EnrichmentSettings;
+	public final fun getIntake ()Lcom/davils/kheck/konfig/settings/IntakeSettings;
+	public final fun getLevel ()Lcom/davils/kheck/api/LogLevel;
+	public final fun getLoggers ()Ljava/util/Map;
+	public final fun getMasking ()Lcom/davils/kheck/konfig/settings/MaskingSettings;
+	public final fun getSampling ()Lcom/davils/kheck/konfig/settings/SamplingSettings;
+	public final fun getSinks ()Ljava/util/Map;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public final synthetic class com/davils/kheck/konfig/settings/LoggingSettings$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/davils/kheck/konfig/settings/LoggingSettings$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/davils/kheck/konfig/settings/LoggingSettings;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/davils/kheck/konfig/settings/LoggingSettings;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+}
+
+public final class com/davils/kheck/konfig/settings/LoggingSettings$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/kheck/konfig/settings/MaskingSettings : com/davils/kore/core/validation/Validatable {
+	public static final field Companion Lcom/davils/kheck/konfig/settings/MaskingSettings$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/Boolean;Ljava/util/List;Ljava/util/List;Lcom/davils/kheck/core/mask/Mask;Lcom/davils/konfig/core/secret/Secret;)V
+	public synthetic fun <init> (Ljava/lang/Boolean;Ljava/util/List;Ljava/util/List;Lcom/davils/kheck/core/mask/Mask;Lcom/davils/konfig/core/secret/Secret;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHashKey ()Lcom/davils/konfig/core/secret/Secret;
+	public final fun getKeys ()Ljava/util/List;
+	public final fun getMask ()Lcom/davils/kheck/core/mask/Mask;
+	public final fun getRules ()Ljava/util/List;
+	public fun hashCode ()I
+	public final fun isDefaultsIncluded ()Ljava/lang/Boolean;
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public final synthetic class com/davils/kheck/konfig/settings/MaskingSettings$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/davils/kheck/konfig/settings/MaskingSettings$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/davils/kheck/konfig/settings/MaskingSettings;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/davils/kheck/konfig/settings/MaskingSettings;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+}
+
+public final class com/davils/kheck/konfig/settings/MaskingSettings$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/kheck/konfig/settings/RateLimitSettings : com/davils/kore/core/validation/Validatable {
+	public static final field Companion Lcom/davils/kheck/konfig/settings/RateLimitSettings$Companion;
+	public fun <init> ()V
+	public synthetic fun <init> (IJLcom/davils/kheck/core/sample/RateLimitKey;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (IJLcom/davils/kheck/core/sample/RateLimitKey;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getKey ()Lcom/davils/kheck/core/sample/RateLimitKey;
+	public final fun getPer-UwyO8pc ()J
+	public final fun getRecords ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public final synthetic class com/davils/kheck/konfig/settings/RateLimitSettings$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/davils/kheck/konfig/settings/RateLimitSettings$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/davils/kheck/konfig/settings/RateLimitSettings;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/davils/kheck/konfig/settings/RateLimitSettings;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+}
+
+public final class com/davils/kheck/konfig/settings/RateLimitSettings$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/kheck/konfig/settings/RetentionSettings {
+	public static final field Companion Lcom/davils/kheck/konfig/settings/RetentionSettings$Companion;
+	public fun <init> ()V
+	public synthetic fun <init> (Ljava/lang/Integer;Lkotlin/time/Duration;Lcom/davils/kore/core/size/DataSize;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/Integer;Lkotlin/time/Duration;Lcom/davils/kore/core/size/DataSize;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMaxAge-FghU774 ()Lkotlin/time/Duration;
+	public final fun getMaxFiles ()Ljava/lang/Integer;
+	public final fun getMaxTotalSize-Lr1ItkE ()Lcom/davils/kore/core/size/DataSize;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/davils/kheck/konfig/settings/RetentionSettings$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/davils/kheck/konfig/settings/RetentionSettings$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/davils/kheck/konfig/settings/RetentionSettings;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/davils/kheck/konfig/settings/RetentionSettings;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+}
+
+public final class com/davils/kheck/konfig/settings/RetentionSettings$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/kheck/konfig/settings/RotationSettings : com/davils/kore/core/validation/Validatable {
+	public static final field Companion Lcom/davils/kheck/konfig/settings/RotationSettings$Companion;
+	public fun <init> ()V
+	public synthetic fun <init> (Lcom/davils/kore/core/size/DataSize;Lcom/davils/kheck/katalog/rotation/RotationInterval;Ljava/lang/String;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Lcom/davils/kore/core/size/DataSize;Lcom/davils/kheck/katalog/rotation/RotationInterval;Ljava/lang/String;ZLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getInterval ()Lcom/davils/kheck/katalog/rotation/RotationInterval;
+	public final fun getMaxSize-Lr1ItkE ()Lcom/davils/kore/core/size/DataSize;
+	public final fun getZone ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun isRotatedOnStart ()Z
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public final synthetic class com/davils/kheck/konfig/settings/RotationSettings$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/davils/kheck/konfig/settings/RotationSettings$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/davils/kheck/konfig/settings/RotationSettings;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/davils/kheck/konfig/settings/RotationSettings;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+}
+
+public final class com/davils/kheck/konfig/settings/RotationSettings$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/davils/kheck/konfig/settings/SamplingSettings : com/davils/kore/core/validation/Validatable {
+	public static final field Companion Lcom/davils/kheck/konfig/settings/SamplingSettings$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/Double;Lcom/davils/kheck/api/LogLevel;Lcom/davils/kheck/konfig/settings/DeduplicationSettings;Lcom/davils/kheck/konfig/settings/RateLimitSettings;)V
+	public synthetic fun <init> (Ljava/lang/Double;Lcom/davils/kheck/api/LogLevel;Lcom/davils/kheck/konfig/settings/DeduplicationSettings;Lcom/davils/kheck/konfig/settings/RateLimitSettings;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAlwaysFrom ()Lcom/davils/kheck/api/LogLevel;
+	public final fun getDeduplication ()Lcom/davils/kheck/konfig/settings/DeduplicationSettings;
+	public final fun getLimit ()Lcom/davils/kheck/konfig/settings/RateLimitSettings;
+	public final fun getRate ()Ljava/lang/Double;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public final synthetic class com/davils/kheck/konfig/settings/SamplingSettings$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/davils/kheck/konfig/settings/SamplingSettings$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/davils/kheck/konfig/settings/SamplingSettings;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/davils/kheck/konfig/settings/SamplingSettings;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+}
+
+public final class com/davils/kheck/konfig/settings/SamplingSettings$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public abstract class com/davils/kheck/konfig/settings/SinkSettings : com/davils/kore/core/validation/Validatable {
+	public static final field Companion Lcom/davils/kheck/konfig/settings/SinkSettings$Companion;
+	public synthetic fun <init> (ILkotlinx/serialization/internal/SerializationConstructorMarker;)V
+	public abstract fun getCapacity ()Ljava/lang/Integer;
+	public abstract fun getFallback ()Ljava/lang/String;
+	public abstract fun getFormat ()Lcom/davils/kheck/konfig/settings/FormatSettings;
+	public abstract fun getIntegrity ()Lcom/davils/kheck/konfig/settings/IntegritySettings;
+	public abstract fun getLevel ()Lcom/davils/kheck/api/LogLevel;
+	public abstract fun getMarkers ()Ljava/util/List;
+	public abstract fun getMaxBatch ()Ljava/lang/Integer;
+	public abstract fun getOverflow ()Lcom/davils/kheck/core/sink/LogOverflow;
+	public abstract fun isExclusive ()Z
+	public static final synthetic fun write$Self (Lcom/davils/kheck/konfig/settings/SinkSettings;Lkotlinx/serialization/encoding/CompositeEncoder;Lkotlinx/serialization/descriptors/SerialDescriptor;)V
+}
+
+public final class com/davils/kheck/konfig/settings/SinkSettings$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+

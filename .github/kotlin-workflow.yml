@@ -30,6 +30,7 @@ check:
       - ":kheck-slf4j:clean"
       - ":kheck-jul:clean"
       - ":kheck-katalog:clean"
+      - ":kheck-konfig:clean"
     tasks:
       - ":kheck-api:jvmJar"
       - ":kheck-core:jvmJar"
@@ -37,6 +38,7 @@ check:
       - ":kheck-jul:jar"
       - ":kheck-testing:jvmJar"
       - ":kheck-katalog:jvmJar"
+      - ":kheck-konfig:jvmJar"
     artifacts:
       - "kheck-api/build/libs/*.jar"
       - "kheck-core/build/libs/*.jar"
@@ -44,6 +46,7 @@ check:
       - "kheck-jul/build/libs/*.jar"
       - "kheck-testing/build/libs/*.jar"
       - "kheck-katalog/build/libs/*.jar"
+      - "kheck-konfig/build/libs/*.jar"
 
 policy:
   # Scheduling, timers and line breaks differ on Windows, and kheck's race and stress tests run real threads, so
@@ -78,6 +81,7 @@ publish:
     - ":kheck-jul:publishAllPublicationsToDavilsRepository"
     - ":kheck-testing:publishAllPublicationsToDavilsRepository"
     - ":kheck-katalog:publishAllPublicationsToDavilsRepository"
+    - ":kheck-konfig:publishAllPublicationsToDavilsRepository"
     - ":kheck-bom:publishAllPublicationsToDavilsRepository"
 
 snapshot:
@@ -131,6 +135,15 @@ release:
       - path: com/davils/kheck-katalog
         artifact: kheck-katalog
         task: ":kheck-katalog:publishKotlinMultiplatformPublicationToDavilsRepository"
+      - path: com/davils/kheck-konfig-jvm
+        artifact: kheck-konfig-jvm
+        task: ":kheck-konfig:publishJvmPublicationToDavilsRepository"
+      - path: com/davils/kheck-konfig-wasm-js
+        artifact: kheck-konfig-wasm-js
+        task: ":kheck-konfig:publishWasmJsPublicationToDavilsRepository"
+      - path: com/davils/kheck-konfig
+        artifact: kheck-konfig
+        task: ":kheck-konfig:publishKotlinMultiplatformPublicationToDavilsRepository"
       - path: com/davils/kheck-bom
         artifact: kheck-bom
         task: ":kheck-bom:publishMavenPublicationToDavilsRepository"
@@ -146,6 +159,8 @@ release:
       - "kheck-testing/build/libs/*.klib"
       - "kheck-katalog/build/libs/*.jar"
       - "kheck-katalog/build/libs/*.klib"
+      - "kheck-konfig/build/libs/*.jar"
+      - "kheck-konfig/build/libs/*.klib"
   github-release:
     enabled: false
 

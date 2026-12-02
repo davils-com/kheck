@@ -10,6 +10,7 @@
 /kheck-slf4j/api/                    @davils-com/maintainers
 /kheck-jul/api/                      @davils-com/maintainers
 /kheck-katalog/api/                  @davils-com/maintainers
+/kheck-konfig/api/                   @davils-com/maintainers
 
 # Anything that decides what CI trusts or what leaves the build.
 /.github/workflows/                   @davils-com/maintainers

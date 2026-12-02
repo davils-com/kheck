@@ -94,6 +94,7 @@ kreate {
                 ":kheck-slf4j",
                 ":kheck-jul",
                 ":kheck-katalog",
+                ":kheck-konfig",
             )
         }
 

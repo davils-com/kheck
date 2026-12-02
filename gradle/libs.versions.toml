@@ -8,6 +8,7 @@ kontinuity = "1.2.1"
 krypt = "1.2.0"
 knot = "2.0.0"
 katalog = "1.1.0"
+konfig = "1.0.1"
 coroutines = "1.11.0"
 serialization = "1.13.0"
 datetime = "0.8.0"
@@ -21,6 +22,7 @@ tooling-bouncycastle = "1.87"
 
 [libraries]
 kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
+kotlin-serialization-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-serialization", version.ref = "kotlin" }
 kreate-gradle-plugin = { module = "com.davils.kreate:com.davils.kreate.gradle.plugin", version.ref = "kreate" }
 kore-core = { module = "com.davils:kore-core", version.ref = "kore" }
 kore-testing = { module = "com.davils:kore-testing", version.ref = "kore" }
@@ -38,8 +40,12 @@ knot-testing = { module = "com.davils:knot-testing", version.ref = "knot" }
 katalog-core = { module = "com.davils:katalog-core", version.ref = "katalog" }
 katalog-local = { module = "com.davils:katalog-local", version.ref = "katalog" }
 katalog-testing = { module = "com.davils:katalog-testing", version.ref = "katalog" }
+konfig-core = { module = "com.davils:konfig-core", version.ref = "konfig" }
+konfig-store = { module = "com.davils:konfig-store", version.ref = "konfig" }
+konfig-testing = { module = "com.davils:konfig-testing", version.ref = "konfig" }
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
 kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }
+kotlinx-serialization-core = { module = "org.jetbrains.kotlinx:kotlinx-serialization-core", version.ref = "serialization" }
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization" }
 kotlinx-datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.ref = "datetime" }
 slf4j-api = { module = "org.slf4j:slf4j-api", version.ref = "slf4j" }
@@ -47,5 +53,6 @@ slf4j-api = { module = "org.slf4j:slf4j-api", version.ref = "slf4j" }
 [bundles]
 build-logic = [
     "kotlin-gradle-plugin",
+    "kotlin-serialization-gradle-plugin",
     "kreate-gradle-plugin"
 ]

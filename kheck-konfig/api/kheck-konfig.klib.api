@@ -1,0 +1,551 @@
+// Klib ABI Dump
+// Targets: [wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.davils:kheck-konfig>
+final enum class com.davils.kheck.konfig.settings/FormatType : kotlin/Enum<com.davils.kheck.konfig.settings/FormatType> { // com.davils.kheck.konfig.settings/FormatType|null[0]
+    enum entry Json // com.davils.kheck.konfig.settings/FormatType.Json|null[0]
+    enum entry Plain // com.davils.kheck.konfig.settings/FormatType.Plain|null[0]
+
+    final val entries // com.davils.kheck.konfig.settings/FormatType.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.davils.kheck.konfig.settings/FormatType> // com.davils.kheck.konfig.settings/FormatType.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.davils.kheck.konfig.settings/FormatType // com.davils.kheck.konfig.settings/FormatType.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.davils.kheck.konfig.settings/FormatType> // com.davils.kheck.konfig.settings/FormatType.values|values#static(){}[0]
+}
+
+final class com.davils.kheck.konfig.settings/ConsoleSinkSettings : com.davils.kheck.konfig.settings/SinkSettings { // com.davils.kheck.konfig.settings/ConsoleSinkSettings|null[0]
+    constructor <init>(com.davils.kheck.core.terminal/ConsoleTarget = ..., com.davils.kheck.api/LogLevel? = ..., com.davils.kheck.konfig.settings/FormatSettings? = ..., com.davils.kheck.core.sink/LogOverflow? = ..., kotlin/Int? = ..., kotlin/Int? = ..., kotlin.collections/List<kotlin/String> = ..., kotlin/Boolean = ..., kotlin/String? = ..., com.davils.kheck.konfig.settings/IntegritySettings? = ...) // com.davils.kheck.konfig.settings/ConsoleSinkSettings.<init>|<init>(com.davils.kheck.core.terminal.ConsoleTarget;com.davils.kheck.api.LogLevel?;com.davils.kheck.konfig.settings.FormatSettings?;com.davils.kheck.core.sink.LogOverflow?;kotlin.Int?;kotlin.Int?;kotlin.collections.List<kotlin.String>;kotlin.Boolean;kotlin.String?;com.davils.kheck.konfig.settings.IntegritySettings?){}[0]
+
+    final val capacity // com.davils.kheck.konfig.settings/ConsoleSinkSettings.capacity|{}capacity[0]
+        final fun <get-capacity>(): kotlin/Int? // com.davils.kheck.konfig.settings/ConsoleSinkSettings.capacity.<get-capacity>|<get-capacity>(){}[0]
+    final val fallback // com.davils.kheck.konfig.settings/ConsoleSinkSettings.fallback|{}fallback[0]
+        final fun <get-fallback>(): kotlin/String? // com.davils.kheck.konfig.settings/ConsoleSinkSettings.fallback.<get-fallback>|<get-fallback>(){}[0]
+    final val format // com.davils.kheck.konfig.settings/ConsoleSinkSettings.format|{}format[0]
+        final fun <get-format>(): com.davils.kheck.konfig.settings/FormatSettings? // com.davils.kheck.konfig.settings/ConsoleSinkSettings.format.<get-format>|<get-format>(){}[0]
+    final val integrity // com.davils.kheck.konfig.settings/ConsoleSinkSettings.integrity|{}integrity[0]
+        final fun <get-integrity>(): com.davils.kheck.konfig.settings/IntegritySettings? // com.davils.kheck.konfig.settings/ConsoleSinkSettings.integrity.<get-integrity>|<get-integrity>(){}[0]
+    final val isExclusive // com.davils.kheck.konfig.settings/ConsoleSinkSettings.isExclusive|{}isExclusive[0]
+        final fun <get-isExclusive>(): kotlin/Boolean // com.davils.kheck.konfig.settings/ConsoleSinkSettings.isExclusive.<get-isExclusive>|<get-isExclusive>(){}[0]
+    final val level // com.davils.kheck.konfig.settings/ConsoleSinkSettings.level|{}level[0]
+        final fun <get-level>(): com.davils.kheck.api/LogLevel? // com.davils.kheck.konfig.settings/ConsoleSinkSettings.level.<get-level>|<get-level>(){}[0]
+    final val markers // com.davils.kheck.konfig.settings/ConsoleSinkSettings.markers|{}markers[0]
+        final fun <get-markers>(): kotlin.collections/List<kotlin/String> // com.davils.kheck.konfig.settings/ConsoleSinkSettings.markers.<get-markers>|<get-markers>(){}[0]
+    final val maxBatch // com.davils.kheck.konfig.settings/ConsoleSinkSettings.maxBatch|{}maxBatch[0]
+        final fun <get-maxBatch>(): kotlin/Int? // com.davils.kheck.konfig.settings/ConsoleSinkSettings.maxBatch.<get-maxBatch>|<get-maxBatch>(){}[0]
+    final val overflow // com.davils.kheck.konfig.settings/ConsoleSinkSettings.overflow|{}overflow[0]
+        final fun <get-overflow>(): com.davils.kheck.core.sink/LogOverflow? // com.davils.kheck.konfig.settings/ConsoleSinkSettings.overflow.<get-overflow>|<get-overflow>(){}[0]
+    final val target // com.davils.kheck.konfig.settings/ConsoleSinkSettings.target|{}target[0]
+        final fun <get-target>(): com.davils.kheck.core.terminal/ConsoleTarget // com.davils.kheck.konfig.settings/ConsoleSinkSettings.target.<get-target>|<get-target>(){}[0]
+
+    final fun (com.davils.kore.core.validation/ValidationScope).validate() // com.davils.kheck.konfig.settings/ConsoleSinkSettings.validate|validate@com.davils.kore.core.validation.ValidationScope(){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kheck.konfig.settings/ConsoleSinkSettings.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.kheck.konfig.settings/ConsoleSinkSettings.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.kheck.konfig.settings/ConsoleSinkSettings.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<com.davils.kheck.konfig.settings/ConsoleSinkSettings> { // com.davils.kheck.konfig.settings/ConsoleSinkSettings.$serializer|null[0]
+        final val descriptor // com.davils.kheck.konfig.settings/ConsoleSinkSettings.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // com.davils.kheck.konfig.settings/ConsoleSinkSettings.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // com.davils.kheck.konfig.settings/ConsoleSinkSettings.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): com.davils.kheck.konfig.settings/ConsoleSinkSettings // com.davils.kheck.konfig.settings/ConsoleSinkSettings.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, com.davils.kheck.konfig.settings/ConsoleSinkSettings) // com.davils.kheck.konfig.settings/ConsoleSinkSettings.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;com.davils.kheck.konfig.settings.ConsoleSinkSettings){}[0]
+    }
+
+    final object Companion { // com.davils.kheck.konfig.settings/ConsoleSinkSettings.Companion|null[0]
+        final val $childSerializers // com.davils.kheck.konfig.settings/ConsoleSinkSettings.Companion.$childSerializers|{}$childSerializers[0]
+
+        final fun serializer(): kotlinx.serialization/KSerializer<com.davils.kheck.konfig.settings/ConsoleSinkSettings> // com.davils.kheck.konfig.settings/ConsoleSinkSettings.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class com.davils.kheck.konfig.settings/DeduplicationSettings : com.davils.kore.core.validation/Validatable { // com.davils.kheck.konfig.settings/DeduplicationSettings|null[0]
+    constructor <init>(kotlin.time/Duration = ..., kotlin/Int = ...) // com.davils.kheck.konfig.settings/DeduplicationSettings.<init>|<init>(kotlin.time.Duration;kotlin.Int){}[0]
+
+    final val maxEntries // com.davils.kheck.konfig.settings/DeduplicationSettings.maxEntries|{}maxEntries[0]
+        final fun <get-maxEntries>(): kotlin/Int // com.davils.kheck.konfig.settings/DeduplicationSettings.maxEntries.<get-maxEntries>|<get-maxEntries>(){}[0]
+    final val window // com.davils.kheck.konfig.settings/DeduplicationSettings.window|{}window[0]
+        final fun <get-window>(): kotlin.time/Duration // com.davils.kheck.konfig.settings/DeduplicationSettings.window.<get-window>|<get-window>(){}[0]
+
+    final fun (com.davils.kore.core.validation/ValidationScope).validate() // com.davils.kheck.konfig.settings/DeduplicationSettings.validate|validate@com.davils.kore.core.validation.ValidationScope(){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kheck.konfig.settings/DeduplicationSettings.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.kheck.konfig.settings/DeduplicationSettings.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.kheck.konfig.settings/DeduplicationSettings.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<com.davils.kheck.konfig.settings/DeduplicationSettings> { // com.davils.kheck.konfig.settings/DeduplicationSettings.$serializer|null[0]
+        final val descriptor // com.davils.kheck.konfig.settings/DeduplicationSettings.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // com.davils.kheck.konfig.settings/DeduplicationSettings.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // com.davils.kheck.konfig.settings/DeduplicationSettings.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): com.davils.kheck.konfig.settings/DeduplicationSettings // com.davils.kheck.konfig.settings/DeduplicationSettings.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, com.davils.kheck.konfig.settings/DeduplicationSettings) // com.davils.kheck.konfig.settings/DeduplicationSettings.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;com.davils.kheck.konfig.settings.DeduplicationSettings){}[0]
+    }
+
+    final object Companion { // com.davils.kheck.konfig.settings/DeduplicationSettings.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<com.davils.kheck.konfig.settings/DeduplicationSettings> // com.davils.kheck.konfig.settings/DeduplicationSettings.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class com.davils.kheck.konfig.settings/EnrichmentSettings { // com.davils.kheck.konfig.settings/EnrichmentSettings|null[0]
+    constructor <init>(kotlin.collections/Map<kotlin/String, kotlin/String> = ..., kotlin/Boolean = ..., kotlin/Boolean = ..., kotlin/Boolean = ...) // com.davils.kheck.konfig.settings/EnrichmentSettings.<init>|<init>(kotlin.collections.Map<kotlin.String,kotlin.String>;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean){}[0]
+
+    final val fields // com.davils.kheck.konfig.settings/EnrichmentSettings.fields|{}fields[0]
+        final fun <get-fields>(): kotlin.collections/Map<kotlin/String, kotlin/String> // com.davils.kheck.konfig.settings/EnrichmentSettings.fields.<get-fields>|<get-fields>(){}[0]
+    final val isHostnameIncluded // com.davils.kheck.konfig.settings/EnrichmentSettings.isHostnameIncluded|{}isHostnameIncluded[0]
+        final fun <get-isHostnameIncluded>(): kotlin/Boolean // com.davils.kheck.konfig.settings/EnrichmentSettings.isHostnameIncluded.<get-isHostnameIncluded>|<get-isHostnameIncluded>(){}[0]
+    final val isProcessIdIncluded // com.davils.kheck.konfig.settings/EnrichmentSettings.isProcessIdIncluded|{}isProcessIdIncluded[0]
+        final fun <get-isProcessIdIncluded>(): kotlin/Boolean // com.davils.kheck.konfig.settings/EnrichmentSettings.isProcessIdIncluded.<get-isProcessIdIncluded>|<get-isProcessIdIncluded>(){}[0]
+    final val isUserIncluded // com.davils.kheck.konfig.settings/EnrichmentSettings.isUserIncluded|{}isUserIncluded[0]
+        final fun <get-isUserIncluded>(): kotlin/Boolean // com.davils.kheck.konfig.settings/EnrichmentSettings.isUserIncluded.<get-isUserIncluded>|<get-isUserIncluded>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kheck.konfig.settings/EnrichmentSettings.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.kheck.konfig.settings/EnrichmentSettings.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.kheck.konfig.settings/EnrichmentSettings.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<com.davils.kheck.konfig.settings/EnrichmentSettings> { // com.davils.kheck.konfig.settings/EnrichmentSettings.$serializer|null[0]
+        final val descriptor // com.davils.kheck.konfig.settings/EnrichmentSettings.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // com.davils.kheck.konfig.settings/EnrichmentSettings.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // com.davils.kheck.konfig.settings/EnrichmentSettings.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): com.davils.kheck.konfig.settings/EnrichmentSettings // com.davils.kheck.konfig.settings/EnrichmentSettings.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, com.davils.kheck.konfig.settings/EnrichmentSettings) // com.davils.kheck.konfig.settings/EnrichmentSettings.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;com.davils.kheck.konfig.settings.EnrichmentSettings){}[0]
+    }
+
+    final object Companion { // com.davils.kheck.konfig.settings/EnrichmentSettings.Companion|null[0]
+        final val $childSerializers // com.davils.kheck.konfig.settings/EnrichmentSettings.Companion.$childSerializers|{}$childSerializers[0]
+
+        final fun serializer(): kotlinx.serialization/KSerializer<com.davils.kheck.konfig.settings/EnrichmentSettings> // com.davils.kheck.konfig.settings/EnrichmentSettings.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class com.davils.kheck.konfig.settings/FileSinkSettings : com.davils.kheck.konfig.settings/SinkSettings { // com.davils.kheck.konfig.settings/FileSinkSettings|null[0]
+    constructor <init>(kotlin/String = ..., com.davils.kheck.konfig.settings/RotationSettings = ..., com.davils.kheck.konfig.settings/RetentionSettings = ..., com.davils.kheck.katalog/LogCompression? = ..., com.davils.kheck.katalog/Durability? = ..., com.davils.kheck.katalog/LockMode? = ..., kotlin.time/Duration? = ..., com.davils.kore.core.size/DataSize? = ..., com.davils.kheck.api/LogLevel? = ..., com.davils.kheck.konfig.settings/FormatSettings? = ..., com.davils.kheck.core.sink/LogOverflow? = ..., kotlin/Int? = ..., kotlin/Int? = ..., kotlin.collections/List<kotlin/String> = ..., kotlin/Boolean = ..., kotlin/String? = ..., com.davils.kheck.konfig.settings/IntegritySettings? = ...) // com.davils.kheck.konfig.settings/FileSinkSettings.<init>|<init>(kotlin.String;com.davils.kheck.konfig.settings.RotationSettings;com.davils.kheck.konfig.settings.RetentionSettings;com.davils.kheck.katalog.LogCompression?;com.davils.kheck.katalog.Durability?;com.davils.kheck.katalog.LockMode?;kotlin.time.Duration?;com.davils.kore.core.size.DataSize?;com.davils.kheck.api.LogLevel?;com.davils.kheck.konfig.settings.FormatSettings?;com.davils.kheck.core.sink.LogOverflow?;kotlin.Int?;kotlin.Int?;kotlin.collections.List<kotlin.String>;kotlin.Boolean;kotlin.String?;com.davils.kheck.konfig.settings.IntegritySettings?){}[0]
+
+    final val capacity // com.davils.kheck.konfig.settings/FileSinkSettings.capacity|{}capacity[0]
+        final fun <get-capacity>(): kotlin/Int? // com.davils.kheck.konfig.settings/FileSinkSettings.capacity.<get-capacity>|<get-capacity>(){}[0]
+    final val compression // com.davils.kheck.konfig.settings/FileSinkSettings.compression|{}compression[0]
+        final fun <get-compression>(): com.davils.kheck.katalog/LogCompression? // com.davils.kheck.konfig.settings/FileSinkSettings.compression.<get-compression>|<get-compression>(){}[0]
+    final val durability // com.davils.kheck.konfig.settings/FileSinkSettings.durability|{}durability[0]
+        final fun <get-durability>(): com.davils.kheck.katalog/Durability? // com.davils.kheck.konfig.settings/FileSinkSettings.durability.<get-durability>|<get-durability>(){}[0]
+    final val fallback // com.davils.kheck.konfig.settings/FileSinkSettings.fallback|{}fallback[0]
+        final fun <get-fallback>(): kotlin/String? // com.davils.kheck.konfig.settings/FileSinkSettings.fallback.<get-fallback>|<get-fallback>(){}[0]
+    final val format // com.davils.kheck.konfig.settings/FileSinkSettings.format|{}format[0]
+        final fun <get-format>(): com.davils.kheck.konfig.settings/FormatSettings? // com.davils.kheck.konfig.settings/FileSinkSettings.format.<get-format>|<get-format>(){}[0]
+    final val integrity // com.davils.kheck.konfig.settings/FileSinkSettings.integrity|{}integrity[0]
+        final fun <get-integrity>(): com.davils.kheck.konfig.settings/IntegritySettings? // com.davils.kheck.konfig.settings/FileSinkSettings.integrity.<get-integrity>|<get-integrity>(){}[0]
+    final val isExclusive // com.davils.kheck.konfig.settings/FileSinkSettings.isExclusive|{}isExclusive[0]
+        final fun <get-isExclusive>(): kotlin/Boolean // com.davils.kheck.konfig.settings/FileSinkSettings.isExclusive.<get-isExclusive>|<get-isExclusive>(){}[0]
+    final val level // com.davils.kheck.konfig.settings/FileSinkSettings.level|{}level[0]
+        final fun <get-level>(): com.davils.kheck.api/LogLevel? // com.davils.kheck.konfig.settings/FileSinkSettings.level.<get-level>|<get-level>(){}[0]
+    final val lock // com.davils.kheck.konfig.settings/FileSinkSettings.lock|{}lock[0]
+        final fun <get-lock>(): com.davils.kheck.katalog/LockMode? // com.davils.kheck.konfig.settings/FileSinkSettings.lock.<get-lock>|<get-lock>(){}[0]
+    final val lockTimeout // com.davils.kheck.konfig.settings/FileSinkSettings.lockTimeout|{}lockTimeout[0]
+        final fun <get-lockTimeout>(): kotlin.time/Duration? // com.davils.kheck.konfig.settings/FileSinkSettings.lockTimeout.<get-lockTimeout>|<get-lockTimeout>(){}[0]
+    final val markers // com.davils.kheck.konfig.settings/FileSinkSettings.markers|{}markers[0]
+        final fun <get-markers>(): kotlin.collections/List<kotlin/String> // com.davils.kheck.konfig.settings/FileSinkSettings.markers.<get-markers>|<get-markers>(){}[0]
+    final val maxBatch // com.davils.kheck.konfig.settings/FileSinkSettings.maxBatch|{}maxBatch[0]
+        final fun <get-maxBatch>(): kotlin/Int? // com.davils.kheck.konfig.settings/FileSinkSettings.maxBatch.<get-maxBatch>|<get-maxBatch>(){}[0]
+    final val maxWrite // com.davils.kheck.konfig.settings/FileSinkSettings.maxWrite|{}maxWrite[0]
+        final fun <get-maxWrite>(): com.davils.kore.core.size/DataSize? // com.davils.kheck.konfig.settings/FileSinkSettings.maxWrite.<get-maxWrite>|<get-maxWrite>(){}[0]
+    final val overflow // com.davils.kheck.konfig.settings/FileSinkSettings.overflow|{}overflow[0]
+        final fun <get-overflow>(): com.davils.kheck.core.sink/LogOverflow? // com.davils.kheck.konfig.settings/FileSinkSettings.overflow.<get-overflow>|<get-overflow>(){}[0]
+    final val path // com.davils.kheck.konfig.settings/FileSinkSettings.path|{}path[0]
+        final fun <get-path>(): kotlin/String // com.davils.kheck.konfig.settings/FileSinkSettings.path.<get-path>|<get-path>(){}[0]
+    final val retention // com.davils.kheck.konfig.settings/FileSinkSettings.retention|{}retention[0]
+        final fun <get-retention>(): com.davils.kheck.konfig.settings/RetentionSettings // com.davils.kheck.konfig.settings/FileSinkSettings.retention.<get-retention>|<get-retention>(){}[0]
+    final val rotation // com.davils.kheck.konfig.settings/FileSinkSettings.rotation|{}rotation[0]
+        final fun <get-rotation>(): com.davils.kheck.konfig.settings/RotationSettings // com.davils.kheck.konfig.settings/FileSinkSettings.rotation.<get-rotation>|<get-rotation>(){}[0]
+
+    final fun (com.davils.kore.core.validation/ValidationScope).validate() // com.davils.kheck.konfig.settings/FileSinkSettings.validate|validate@com.davils.kore.core.validation.ValidationScope(){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kheck.konfig.settings/FileSinkSettings.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.kheck.konfig.settings/FileSinkSettings.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.kheck.konfig.settings/FileSinkSettings.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<com.davils.kheck.konfig.settings/FileSinkSettings> { // com.davils.kheck.konfig.settings/FileSinkSettings.$serializer|null[0]
+        final val descriptor // com.davils.kheck.konfig.settings/FileSinkSettings.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // com.davils.kheck.konfig.settings/FileSinkSettings.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // com.davils.kheck.konfig.settings/FileSinkSettings.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): com.davils.kheck.konfig.settings/FileSinkSettings // com.davils.kheck.konfig.settings/FileSinkSettings.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, com.davils.kheck.konfig.settings/FileSinkSettings) // com.davils.kheck.konfig.settings/FileSinkSettings.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;com.davils.kheck.konfig.settings.FileSinkSettings){}[0]
+    }
+
+    final object Companion { // com.davils.kheck.konfig.settings/FileSinkSettings.Companion|null[0]
+        final val $childSerializers // com.davils.kheck.konfig.settings/FileSinkSettings.Companion.$childSerializers|{}$childSerializers[0]
+
+        final fun serializer(): kotlinx.serialization/KSerializer<com.davils.kheck.konfig.settings/FileSinkSettings> // com.davils.kheck.konfig.settings/FileSinkSettings.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class com.davils.kheck.konfig.settings/FormatSettings : com.davils.kore.core.validation/Validatable { // com.davils.kheck.konfig.settings/FormatSettings|null[0]
+    constructor <init>(com.davils.kheck.konfig.settings/FormatType = ..., com.davils.kheck.core.format.json/JsonLayout? = ..., com.davils.kheck.core.style/ColorMode? = ..., kotlin/String? = ...) // com.davils.kheck.konfig.settings/FormatSettings.<init>|<init>(com.davils.kheck.konfig.settings.FormatType;com.davils.kheck.core.format.json.JsonLayout?;com.davils.kheck.core.style.ColorMode?;kotlin.String?){}[0]
+
+    final val colors // com.davils.kheck.konfig.settings/FormatSettings.colors|{}colors[0]
+        final fun <get-colors>(): com.davils.kheck.core.style/ColorMode? // com.davils.kheck.konfig.settings/FormatSettings.colors.<get-colors>|<get-colors>(){}[0]
+    final val layout // com.davils.kheck.konfig.settings/FormatSettings.layout|{}layout[0]
+        final fun <get-layout>(): com.davils.kheck.core.format.json/JsonLayout? // com.davils.kheck.konfig.settings/FormatSettings.layout.<get-layout>|<get-layout>(){}[0]
+    final val type // com.davils.kheck.konfig.settings/FormatSettings.type|{}type[0]
+        final fun <get-type>(): com.davils.kheck.konfig.settings/FormatType // com.davils.kheck.konfig.settings/FormatSettings.type.<get-type>|<get-type>(){}[0]
+    final val zone // com.davils.kheck.konfig.settings/FormatSettings.zone|{}zone[0]
+        final fun <get-zone>(): kotlin/String? // com.davils.kheck.konfig.settings/FormatSettings.zone.<get-zone>|<get-zone>(){}[0]
+
+    final fun (com.davils.kore.core.validation/ValidationScope).validate() // com.davils.kheck.konfig.settings/FormatSettings.validate|validate@com.davils.kore.core.validation.ValidationScope(){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kheck.konfig.settings/FormatSettings.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.kheck.konfig.settings/FormatSettings.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.kheck.konfig.settings/FormatSettings.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<com.davils.kheck.konfig.settings/FormatSettings> { // com.davils.kheck.konfig.settings/FormatSettings.$serializer|null[0]
+        final val descriptor // com.davils.kheck.konfig.settings/FormatSettings.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // com.davils.kheck.konfig.settings/FormatSettings.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // com.davils.kheck.konfig.settings/FormatSettings.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): com.davils.kheck.konfig.settings/FormatSettings // com.davils.kheck.konfig.settings/FormatSettings.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, com.davils.kheck.konfig.settings/FormatSettings) // com.davils.kheck.konfig.settings/FormatSettings.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;com.davils.kheck.konfig.settings.FormatSettings){}[0]
+    }
+
+    final object Companion { // com.davils.kheck.konfig.settings/FormatSettings.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<com.davils.kheck.konfig.settings/FormatSettings> // com.davils.kheck.konfig.settings/FormatSettings.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class com.davils.kheck.konfig.settings/IntakeSettings { // com.davils.kheck.konfig.settings/IntakeSettings|null[0]
+    constructor <init>(kotlin/Int? = ..., com.davils.kheck.core.sink/LogOverflow? = ...) // com.davils.kheck.konfig.settings/IntakeSettings.<init>|<init>(kotlin.Int?;com.davils.kheck.core.sink.LogOverflow?){}[0]
+
+    final val capacity // com.davils.kheck.konfig.settings/IntakeSettings.capacity|{}capacity[0]
+        final fun <get-capacity>(): kotlin/Int? // com.davils.kheck.konfig.settings/IntakeSettings.capacity.<get-capacity>|<get-capacity>(){}[0]
+    final val overflow // com.davils.kheck.konfig.settings/IntakeSettings.overflow|{}overflow[0]
+        final fun <get-overflow>(): com.davils.kheck.core.sink/LogOverflow? // com.davils.kheck.konfig.settings/IntakeSettings.overflow.<get-overflow>|<get-overflow>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kheck.konfig.settings/IntakeSettings.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.kheck.konfig.settings/IntakeSettings.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.kheck.konfig.settings/IntakeSettings.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<com.davils.kheck.konfig.settings/IntakeSettings> { // com.davils.kheck.konfig.settings/IntakeSettings.$serializer|null[0]
+        final val descriptor // com.davils.kheck.konfig.settings/IntakeSettings.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // com.davils.kheck.konfig.settings/IntakeSettings.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // com.davils.kheck.konfig.settings/IntakeSettings.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): com.davils.kheck.konfig.settings/IntakeSettings // com.davils.kheck.konfig.settings/IntakeSettings.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, com.davils.kheck.konfig.settings/IntakeSettings) // com.davils.kheck.konfig.settings/IntakeSettings.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;com.davils.kheck.konfig.settings.IntakeSettings){}[0]
+    }
+
+    final object Companion { // com.davils.kheck.konfig.settings/IntakeSettings.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<com.davils.kheck.konfig.settings/IntakeSettings> // com.davils.kheck.konfig.settings/IntakeSettings.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class com.davils.kheck.konfig.settings/IntegritySettings : com.davils.kore.core.validation/Validatable { // com.davils.kheck.konfig.settings/IntegritySettings|null[0]
+    constructor <init>(com.davils.konfig.core.secret/Secret = ..., com.davils.krypt.core.algorithm/MacAlgorithm = ...) // com.davils.kheck.konfig.settings/IntegritySettings.<init>|<init>(com.davils.konfig.core.secret.Secret;com.davils.krypt.core.algorithm.MacAlgorithm){}[0]
+
+    final val algorithm // com.davils.kheck.konfig.settings/IntegritySettings.algorithm|{}algorithm[0]
+        final fun <get-algorithm>(): com.davils.krypt.core.algorithm/MacAlgorithm // com.davils.kheck.konfig.settings/IntegritySettings.algorithm.<get-algorithm>|<get-algorithm>(){}[0]
+    final val key // com.davils.kheck.konfig.settings/IntegritySettings.key|{}key[0]
+        final fun <get-key>(): com.davils.konfig.core.secret/Secret // com.davils.kheck.konfig.settings/IntegritySettings.key.<get-key>|<get-key>(){}[0]
+
+    final fun (com.davils.kore.core.validation/ValidationScope).validate() // com.davils.kheck.konfig.settings/IntegritySettings.validate|validate@com.davils.kore.core.validation.ValidationScope(){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kheck.konfig.settings/IntegritySettings.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.kheck.konfig.settings/IntegritySettings.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.kheck.konfig.settings/IntegritySettings.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<com.davils.kheck.konfig.settings/IntegritySettings> { // com.davils.kheck.konfig.settings/IntegritySettings.$serializer|null[0]
+        final val descriptor // com.davils.kheck.konfig.settings/IntegritySettings.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // com.davils.kheck.konfig.settings/IntegritySettings.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // com.davils.kheck.konfig.settings/IntegritySettings.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): com.davils.kheck.konfig.settings/IntegritySettings // com.davils.kheck.konfig.settings/IntegritySettings.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, com.davils.kheck.konfig.settings/IntegritySettings) // com.davils.kheck.konfig.settings/IntegritySettings.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;com.davils.kheck.konfig.settings.IntegritySettings){}[0]
+    }
+
+    final object Companion { // com.davils.kheck.konfig.settings/IntegritySettings.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<com.davils.kheck.konfig.settings/IntegritySettings> // com.davils.kheck.konfig.settings/IntegritySettings.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class com.davils.kheck.konfig.settings/LoggerSettings { // com.davils.kheck.konfig.settings/LoggerSettings|null[0]
+    constructor <init>(com.davils.kheck.api/LogLevel? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin.collections/List<kotlin/String> = ...) // com.davils.kheck.konfig.settings/LoggerSettings.<init>|<init>(com.davils.kheck.api.LogLevel?;kotlin.Boolean?;kotlin.Boolean?;kotlin.collections.List<kotlin.String>){}[0]
+
+    final val isAdditive // com.davils.kheck.konfig.settings/LoggerSettings.isAdditive|{}isAdditive[0]
+        final fun <get-isAdditive>(): kotlin/Boolean? // com.davils.kheck.konfig.settings/LoggerSettings.isAdditive.<get-isAdditive>|<get-isAdditive>(){}[0]
+    final val isCallerIncluded // com.davils.kheck.konfig.settings/LoggerSettings.isCallerIncluded|{}isCallerIncluded[0]
+        final fun <get-isCallerIncluded>(): kotlin/Boolean? // com.davils.kheck.konfig.settings/LoggerSettings.isCallerIncluded.<get-isCallerIncluded>|<get-isCallerIncluded>(){}[0]
+    final val level // com.davils.kheck.konfig.settings/LoggerSettings.level|{}level[0]
+        final fun <get-level>(): com.davils.kheck.api/LogLevel? // com.davils.kheck.konfig.settings/LoggerSettings.level.<get-level>|<get-level>(){}[0]
+    final val sinks // com.davils.kheck.konfig.settings/LoggerSettings.sinks|{}sinks[0]
+        final fun <get-sinks>(): kotlin.collections/List<kotlin/String> // com.davils.kheck.konfig.settings/LoggerSettings.sinks.<get-sinks>|<get-sinks>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kheck.konfig.settings/LoggerSettings.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.kheck.konfig.settings/LoggerSettings.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.kheck.konfig.settings/LoggerSettings.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<com.davils.kheck.konfig.settings/LoggerSettings> { // com.davils.kheck.konfig.settings/LoggerSettings.$serializer|null[0]
+        final val descriptor // com.davils.kheck.konfig.settings/LoggerSettings.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // com.davils.kheck.konfig.settings/LoggerSettings.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // com.davils.kheck.konfig.settings/LoggerSettings.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): com.davils.kheck.konfig.settings/LoggerSettings // com.davils.kheck.konfig.settings/LoggerSettings.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, com.davils.kheck.konfig.settings/LoggerSettings) // com.davils.kheck.konfig.settings/LoggerSettings.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;com.davils.kheck.konfig.settings.LoggerSettings){}[0]
+    }
+
+    final object Companion { // com.davils.kheck.konfig.settings/LoggerSettings.Companion|null[0]
+        final val $childSerializers // com.davils.kheck.konfig.settings/LoggerSettings.Companion.$childSerializers|{}$childSerializers[0]
+
+        final fun serializer(): kotlinx.serialization/KSerializer<com.davils.kheck.konfig.settings/LoggerSettings> // com.davils.kheck.konfig.settings/LoggerSettings.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class com.davils.kheck.konfig.settings/LoggingSettings : com.davils.kore.core.validation/Validatable { // com.davils.kheck.konfig.settings/LoggingSettings|null[0]
+    constructor <init>(com.davils.kheck.api/LogLevel? = ..., kotlin.collections/Map<kotlin/String, com.davils.kheck.konfig.settings/LoggerSettings> = ..., com.davils.kheck.konfig.settings/MaskingSettings? = ..., com.davils.kheck.konfig.settings/SamplingSettings? = ..., com.davils.kheck.konfig.settings/IntakeSettings? = ..., com.davils.kheck.konfig.settings/EnrichmentSettings? = ..., kotlin.collections/Map<kotlin/String, com.davils.kheck.konfig.settings/SinkSettings> = ...) // com.davils.kheck.konfig.settings/LoggingSettings.<init>|<init>(com.davils.kheck.api.LogLevel?;kotlin.collections.Map<kotlin.String,com.davils.kheck.konfig.settings.LoggerSettings>;com.davils.kheck.konfig.settings.MaskingSettings?;com.davils.kheck.konfig.settings.SamplingSettings?;com.davils.kheck.konfig.settings.IntakeSettings?;com.davils.kheck.konfig.settings.EnrichmentSettings?;kotlin.collections.Map<kotlin.String,com.davils.kheck.konfig.settings.SinkSettings>){}[0]
+
+    final val enrichment // com.davils.kheck.konfig.settings/LoggingSettings.enrichment|{}enrichment[0]
+        final fun <get-enrichment>(): com.davils.kheck.konfig.settings/EnrichmentSettings? // com.davils.kheck.konfig.settings/LoggingSettings.enrichment.<get-enrichment>|<get-enrichment>(){}[0]
+    final val intake // com.davils.kheck.konfig.settings/LoggingSettings.intake|{}intake[0]
+        final fun <get-intake>(): com.davils.kheck.konfig.settings/IntakeSettings? // com.davils.kheck.konfig.settings/LoggingSettings.intake.<get-intake>|<get-intake>(){}[0]
+    final val level // com.davils.kheck.konfig.settings/LoggingSettings.level|{}level[0]
+        final fun <get-level>(): com.davils.kheck.api/LogLevel? // com.davils.kheck.konfig.settings/LoggingSettings.level.<get-level>|<get-level>(){}[0]
+    final val loggers // com.davils.kheck.konfig.settings/LoggingSettings.loggers|{}loggers[0]
+        final fun <get-loggers>(): kotlin.collections/Map<kotlin/String, com.davils.kheck.konfig.settings/LoggerSettings> // com.davils.kheck.konfig.settings/LoggingSettings.loggers.<get-loggers>|<get-loggers>(){}[0]
+    final val masking // com.davils.kheck.konfig.settings/LoggingSettings.masking|{}masking[0]
+        final fun <get-masking>(): com.davils.kheck.konfig.settings/MaskingSettings? // com.davils.kheck.konfig.settings/LoggingSettings.masking.<get-masking>|<get-masking>(){}[0]
+    final val sampling // com.davils.kheck.konfig.settings/LoggingSettings.sampling|{}sampling[0]
+        final fun <get-sampling>(): com.davils.kheck.konfig.settings/SamplingSettings? // com.davils.kheck.konfig.settings/LoggingSettings.sampling.<get-sampling>|<get-sampling>(){}[0]
+    final val sinks // com.davils.kheck.konfig.settings/LoggingSettings.sinks|{}sinks[0]
+        final fun <get-sinks>(): kotlin.collections/Map<kotlin/String, com.davils.kheck.konfig.settings/SinkSettings> // com.davils.kheck.konfig.settings/LoggingSettings.sinks.<get-sinks>|<get-sinks>(){}[0]
+
+    final fun (com.davils.kore.core.validation/ValidationScope).validate() // com.davils.kheck.konfig.settings/LoggingSettings.validate|validate@com.davils.kore.core.validation.ValidationScope(){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kheck.konfig.settings/LoggingSettings.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.kheck.konfig.settings/LoggingSettings.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.kheck.konfig.settings/LoggingSettings.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<com.davils.kheck.konfig.settings/LoggingSettings> { // com.davils.kheck.konfig.settings/LoggingSettings.$serializer|null[0]
+        final val descriptor // com.davils.kheck.konfig.settings/LoggingSettings.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // com.davils.kheck.konfig.settings/LoggingSettings.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // com.davils.kheck.konfig.settings/LoggingSettings.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): com.davils.kheck.konfig.settings/LoggingSettings // com.davils.kheck.konfig.settings/LoggingSettings.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, com.davils.kheck.konfig.settings/LoggingSettings) // com.davils.kheck.konfig.settings/LoggingSettings.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;com.davils.kheck.konfig.settings.LoggingSettings){}[0]
+    }
+
+    final object Companion { // com.davils.kheck.konfig.settings/LoggingSettings.Companion|null[0]
+        final val $childSerializers // com.davils.kheck.konfig.settings/LoggingSettings.Companion.$childSerializers|{}$childSerializers[0]
+
+        final fun serializer(): kotlinx.serialization/KSerializer<com.davils.kheck.konfig.settings/LoggingSettings> // com.davils.kheck.konfig.settings/LoggingSettings.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class com.davils.kheck.konfig.settings/MaskingSettings : com.davils.kore.core.validation/Validatable { // com.davils.kheck.konfig.settings/MaskingSettings|null[0]
+    constructor <init>(kotlin/Boolean? = ..., kotlin.collections/List<kotlin/String> = ..., kotlin.collections/List<kotlin/String> = ..., com.davils.kheck.core.mask/Mask? = ..., com.davils.konfig.core.secret/Secret? = ...) // com.davils.kheck.konfig.settings/MaskingSettings.<init>|<init>(kotlin.Boolean?;kotlin.collections.List<kotlin.String>;kotlin.collections.List<kotlin.String>;com.davils.kheck.core.mask.Mask?;com.davils.konfig.core.secret.Secret?){}[0]
+
+    final val hashKey // com.davils.kheck.konfig.settings/MaskingSettings.hashKey|{}hashKey[0]
+        final fun <get-hashKey>(): com.davils.konfig.core.secret/Secret? // com.davils.kheck.konfig.settings/MaskingSettings.hashKey.<get-hashKey>|<get-hashKey>(){}[0]
+    final val isDefaultsIncluded // com.davils.kheck.konfig.settings/MaskingSettings.isDefaultsIncluded|{}isDefaultsIncluded[0]
+        final fun <get-isDefaultsIncluded>(): kotlin/Boolean? // com.davils.kheck.konfig.settings/MaskingSettings.isDefaultsIncluded.<get-isDefaultsIncluded>|<get-isDefaultsIncluded>(){}[0]
+    final val keys // com.davils.kheck.konfig.settings/MaskingSettings.keys|{}keys[0]
+        final fun <get-keys>(): kotlin.collections/List<kotlin/String> // com.davils.kheck.konfig.settings/MaskingSettings.keys.<get-keys>|<get-keys>(){}[0]
+    final val mask // com.davils.kheck.konfig.settings/MaskingSettings.mask|{}mask[0]
+        final fun <get-mask>(): com.davils.kheck.core.mask/Mask? // com.davils.kheck.konfig.settings/MaskingSettings.mask.<get-mask>|<get-mask>(){}[0]
+    final val rules // com.davils.kheck.konfig.settings/MaskingSettings.rules|{}rules[0]
+        final fun <get-rules>(): kotlin.collections/List<kotlin/String> // com.davils.kheck.konfig.settings/MaskingSettings.rules.<get-rules>|<get-rules>(){}[0]
+
+    final fun (com.davils.kore.core.validation/ValidationScope).validate() // com.davils.kheck.konfig.settings/MaskingSettings.validate|validate@com.davils.kore.core.validation.ValidationScope(){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kheck.konfig.settings/MaskingSettings.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.kheck.konfig.settings/MaskingSettings.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.kheck.konfig.settings/MaskingSettings.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<com.davils.kheck.konfig.settings/MaskingSettings> { // com.davils.kheck.konfig.settings/MaskingSettings.$serializer|null[0]
+        final val descriptor // com.davils.kheck.konfig.settings/MaskingSettings.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // com.davils.kheck.konfig.settings/MaskingSettings.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // com.davils.kheck.konfig.settings/MaskingSettings.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): com.davils.kheck.konfig.settings/MaskingSettings // com.davils.kheck.konfig.settings/MaskingSettings.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, com.davils.kheck.konfig.settings/MaskingSettings) // com.davils.kheck.konfig.settings/MaskingSettings.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;com.davils.kheck.konfig.settings.MaskingSettings){}[0]
+    }
+
+    final object Companion { // com.davils.kheck.konfig.settings/MaskingSettings.Companion|null[0]
+        final val $childSerializers // com.davils.kheck.konfig.settings/MaskingSettings.Companion.$childSerializers|{}$childSerializers[0]
+
+        final fun serializer(): kotlinx.serialization/KSerializer<com.davils.kheck.konfig.settings/MaskingSettings> // com.davils.kheck.konfig.settings/MaskingSettings.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class com.davils.kheck.konfig.settings/RateLimitSettings : com.davils.kore.core.validation/Validatable { // com.davils.kheck.konfig.settings/RateLimitSettings|null[0]
+    constructor <init>(kotlin/Int = ..., kotlin.time/Duration = ..., com.davils.kheck.core.sample/RateLimitKey = ...) // com.davils.kheck.konfig.settings/RateLimitSettings.<init>|<init>(kotlin.Int;kotlin.time.Duration;com.davils.kheck.core.sample.RateLimitKey){}[0]
+
+    final val key // com.davils.kheck.konfig.settings/RateLimitSettings.key|{}key[0]
+        final fun <get-key>(): com.davils.kheck.core.sample/RateLimitKey // com.davils.kheck.konfig.settings/RateLimitSettings.key.<get-key>|<get-key>(){}[0]
+    final val per // com.davils.kheck.konfig.settings/RateLimitSettings.per|{}per[0]
+        final fun <get-per>(): kotlin.time/Duration // com.davils.kheck.konfig.settings/RateLimitSettings.per.<get-per>|<get-per>(){}[0]
+    final val records // com.davils.kheck.konfig.settings/RateLimitSettings.records|{}records[0]
+        final fun <get-records>(): kotlin/Int // com.davils.kheck.konfig.settings/RateLimitSettings.records.<get-records>|<get-records>(){}[0]
+
+    final fun (com.davils.kore.core.validation/ValidationScope).validate() // com.davils.kheck.konfig.settings/RateLimitSettings.validate|validate@com.davils.kore.core.validation.ValidationScope(){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kheck.konfig.settings/RateLimitSettings.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.kheck.konfig.settings/RateLimitSettings.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.kheck.konfig.settings/RateLimitSettings.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<com.davils.kheck.konfig.settings/RateLimitSettings> { // com.davils.kheck.konfig.settings/RateLimitSettings.$serializer|null[0]
+        final val descriptor // com.davils.kheck.konfig.settings/RateLimitSettings.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // com.davils.kheck.konfig.settings/RateLimitSettings.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // com.davils.kheck.konfig.settings/RateLimitSettings.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): com.davils.kheck.konfig.settings/RateLimitSettings // com.davils.kheck.konfig.settings/RateLimitSettings.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, com.davils.kheck.konfig.settings/RateLimitSettings) // com.davils.kheck.konfig.settings/RateLimitSettings.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;com.davils.kheck.konfig.settings.RateLimitSettings){}[0]
+    }
+
+    final object Companion { // com.davils.kheck.konfig.settings/RateLimitSettings.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<com.davils.kheck.konfig.settings/RateLimitSettings> // com.davils.kheck.konfig.settings/RateLimitSettings.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class com.davils.kheck.konfig.settings/RetentionSettings { // com.davils.kheck.konfig.settings/RetentionSettings|null[0]
+    constructor <init>(kotlin/Int? = ..., kotlin.time/Duration? = ..., com.davils.kore.core.size/DataSize? = ...) // com.davils.kheck.konfig.settings/RetentionSettings.<init>|<init>(kotlin.Int?;kotlin.time.Duration?;com.davils.kore.core.size.DataSize?){}[0]
+
+    final val maxAge // com.davils.kheck.konfig.settings/RetentionSettings.maxAge|{}maxAge[0]
+        final fun <get-maxAge>(): kotlin.time/Duration? // com.davils.kheck.konfig.settings/RetentionSettings.maxAge.<get-maxAge>|<get-maxAge>(){}[0]
+    final val maxFiles // com.davils.kheck.konfig.settings/RetentionSettings.maxFiles|{}maxFiles[0]
+        final fun <get-maxFiles>(): kotlin/Int? // com.davils.kheck.konfig.settings/RetentionSettings.maxFiles.<get-maxFiles>|<get-maxFiles>(){}[0]
+    final val maxTotalSize // com.davils.kheck.konfig.settings/RetentionSettings.maxTotalSize|{}maxTotalSize[0]
+        final fun <get-maxTotalSize>(): com.davils.kore.core.size/DataSize? // com.davils.kheck.konfig.settings/RetentionSettings.maxTotalSize.<get-maxTotalSize>|<get-maxTotalSize>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kheck.konfig.settings/RetentionSettings.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.kheck.konfig.settings/RetentionSettings.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.kheck.konfig.settings/RetentionSettings.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<com.davils.kheck.konfig.settings/RetentionSettings> { // com.davils.kheck.konfig.settings/RetentionSettings.$serializer|null[0]
+        final val descriptor // com.davils.kheck.konfig.settings/RetentionSettings.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // com.davils.kheck.konfig.settings/RetentionSettings.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // com.davils.kheck.konfig.settings/RetentionSettings.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): com.davils.kheck.konfig.settings/RetentionSettings // com.davils.kheck.konfig.settings/RetentionSettings.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, com.davils.kheck.konfig.settings/RetentionSettings) // com.davils.kheck.konfig.settings/RetentionSettings.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;com.davils.kheck.konfig.settings.RetentionSettings){}[0]
+    }
+
+    final object Companion { // com.davils.kheck.konfig.settings/RetentionSettings.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<com.davils.kheck.konfig.settings/RetentionSettings> // com.davils.kheck.konfig.settings/RetentionSettings.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class com.davils.kheck.konfig.settings/RotationSettings : com.davils.kore.core.validation/Validatable { // com.davils.kheck.konfig.settings/RotationSettings|null[0]
+    constructor <init>(com.davils.kore.core.size/DataSize? = ..., com.davils.kheck.katalog.rotation/RotationInterval? = ..., kotlin/String? = ..., kotlin/Boolean = ...) // com.davils.kheck.konfig.settings/RotationSettings.<init>|<init>(com.davils.kore.core.size.DataSize?;com.davils.kheck.katalog.rotation.RotationInterval?;kotlin.String?;kotlin.Boolean){}[0]
+
+    final val interval // com.davils.kheck.konfig.settings/RotationSettings.interval|{}interval[0]
+        final fun <get-interval>(): com.davils.kheck.katalog.rotation/RotationInterval? // com.davils.kheck.konfig.settings/RotationSettings.interval.<get-interval>|<get-interval>(){}[0]
+    final val isRotatedOnStart // com.davils.kheck.konfig.settings/RotationSettings.isRotatedOnStart|{}isRotatedOnStart[0]
+        final fun <get-isRotatedOnStart>(): kotlin/Boolean // com.davils.kheck.konfig.settings/RotationSettings.isRotatedOnStart.<get-isRotatedOnStart>|<get-isRotatedOnStart>(){}[0]
+    final val maxSize // com.davils.kheck.konfig.settings/RotationSettings.maxSize|{}maxSize[0]
+        final fun <get-maxSize>(): com.davils.kore.core.size/DataSize? // com.davils.kheck.konfig.settings/RotationSettings.maxSize.<get-maxSize>|<get-maxSize>(){}[0]
+    final val zone // com.davils.kheck.konfig.settings/RotationSettings.zone|{}zone[0]
+        final fun <get-zone>(): kotlin/String? // com.davils.kheck.konfig.settings/RotationSettings.zone.<get-zone>|<get-zone>(){}[0]
+
+    final fun (com.davils.kore.core.validation/ValidationScope).validate() // com.davils.kheck.konfig.settings/RotationSettings.validate|validate@com.davils.kore.core.validation.ValidationScope(){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kheck.konfig.settings/RotationSettings.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.kheck.konfig.settings/RotationSettings.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.kheck.konfig.settings/RotationSettings.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<com.davils.kheck.konfig.settings/RotationSettings> { // com.davils.kheck.konfig.settings/RotationSettings.$serializer|null[0]
+        final val descriptor // com.davils.kheck.konfig.settings/RotationSettings.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // com.davils.kheck.konfig.settings/RotationSettings.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // com.davils.kheck.konfig.settings/RotationSettings.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): com.davils.kheck.konfig.settings/RotationSettings // com.davils.kheck.konfig.settings/RotationSettings.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, com.davils.kheck.konfig.settings/RotationSettings) // com.davils.kheck.konfig.settings/RotationSettings.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;com.davils.kheck.konfig.settings.RotationSettings){}[0]
+    }
+
+    final object Companion { // com.davils.kheck.konfig.settings/RotationSettings.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<com.davils.kheck.konfig.settings/RotationSettings> // com.davils.kheck.konfig.settings/RotationSettings.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class com.davils.kheck.konfig.settings/SamplingSettings : com.davils.kore.core.validation/Validatable { // com.davils.kheck.konfig.settings/SamplingSettings|null[0]
+    constructor <init>(kotlin/Double? = ..., com.davils.kheck.api/LogLevel? = ..., com.davils.kheck.konfig.settings/DeduplicationSettings? = ..., com.davils.kheck.konfig.settings/RateLimitSettings? = ...) // com.davils.kheck.konfig.settings/SamplingSettings.<init>|<init>(kotlin.Double?;com.davils.kheck.api.LogLevel?;com.davils.kheck.konfig.settings.DeduplicationSettings?;com.davils.kheck.konfig.settings.RateLimitSettings?){}[0]
+
+    final val alwaysFrom // com.davils.kheck.konfig.settings/SamplingSettings.alwaysFrom|{}alwaysFrom[0]
+        final fun <get-alwaysFrom>(): com.davils.kheck.api/LogLevel? // com.davils.kheck.konfig.settings/SamplingSettings.alwaysFrom.<get-alwaysFrom>|<get-alwaysFrom>(){}[0]
+    final val deduplication // com.davils.kheck.konfig.settings/SamplingSettings.deduplication|{}deduplication[0]
+        final fun <get-deduplication>(): com.davils.kheck.konfig.settings/DeduplicationSettings? // com.davils.kheck.konfig.settings/SamplingSettings.deduplication.<get-deduplication>|<get-deduplication>(){}[0]
+    final val limit // com.davils.kheck.konfig.settings/SamplingSettings.limit|{}limit[0]
+        final fun <get-limit>(): com.davils.kheck.konfig.settings/RateLimitSettings? // com.davils.kheck.konfig.settings/SamplingSettings.limit.<get-limit>|<get-limit>(){}[0]
+    final val rate // com.davils.kheck.konfig.settings/SamplingSettings.rate|{}rate[0]
+        final fun <get-rate>(): kotlin/Double? // com.davils.kheck.konfig.settings/SamplingSettings.rate.<get-rate>|<get-rate>(){}[0]
+
+    final fun (com.davils.kore.core.validation/ValidationScope).validate() // com.davils.kheck.konfig.settings/SamplingSettings.validate|validate@com.davils.kore.core.validation.ValidationScope(){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kheck.konfig.settings/SamplingSettings.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.kheck.konfig.settings/SamplingSettings.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.kheck.konfig.settings/SamplingSettings.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<com.davils.kheck.konfig.settings/SamplingSettings> { // com.davils.kheck.konfig.settings/SamplingSettings.$serializer|null[0]
+        final val descriptor // com.davils.kheck.konfig.settings/SamplingSettings.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // com.davils.kheck.konfig.settings/SamplingSettings.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // com.davils.kheck.konfig.settings/SamplingSettings.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): com.davils.kheck.konfig.settings/SamplingSettings // com.davils.kheck.konfig.settings/SamplingSettings.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, com.davils.kheck.konfig.settings/SamplingSettings) // com.davils.kheck.konfig.settings/SamplingSettings.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;com.davils.kheck.konfig.settings.SamplingSettings){}[0]
+    }
+
+    final object Companion { // com.davils.kheck.konfig.settings/SamplingSettings.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<com.davils.kheck.konfig.settings/SamplingSettings> // com.davils.kheck.konfig.settings/SamplingSettings.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class com.davils.kheck.konfig/FollowedLogging { // com.davils.kheck.konfig/FollowedLogging|null[0]
+    final val config // com.davils.kheck.konfig/FollowedLogging.config|{}config[0]
+        final fun <get-config>(): com.davils.konfig.store/Config<com.davils.kheck.konfig.settings/LoggingSettings> // com.davils.kheck.konfig/FollowedLogging.config.<get-config>|<get-config>(){}[0]
+    final val logging // com.davils.kheck.konfig/FollowedLogging.logging|{}logging[0]
+        final fun <get-logging>(): com.davils.kheck.core/Logging // com.davils.kheck.konfig/FollowedLogging.logging.<get-logging>|<get-logging>(){}[0]
+
+    final fun toString(): kotlin/String // com.davils.kheck.konfig/FollowedLogging.toString|toString(){}[0]
+    final suspend fun close(kotlin.time/Duration = ...): com.davils.kheck.core/Closure // com.davils.kheck.konfig/FollowedLogging.close|close(kotlin.time.Duration){}[0]
+}
+
+sealed class com.davils.kheck.konfig.settings/SinkSettings : com.davils.kore.core.validation/Validatable { // com.davils.kheck.konfig.settings/SinkSettings|null[0]
+    abstract val capacity // com.davils.kheck.konfig.settings/SinkSettings.capacity|{}capacity[0]
+        abstract fun <get-capacity>(): kotlin/Int? // com.davils.kheck.konfig.settings/SinkSettings.capacity.<get-capacity>|<get-capacity>(){}[0]
+    abstract val fallback // com.davils.kheck.konfig.settings/SinkSettings.fallback|{}fallback[0]
+        abstract fun <get-fallback>(): kotlin/String? // com.davils.kheck.konfig.settings/SinkSettings.fallback.<get-fallback>|<get-fallback>(){}[0]
+    abstract val format // com.davils.kheck.konfig.settings/SinkSettings.format|{}format[0]
+        abstract fun <get-format>(): com.davils.kheck.konfig.settings/FormatSettings? // com.davils.kheck.konfig.settings/SinkSettings.format.<get-format>|<get-format>(){}[0]
+    abstract val integrity // com.davils.kheck.konfig.settings/SinkSettings.integrity|{}integrity[0]
+        abstract fun <get-integrity>(): com.davils.kheck.konfig.settings/IntegritySettings? // com.davils.kheck.konfig.settings/SinkSettings.integrity.<get-integrity>|<get-integrity>(){}[0]
+    abstract val isExclusive // com.davils.kheck.konfig.settings/SinkSettings.isExclusive|{}isExclusive[0]
+        abstract fun <get-isExclusive>(): kotlin/Boolean // com.davils.kheck.konfig.settings/SinkSettings.isExclusive.<get-isExclusive>|<get-isExclusive>(){}[0]
+    abstract val level // com.davils.kheck.konfig.settings/SinkSettings.level|{}level[0]
+        abstract fun <get-level>(): com.davils.kheck.api/LogLevel? // com.davils.kheck.konfig.settings/SinkSettings.level.<get-level>|<get-level>(){}[0]
+    abstract val markers // com.davils.kheck.konfig.settings/SinkSettings.markers|{}markers[0]
+        abstract fun <get-markers>(): kotlin.collections/List<kotlin/String> // com.davils.kheck.konfig.settings/SinkSettings.markers.<get-markers>|<get-markers>(){}[0]
+    abstract val maxBatch // com.davils.kheck.konfig.settings/SinkSettings.maxBatch|{}maxBatch[0]
+        abstract fun <get-maxBatch>(): kotlin/Int? // com.davils.kheck.konfig.settings/SinkSettings.maxBatch.<get-maxBatch>|<get-maxBatch>(){}[0]
+    abstract val overflow // com.davils.kheck.konfig.settings/SinkSettings.overflow|{}overflow[0]
+        abstract fun <get-overflow>(): com.davils.kheck.core.sink/LogOverflow? // com.davils.kheck.konfig.settings/SinkSettings.overflow.<get-overflow>|<get-overflow>(){}[0]
+
+    final object Companion : kotlinx.serialization.internal/SerializerFactory { // com.davils.kheck.konfig.settings/SinkSettings.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<com.davils.kheck.konfig.settings/SinkSettings> // com.davils.kheck.konfig.settings/SinkSettings.Companion.serializer|serializer(){}[0]
+        final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // com.davils.kheck.konfig.settings/SinkSettings.Companion.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+    }
+}
+
+final object com.davils.kheck.konfig/SettingsViolationCodes { // com.davils.kheck.konfig/SettingsViolationCodes|null[0]
+    final val INVALID_MARKER // com.davils.kheck.konfig/SettingsViolationCodes.INVALID_MARKER|{}INVALID_MARKER[0]
+        final fun <get-INVALID_MARKER>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.kheck.konfig/SettingsViolationCodes.INVALID_MARKER.<get-INVALID_MARKER>|<get-INVALID_MARKER>(){}[0]
+    final val INVALID_PATH // com.davils.kheck.konfig/SettingsViolationCodes.INVALID_PATH|{}INVALID_PATH[0]
+        final fun <get-INVALID_PATH>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.kheck.konfig/SettingsViolationCodes.INVALID_PATH.<get-INVALID_PATH>|<get-INVALID_PATH>(){}[0]
+    final val INVALID_SAMPLING // com.davils.kheck.konfig/SettingsViolationCodes.INVALID_SAMPLING|{}INVALID_SAMPLING[0]
+        final fun <get-INVALID_SAMPLING>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.kheck.konfig/SettingsViolationCodes.INVALID_SAMPLING.<get-INVALID_SAMPLING>|<get-INVALID_SAMPLING>(){}[0]
+    final val UNKNOWN_MASKING_RULE // com.davils.kheck.konfig/SettingsViolationCodes.UNKNOWN_MASKING_RULE|{}UNKNOWN_MASKING_RULE[0]
+        final fun <get-UNKNOWN_MASKING_RULE>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.kheck.konfig/SettingsViolationCodes.UNKNOWN_MASKING_RULE.<get-UNKNOWN_MASKING_RULE>|<get-UNKNOWN_MASKING_RULE>(){}[0]
+    final val UNKNOWN_ZONE // com.davils.kheck.konfig/SettingsViolationCodes.UNKNOWN_ZONE|{}UNKNOWN_ZONE[0]
+        final fun <get-UNKNOWN_ZONE>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.kheck.konfig/SettingsViolationCodes.UNKNOWN_ZONE.<get-UNKNOWN_ZONE>|<get-UNKNOWN_ZONE>(){}[0]
+    final val WEAK_KEY // com.davils.kheck.konfig/SettingsViolationCodes.WEAK_KEY|{}WEAK_KEY[0]
+        final fun <get-WEAK_KEY>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.kheck.konfig/SettingsViolationCodes.WEAK_KEY.<get-WEAK_KEY>|<get-WEAK_KEY>(){}[0]
+}
+
+final const val com.davils.kheck.konfig/DEFAULT_ENVIRONMENT_PREFIX // com.davils.kheck.konfig/DEFAULT_ENVIRONMENT_PREFIX|{}DEFAULT_ENVIRONMENT_PREFIX[0]
+    final fun <get-DEFAULT_ENVIRONMENT_PREFIX>(): kotlin/String // com.davils.kheck.konfig/DEFAULT_ENVIRONMENT_PREFIX.<get-DEFAULT_ENVIRONMENT_PREFIX>|<get-DEFAULT_ENVIRONMENT_PREFIX>(){}[0]
+
+final val com.davils.kheck.konfig/loggingConfiguration // com.davils.kheck.konfig/loggingConfiguration|{}loggingConfiguration[0]
+    final fun <get-loggingConfiguration>(): com.davils.konfig.core/ConfigDefinition<com.davils.kheck.konfig.settings/LoggingSettings> // com.davils.kheck.konfig/loggingConfiguration.<get-loggingConfiguration>|<get-loggingConfiguration>(){}[0]
+
+final fun (com.davils.kheck.core/Logging).com.davils.kheck.konfig/follow(com.davils.konfig.store/Config<com.davils.kheck.konfig.settings/LoggingSettings>, kotlinx.coroutines/CoroutineScope, com.davils.katalog.core/FileSystem? = ..., com.davils.kheck.konfig.settings/LoggingSettings? = ..., kotlin/Function1<com.davils.kheck.core/LoggingBuilder, kotlin/Unit> = ...): kotlinx.coroutines/Job // com.davils.kheck.konfig/follow|follow@com.davils.kheck.core.Logging(com.davils.konfig.store.Config<com.davils.kheck.konfig.settings.LoggingSettings>;kotlinx.coroutines.CoroutineScope;com.davils.katalog.core.FileSystem?;com.davils.kheck.konfig.settings.LoggingSettings?;kotlin.Function1<com.davils.kheck.core.LoggingBuilder,kotlin.Unit>){}[0]
+final fun (com.davils.kheck.core/LoggingBuilder).com.davils.kheck.konfig/settings(com.davils.kheck.konfig.settings/LoggingSettings, com.davils.katalog.core/FileSystem? = ...) // com.davils.kheck.konfig/settings|settings@com.davils.kheck.core.LoggingBuilder(com.davils.kheck.konfig.settings.LoggingSettings;com.davils.katalog.core.FileSystem?){}[0]
+final suspend fun (com.davils.konfig.store/ConfigStore).com.davils.kheck.konfig/logging(kotlinx.coroutines/CoroutineScope, kotlinx.coroutines/CoroutineDispatcher, com.davils.katalog.core/FileSystem? = ..., kotlin/String? = ..., kotlin/Function1<com.davils.kheck.core/LoggingBuilder, kotlin/Unit> = ...): com.davils.kheck.konfig/FollowedLogging // com.davils.kheck.konfig/logging|logging@com.davils.konfig.store.ConfigStore(kotlinx.coroutines.CoroutineScope;kotlinx.coroutines.CoroutineDispatcher;com.davils.katalog.core.FileSystem?;kotlin.String?;kotlin.Function1<com.davils.kheck.core.LoggingBuilder,kotlin.Unit>){}[0]

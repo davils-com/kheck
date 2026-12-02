@@ -32,5 +32,6 @@ dependencies {
         api(project(":kheck-slf4j"))
         api(project(":kheck-jul"))
         api(project(":kheck-katalog"))
+        api(project(":kheck-konfig"))
     }
 }
