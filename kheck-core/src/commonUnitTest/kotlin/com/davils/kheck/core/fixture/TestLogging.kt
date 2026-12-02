@@ -20,11 +20,11 @@ import com.davils.kheck.core.Logging
 import com.davils.kheck.core.LoggingBuilder
 import com.davils.kheck.core.format.plain.plain
 import com.davils.kheck.core.logging
+import com.davils.kheck.core.sink.LogSink
 import com.davils.kheck.core.sink.custom.CustomSinkBuilder
 import com.davils.kheck.core.sink.custom.sink
 import com.davils.kheck.core.statistics.SinkStatistics
 import com.davils.kheck.core.statistics.Suppression
-import com.davils.kheck.testing.CapturingSink
 import com.davils.kheck.testing.RecordingDiagnostics
 import com.davils.knot.environment.environment
 import com.davils.kore.testing.TestClock
@@ -48,11 +48,7 @@ internal fun TestScope.testLogging(block: LoggingBuilder.() -> Unit = {}): Loggi
         block()
     }
 
-internal fun LoggingBuilder.capture(
-    sink: CapturingSink,
-    name: String = CAPTURE,
-    block: CustomSinkBuilder.() -> Unit = {},
-) {
+internal fun LoggingBuilder.capture(sink: LogSink, name: String = CAPTURE, block: CustomSinkBuilder.() -> Unit = {}) {
     sink(name, sink) {
         format = plain {
             zone = TimeZone.UTC

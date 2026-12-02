@@ -32,14 +32,23 @@ internal class SealChain(
     private var committed: LogSeal = LogSeal.origin(options.algorithm)
     private var pending: LogSeal = committed
 
+    suspend fun stored(anchor: suspend () -> LogSeal?): Result<Boolean> {
+        val result = attempted { anchor() }
+        val seal = result.getOrNull() ?: return result.map { false }
+        continued(seal)
+        return Result.success(true)
+    }
+
     suspend fun anchored(): Throwable? {
         val anchor = options.anchor ?: return null
         val result = attempted { anchor() }
-        result.getOrNull()?.let { seal ->
-            committed = seal
-            pending = seal
-        }
+        result.getOrNull()?.let(::continued)
         return result.exceptionOrNull()
+    }
+
+    private fun continued(seal: LogSeal) {
+        committed = seal
+        pending = seal
     }
 
     suspend fun sealed(lines: List<LogLine>): List<LogLine> {

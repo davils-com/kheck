@@ -55,7 +55,18 @@ public object ChainLines {
      */
     public fun anchor(anchor: LogSeal): String = "${anchor.sequence}${SEPARATOR}0$SEPARATOR${anchor.hex}"
 
-    internal fun parsed(line: String): ChainLine? {
+    /**
+     * Reads one line of a chain, as [format] or [anchor] wrote it, without its line break.
+     *
+     * A line is three parts separated by one space: a sequence of zero or more, a length of zero or more that fits an
+     * [Int], and the MAC in lower-case hex of at most 64 bytes. Anything else, such as a part more or less, an
+     * upper-case hex digit or a line of foreign text, is refused.
+     *
+     * @param line the line, without its line break.
+     * @return the line, or `null` when it is malformed.
+     * @since 2.0.0
+     */
+    public fun parse(line: String): ChainLine? {
         val parts = line.split(SEPARATOR)
         val sequence = parts.numberAt(0)?.takeIf { number -> number >= 0L }
         val length = parts.numberAt(1)?.takeIf { number -> number in 0..Int.MAX_VALUE }

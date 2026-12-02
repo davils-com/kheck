@@ -784,10 +784,19 @@ public final class com/davils/kheck/core/intake/IntakeConfiguration : com/davils
 	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
 }
 
+public final class com/davils/kheck/core/integrity/ChainLine {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLength ()I
+	public final fun getSeal ()Lcom/davils/kheck/core/integrity/LogSeal;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class com/davils/kheck/core/integrity/ChainLines {
 	public static final field INSTANCE Lcom/davils/kheck/core/integrity/ChainLines;
 	public final fun anchor (Lcom/davils/kheck/core/integrity/LogSeal;)Ljava/lang/String;
 	public final fun format (Lcom/davils/kheck/core/integrity/LogSeal;Ljava/lang/String;)Ljava/lang/String;
+	public final fun parse (Ljava/lang/String;)Lcom/davils/kheck/core/integrity/ChainLine;
 }
 
 public final class com/davils/kheck/core/integrity/IntegrityBuilder {
@@ -1191,6 +1200,7 @@ public final class com/davils/kheck/core/sink/LogOverflow$DropOldest : com/davil
 }
 
 public abstract interface class com/davils/kheck/core/sink/LogSink {
+	public fun anchor (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun close (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun colorDepth (Lcom/davils/kheck/core/style/ColorMode;)Lcom/davils/kheck/core/style/ColorDepth;
 	public fun flush (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;

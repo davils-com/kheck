@@ -134,7 +134,16 @@ internal class SinkWorker(
     }
 
     private suspend fun anchored() {
-        val failure = chain?.anchored() ?: return
+        val sealer = chain ?: return
+        val stored = sealer.stored(sink::anchor)
+        stored.exceptionOrNull()?.let { failure ->
+            context.diagnostics.report("sink '${definition.name}' could not read its stored anchor: ${typeOf(failure)}")
+        }
+        if (!stored.getOrDefault(false)) applicationAnchored(sealer)
+    }
+
+    private suspend fun applicationAnchored(sealer: SealChain) {
+        val failure = sealer.anchored() ?: return
         val type = typeOf(failure)
         context.diagnostics.report("sink '${definition.name}' chains from the origin, its anchor failed: $type")
     }

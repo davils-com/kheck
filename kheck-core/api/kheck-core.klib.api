@@ -160,6 +160,7 @@ abstract interface com.davils.kheck.core.format/LogFormat { // com.davils.kheck.
 abstract interface com.davils.kheck.core.sink/LogSink { // com.davils.kheck.core.sink/LogSink|null[0]
     abstract suspend fun write(kotlin.collections/List<com.davils.kheck.core.sink/LogLine>) // com.davils.kheck.core.sink/LogSink.write|write(kotlin.collections.List<com.davils.kheck.core.sink.LogLine>){}[0]
     open fun colorDepth(com.davils.kheck.core.style/ColorMode): com.davils.kheck.core.style/ColorDepth // com.davils.kheck.core.sink/LogSink.colorDepth|colorDepth(com.davils.kheck.core.style.ColorMode){}[0]
+    open suspend fun anchor(): com.davils.kheck.core.integrity/LogSeal? // com.davils.kheck.core.sink/LogSink.anchor|anchor(){}[0]
     open suspend fun close() // com.davils.kheck.core.sink/LogSink.close|close(){}[0]
     open suspend fun flush() // com.davils.kheck.core.sink/LogSink.flush|flush(){}[0]
     open suspend fun open() // com.davils.kheck.core.sink/LogSink.open|open(){}[0]
@@ -1048,6 +1049,17 @@ final class com.davils.kheck.core.intake/IntakeConfiguration : com.davils.kore.c
     final fun toString(): kotlin/String // com.davils.kheck.core.intake/IntakeConfiguration.toString|toString(){}[0]
 }
 
+final class com.davils.kheck.core.integrity/ChainLine { // com.davils.kheck.core.integrity/ChainLine|null[0]
+    final val length // com.davils.kheck.core.integrity/ChainLine.length|{}length[0]
+        final fun <get-length>(): kotlin/Int // com.davils.kheck.core.integrity/ChainLine.length.<get-length>|<get-length>(){}[0]
+    final val seal // com.davils.kheck.core.integrity/ChainLine.seal|{}seal[0]
+        final fun <get-seal>(): com.davils.kheck.core.integrity/LogSeal // com.davils.kheck.core.integrity/ChainLine.seal.<get-seal>|<get-seal>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kheck.core.integrity/ChainLine.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.kheck.core.integrity/ChainLine.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.kheck.core.integrity/ChainLine.toString|toString(){}[0]
+}
+
 final class com.davils.kheck.core.integrity/IntegrityBuilder { // com.davils.kheck.core.integrity/IntegrityBuilder|null[0]
     final var algorithm // com.davils.kheck.core.integrity/IntegrityBuilder.algorithm|{}algorithm[0]
         final fun <get-algorithm>(): com.davils.krypt.core.algorithm/MacAlgorithm // com.davils.kheck.core.integrity/IntegrityBuilder.algorithm.<get-algorithm>|<get-algorithm>(){}[0]
@@ -1752,6 +1764,7 @@ final object com.davils.kheck.core.health/HealthRules { // com.davils.kheck.core
 final object com.davils.kheck.core.integrity/ChainLines { // com.davils.kheck.core.integrity/ChainLines|null[0]
     final fun anchor(com.davils.kheck.core.integrity/LogSeal): kotlin/String // com.davils.kheck.core.integrity/ChainLines.anchor|anchor(com.davils.kheck.core.integrity.LogSeal){}[0]
     final fun format(com.davils.kheck.core.integrity/LogSeal, kotlin/String): kotlin/String // com.davils.kheck.core.integrity/ChainLines.format|format(com.davils.kheck.core.integrity.LogSeal;kotlin.String){}[0]
+    final fun parse(kotlin/String): com.davils.kheck.core.integrity/ChainLine? // com.davils.kheck.core.integrity/ChainLines.parse|parse(kotlin.String){}[0]
 }
 
 final object com.davils.kheck.core.integrity/IntegrityChain { // com.davils.kheck.core.integrity/IntegrityChain|null[0]

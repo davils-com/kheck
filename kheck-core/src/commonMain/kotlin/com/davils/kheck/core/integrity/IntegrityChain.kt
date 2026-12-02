@@ -91,7 +91,7 @@ public object IntegrityChain {
         log: ByteString,
         chain: List<String>,
     ): IntegrityReport {
-        val lines = chain.map(ChainLines::parsed)
+        val lines = chain.map(ChainLines::parse)
         val malformed = lines.indexOfFirst { line -> line == null }
         if (malformed >= 0 || lines.isEmpty()) return IntegrityReport.Malformed(line = maxOf(a = malformed, b = 0) + 1)
         val walk = Walk(crypto = crypto, key = key, algorithm = algorithm, log = log.toByteArray())

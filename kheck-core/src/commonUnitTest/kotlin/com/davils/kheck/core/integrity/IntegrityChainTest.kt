@@ -19,6 +19,7 @@ package com.davils.kheck.core.integrity
 import com.davils.kheck.api.info
 import com.davils.kheck.core.Logging
 import com.davils.kheck.core.LoggingViolationCodes
+import com.davils.kheck.core.fixture.AnchoredSink
 import com.davils.kheck.core.fixture.SERVICE
 import com.davils.kheck.core.fixture.capture
 import com.davils.kheck.core.fixture.loggingCodes
@@ -44,6 +45,7 @@ private val CRYPTO: Crypto = Crypto()
 private val ORIGIN: LogSeal = LogSeal.origin(MacAlgorithm.HmacSha256)
 private const val LINES: Long = 3L
 private const val TOO_MANY_BYTES: Int = 65
+private const val STORED_SEQUENCE: Long = 7L
 
 class IntegrityChainTest : FunSpec({
     context("sealing") {
@@ -90,6 +92,60 @@ class IntegrityChainTest : FunSpec({
                     anchor = anchor,
                     last = later.lastSeal(),
                 )
+            }
+        }
+
+        test("goes on from the anchor the sink stored, before that of the application") {
+            runTest {
+                val earlier = CapturingSink()
+                val first = testLogging { capture(earlier) { integrity { key = secretKey(KEY) } } }
+                first.logger(SERVICE).info { "before" }
+                first.flush()
+                val stored = earlier.lastSeal()
+                val later = AnchoredSink(stored = { stored })
+                val second = testLogging {
+                    capture(later) {
+                        integrity {
+                            key = secretKey(KEY)
+                            anchor { ORIGIN }
+                        }
+                    }
+                }
+
+                second.logger(SERVICE).info { "after" }
+                second.flush()
+
+                later.capture.onlySequence() shouldBe 2L
+            }
+        }
+
+        test("goes on from the anchor of the application when the sink stored none or failed to read it") {
+            runTest {
+                val anchor = LogSeal(sequence = STORED_SEQUENCE, mac = ORIGIN.mac)
+                val empty = AnchoredSink(stored = { null })
+                val broken = AnchoredSink(stored = { error("unreadable") })
+                val logging = testLogging {
+                    capture(empty, name = "empty") {
+                        integrity {
+                            key = secretKey(KEY)
+                            anchor { anchor }
+                        }
+                    }
+                    capture(broken, name = "broken") {
+                        integrity {
+                            key = secretKey(KEY)
+                            anchor { anchor }
+                        }
+                    }
+                }
+
+                logging.logger(SERVICE).info { "next" }
+                logging.flush()
+
+                empty.capture.onlySequence() shouldBe STORED_SEQUENCE + 1
+                broken.capture.onlySequence() shouldBe STORED_SEQUENCE + 1
+                logging.recorded.messages shouldBe
+                    listOf("sink 'broken' could not read its stored anchor: IllegalStateException")
             }
         }
 

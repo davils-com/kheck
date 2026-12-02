@@ -16,6 +16,7 @@
 
 package com.davils.kheck.core.sink
 
+import com.davils.kheck.core.integrity.LogSeal
 import com.davils.kheck.core.style.ColorDepth
 import com.davils.kheck.core.style.ColorMode
 
@@ -59,6 +60,20 @@ public interface LogSink {
      * @since 1.0.0
      */
     public suspend fun open(): Unit = Unit
+
+    /**
+     * Returns the seal the integrity chain of this sink goes on from, read from what the sink stored, such as the last
+     * line of the chain of a file; `null` unless overridden.
+     *
+     * The worker asks once per configuration, right after [open], and only when the sink keeps an integrity chain. A
+     * seal returned here wins over the anchor of `integrity { anchor { } }`, because the sink knows what it stored;
+     * with `null` the chain goes on from that anchor, or from [LogSeal.origin]. A failure is reported to the
+     * diagnostics and treated as `null`.
+     *
+     * @return the seal to go on from, or `null` when the sink stored none.
+     * @since 2.0.0
+     */
+    public suspend fun anchor(): LogSeal? = null
 
     /**
      * Writes a batch of encoded records.
