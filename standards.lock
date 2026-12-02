@@ -126,6 +126,22 @@
             }
         },
         {
+            "id": "rfc:1952",
+            "reviewedOn": "2026-12-02",
+            "note": "GZIP file format 4.3 as written by kheck-katalog: fixed header, deflate, CRC-32 and size trailer.",
+            "snapshot": {
+                "title": "GZIP file format specification version 4.3",
+                "status": "INFORMATIONAL",
+                "published": "May 1996",
+                "withdrawn": false,
+                "replacedBy": [],
+                "updatedBy": [],
+                "errata": {
+                    "7517": "VERIFIED"
+                }
+            }
+        },
+        {
             "id": "rfc:2104",
             "reviewedOn": "2026-11-26",
             "note": "HMAC: the masking hash and the seals of the integrity chains, both computed by krypt.",

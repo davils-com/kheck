@@ -43,6 +43,9 @@ kreate {
             rfc(2104) {
                 note = "HMAC: the masking hash and the seals of the integrity chains, both computed by krypt."
             }
+            rfc(1952) {
+                note = "GZIP: the archives of kheck-katalog, written with a deflate of the JDK or a CompressionStream."
+            }
             rfc(4231) {
                 note = "The HMAC-SHA-256 test vectors that pin the masking hash computed by krypt to its 1.0 output."
             }
