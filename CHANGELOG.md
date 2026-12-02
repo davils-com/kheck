@@ -5,6 +5,42 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 2.0.0
+
+kheck writes logs to files and reads its configuration from a file: two new modules build on
+[katalog](https://github.com/davils-com/katalog) 1.1.0 and [konfig](https://github.com/davils-com/konfig) 1.0.1, and
+the binding of knot moves into the core. Built with Kreate 5.6.3 and Gradle 9.9.3 on Kore 2.5.2, Knot 2.0.0,
+konfetti 1.1.3, kollect 1.1.2 and kontinuity 1.2.1.
+
+### Removed
+
+- **`kheck-knot` is gone; its functions are part of `kheck-core`.** `logging(...)` on a shutdown plan of knot,
+  `Shutdown.adopt` and `Logging.failureSink()` now live in `com.davils.kheck.core.lifecycle`, unchanged. Replace the
+  dependency on `com.davils:kheck-knot` with `kheck-core`, which brings `knot-shutdown` and `knot-failure`, and the
+  imports of `com.davils.kheck.knot` with `com.davils.kheck.core.lifecycle`.
+
+### Added
+
+- **`kheck-katalog`**: `file(fileSystem, path) { }` writes a log through a file system of katalog, on the local disk of
+  the JVM and in the origin private file system of a browser. Rotation by size and by the hour or the day into dated
+  archives, retention by count, age and total size, gzip of archives, durability after every batch by default, an
+  exclusive lock against a second writer, recovery of archives a crash left uncompressed, logs with a cut line or a
+  chain that does not match them set aside into an archive, integrity chains stored as `<file>.chain` and carried
+  across rotations and restarts, `FileSystem.verifyLog` with a limit on what it reads and inflates, and
+  `fileLogging(logging, fileSystem)`, which closes the logging before the file system on a shutdown of knot.
+- **`kheck-konfig`**: the whole logging with its console and file sinks from the configuration `logging` of konfig, as
+  `LoggingSettings`. Unknown keys and secrets written as plain text are refused, every section is checked with the
+  place of each problem, keys come from references such as `${env:…}`, the environment overrides the file, and
+  `ConfigStore.logging(...)` starts strictly and follows every change, keeping the running logging when a change is
+  refused. A change of the intake waits for a restart.
+- **`LogSink.anchor()`**: a sink that stores its integrity chain names the seal it goes on from, which wins over the
+  anchor of `integrity { anchor { } }`.
+- **`ChainLines.parse` and `ChainLine`**: read a line of a stored integrity chain.
+
+### Changed
+
+- **Built on Knot 2.0.0, Kore 2.5.2, konfetti 1.1.3, kollect 1.1.2, kontinuity 1.2.1, Kreate 5.6.3 and Gradle 9.9.3.**
+
 ## 1.0.3 - 2026-11-27
 
 ### Fixed
