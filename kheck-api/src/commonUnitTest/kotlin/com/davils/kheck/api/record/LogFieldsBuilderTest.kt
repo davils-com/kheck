@@ -136,10 +136,9 @@ class LogFieldsBuilderTest : FunSpec({
         }
 
         test("replace a value nested deeper than the limit by null and count it") {
-            var value: LogValue = LogValue.Text("deep")
-            repeat(Limits.MAX_DEPTH) { index ->
-                val inner = value
-                value = LogValue.Items(listOf(LogValue.Entries(mapOf("e$index" to inner))))
+            val deepest: LogValue = LogValue.Text("deep")
+            val value = (0 until Limits.MAX_DEPTH).fold(deepest) { inner, index ->
+                LogValue.Items(listOf(LogValue.Entries(mapOf("e$index" to inner))))
             }
             val builder = LogFieldsBuilder()
             builder.field("deep", value)
@@ -147,8 +146,8 @@ class LogFieldsBuilderTest : FunSpec({
         }
 
         test("replace a list nested deeper than the limit by null and count it") {
-            var value: LogValue = LogValue.Null
-            repeat(Limits.MAX_DEPTH + 1) { value = LogValue.Items(listOf(value)) }
+            val deepest: LogValue = LogValue.Null
+            val value = (0..Limits.MAX_DEPTH).fold(deepest) { inner, _ -> LogValue.Items(listOf(inner)) }
             val builder = LogFieldsBuilder()
             builder.field(name = "deep", value = value)
             builder.omitted shouldBe 1

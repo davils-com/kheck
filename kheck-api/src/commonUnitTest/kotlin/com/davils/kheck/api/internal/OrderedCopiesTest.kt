@@ -44,9 +44,9 @@ class OrderedCopiesTest : FunSpec({
             copy.entries.first().hashCode() shouldBe plain.hashCode()
             copy.entries.first().equals(FIRST) shouldBe false
             val entry = copy.entries.first()
-            entry.equals(plain) shouldBe true
-            entry.equals(mapOf(FIRST to 2).entries.first()) shouldBe false
-            entry.equals(mapOf(SECOND to 1).entries.first()) shouldBe false
+            (entry == plain) shouldBe true
+            (entry == mapOf(FIRST to 2).entries.first()) shouldBe false
+            (entry == mapOf(SECOND to 1).entries.first()) shouldBe false
             (copy is MutableMap<*, *>) shouldBe false
             emptyMap<String, Int>().orderedCopy() shouldBe emptyMap()
         }

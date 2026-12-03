@@ -29,15 +29,17 @@ private const val CALLS: Int = 3
 class LoggerTest : FunSpec({
     context("the logger that logs nothing") {
         test("is disabled for every level, takes events and hands itself out as its child") {
-            LogLevel.entries.forEach { level -> Logger.None.isEnabled(level) shouldBe false }
-            Logger.None.emit(LogLevel.Error, LogEvent(MESSAGE))
-            Logger.None.name shouldBe LoggerName.ROOT
-            Logger.None.child("pool") shouldBeSameInstanceAs Logger.None
+            val none = Logger.None
+            LogLevel.entries.forEach { level -> none.isEnabled(level) shouldBe false }
+            none.emit(LogLevel.Error, LogEvent(MESSAGE))
+            none.name shouldBe LoggerName.ROOT
+            none.child("pool") shouldBeSameInstanceAs none
         }
 
         test("never evaluates the event of a call") {
             val evaluated = mutableListOf<String>()
-            Logger.None.error {
+            val none = Logger.None
+            none.error {
                 evaluated += MESSAGE
                 MESSAGE
             }
