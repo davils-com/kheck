@@ -29,6 +29,7 @@ import com.davils.kheck.core.fixture.capture
 import com.davils.kheck.core.fixture.testLogging
 import com.davils.kheck.testing.CapturingSink
 import io.kotest.core.spec.style.FunSpec
+import io.kotest.matchers.collections.shouldBeEmpty
 import io.kotest.matchers.shouldBe
 import kotlinx.coroutines.test.runTest
 
@@ -57,14 +58,14 @@ class LoggingLevelsTest : FunSpec({
         test("evaluates no message of a disabled level") {
             runTest {
                 val logging = testLogging { level = LogLevel.Off }
-                var isEvaluated = false
+                val evaluated = mutableListOf<String>()
 
                 logging.logger(SERVICE).error {
-                    isEvaluated = true
+                    evaluated += "never"
                     "never"
                 }
 
-                isEvaluated shouldBe false
+                evaluated.shouldBeEmpty()
                 logging.logger(SERVICE).isEnabled(LogLevel.Off) shouldBe false
             }
         }
@@ -161,9 +162,9 @@ class LoggingLevelsTest : FunSpec({
         }
 
         test("offers a logger that writes nothing") {
-            Logger.None.isEnabled(LogLevel.Error) shouldBe false
-            Logger.None.name shouldBe LoggerName.ROOT
-            Logger.None.error { "ignored" }
+            Logger.isEnabled(LogLevel.Error) shouldBe false
+            Logger.name shouldBe LoggerName.ROOT
+            Logger.error { "ignored" }
         }
     }
 })

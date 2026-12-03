@@ -54,7 +54,7 @@ class JsonWriterTest : FunSpec({
         }
 
         test("shorten text above the limit") {
-            written { string("a".repeat(Limits.MAX_TEXT_LENGTH + 2)) } shouldEndWith "a…(+2 chars)" + QUOTE
+            written { string("a".repeat(Limits.MAX_TEXT_LENGTH + 2)) } shouldEndWith "a…(+2 chars)$QUOTE"
         }
     }
 

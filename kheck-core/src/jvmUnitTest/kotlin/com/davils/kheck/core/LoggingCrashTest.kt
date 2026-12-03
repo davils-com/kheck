@@ -18,7 +18,6 @@ package com.davils.kheck.core
 
 import com.davils.kheck.api.error
 import com.davils.kheck.api.info
-import com.davils.kheck.core.filter.LogFilter
 import com.davils.kheck.core.fixture.BrokenTrace
 import com.davils.kheck.core.fixture.Crashes
 import com.davils.kheck.core.fixture.Fatal
@@ -47,7 +46,7 @@ class LoggingCrashTest : FunSpec({
                 val sink = CapturingSink()
                 val logging = crashingLogging(crashes) {
                     capture(sink)
-                    filter(LogFilter { throw Fatal() })
+                    filter { throw Fatal() }
                 }
 
                 logging.logger(SERVICE).info { "lost" }

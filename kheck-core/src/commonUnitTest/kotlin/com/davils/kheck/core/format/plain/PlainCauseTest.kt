@@ -87,7 +87,7 @@ class PlainCauseTest : FunSpec({
             val cause = LogCause(
                 type = ILLEGAL_STATE,
                 message = "boom",
-                frames = listOf(SERVICE_FRAME, frame("kotlinx.coroutines.Dispatched"), READER_FRAME, ROOT_FRAME),
+                frames = listOf(SERVICE_FRAME, DISPATCHED_FRAME, READER_FRAME, ROOT_FRAME),
                 omittedFrames = OMITTED,
             )
             val short = plain {
@@ -161,8 +161,8 @@ class PlainCauseTest : FunSpec({
     }
 })
 
-private fun frame(type: String): LogFrame = LogFrame(
-    className = type,
+private val DISPATCHED_FRAME: LogFrame = LogFrame(
+    className = "kotlinx.coroutines.Dispatched",
     methodName = "resume",
     fileName = "D.kt",
     lineNumber = 1,

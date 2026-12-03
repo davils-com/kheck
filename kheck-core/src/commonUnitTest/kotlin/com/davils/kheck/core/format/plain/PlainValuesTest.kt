@@ -131,7 +131,7 @@ class PlainValuesTest : FunSpec({
                 EntriesLayout(affix = SegmentAffix.NONE, separator = " ", styles = EntryStyles()),
             )
 
-            values.forEach { value -> value.equals(FOREIGN) shouldBe false }
+            values.forEach { value -> (value == FOREIGN) shouldBe false }
         }
 
         test("tell segments of one type with other properties apart and show them") {

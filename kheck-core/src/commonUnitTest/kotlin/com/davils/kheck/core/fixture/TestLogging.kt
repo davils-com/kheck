@@ -24,7 +24,6 @@ import com.davils.kheck.core.sink.LogSink
 import com.davils.kheck.core.sink.custom.CustomSinkBuilder
 import com.davils.kheck.core.sink.custom.sink
 import com.davils.kheck.core.statistics.SinkStatistics
-import com.davils.kheck.core.statistics.Suppression
 import com.davils.kheck.testing.RecordingDiagnostics
 import com.davils.knot.environment.environment
 import com.davils.kore.testing.TestClock
@@ -64,16 +63,6 @@ internal val Logging.recorded: RecordingDiagnostics
 internal fun Logging.sinkStatistics(name: String): SinkStatistics {
     val statistics = statistics()
     return statistics.sinks.getValue(name)
-}
-
-internal fun Logging.suppressedBy(reason: Suppression): Long {
-    val statistics = statistics()
-    return statistics.suppressed.getValue(reason)
-}
-
-internal fun Logging.maskedTotal(): Long {
-    val statistics = statistics()
-    return statistics.masked.values.sum()
 }
 
 internal fun Logging.recordedTotal(): Long {

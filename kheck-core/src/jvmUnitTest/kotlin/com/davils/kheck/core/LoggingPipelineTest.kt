@@ -30,9 +30,7 @@ import com.davils.kheck.core.fixture.BrokenTrace
 import com.davils.kheck.core.fixture.SERVICE
 import com.davils.kheck.core.fixture.TIMESTAMP
 import com.davils.kheck.core.fixture.capture
-import com.davils.kheck.core.fixture.maskedTotal
 import com.davils.kheck.core.fixture.recorded
-import com.davils.kheck.core.fixture.suppressedBy
 import com.davils.kheck.core.fixture.testLogging
 import com.davils.kheck.core.mask.MaskingRule
 import com.davils.kheck.core.sample.engine.Deduplicator
@@ -59,6 +57,16 @@ private const val TENANT: String = "tenant"
 private const val ACME: String = "acme"
 private const val BROKEN: String = "broken"
 private const val HOST: String = "host"
+
+private fun Logging.suppressedBy(reason: Suppression): Long {
+    val statistics = statistics()
+    return statistics.suppressed.getValue(reason)
+}
+
+private fun Logging.maskedTotal(): Long {
+    val statistics = statistics()
+    return statistics.masked.values.sum()
+}
 
 class LoggingPipelineTest : FunSpec({
     context("records") {
