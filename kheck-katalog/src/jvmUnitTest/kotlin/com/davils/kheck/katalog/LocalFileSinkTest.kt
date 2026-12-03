@@ -63,7 +63,7 @@ private const val LINE_LENGTH: Int = 599
 @OptIn(ExperimentalPathApi::class)
 class LocalFileSinkTest : FunSpec({
     test("rotates, compresses and seals a log on the local disk") {
-        val directory = Files.createTempDirectory("kheck-katalog").toRealPath()
+        val directory = temporaryDirectory()
         try {
             onDisk { scope ->
                 val files = localFiles(scope, directory)
@@ -103,7 +103,7 @@ class LocalFileSinkTest : FunSpec({
     }
 
     test("refuses a second writer through the lock of the operating system") {
-        val directory = Files.createTempDirectory("kheck-katalog").toRealPath()
+        val directory = temporaryDirectory()
         try {
             onDisk { scope ->
                 val files = localFiles(scope, directory)
@@ -130,6 +130,8 @@ class LocalFileSinkTest : FunSpec({
         }
     }
 })
+
+private fun temporaryDirectory(): Path = Files.createTempDirectory("kheck-katalog").toRealPath()
 
 private fun onDisk(dispatcher: CoroutineDispatcher = Dispatchers.Default, block: suspend (CoroutineScope) -> Unit) {
     runBlocking {
