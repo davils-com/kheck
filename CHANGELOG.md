@@ -5,12 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## 2.0.0
+## 2.0.0 - 2026-12-03
 
 kheck writes logs to files and reads its configuration from a file: two new modules build on
 [katalog](https://github.com/davils-com/katalog) 1.1.0 and [konfig](https://github.com/davils-com/konfig) 1.0.1, and
 the binding of knot moves into the core. Built with Kreate 5.6.3 and Gradle 9.9.3 on Kore 2.5.2, Knot 2.0.0,
-konfetti 1.1.3, kollect 1.1.2 and kontinuity 1.2.1.
+konfetti 1.1.3, kollect 1.1.2, kontinuity 1.2.1 and krypt 1.2.1.
 
 ### Removed
 
@@ -39,7 +39,13 @@ konfetti 1.1.3, kollect 1.1.2 and kontinuity 1.2.1.
 
 ### Changed
 
-- **Built on Knot 2.0.0, Kore 2.5.2, konfetti 1.1.3, kollect 1.1.2, kontinuity 1.2.1, Kreate 5.6.3 and Gradle 9.9.3.**
+- **Built on Knot 2.0.0, Kore 2.5.2, konfetti 1.1.3, kollect 1.1.2, kontinuity 1.2.1, krypt 1.2.1, Kreate 5.6.3 and
+  Gradle 9.9.3.**
+- **Clean inspections.** The code and the tests of every module pass the inspections of IntelliJ without a warning;
+  the behaviour of kheck is unchanged.
+- **The reviews of ECMA-48 and RFC 8259 are current.** The page of ECMA-48 changed its markup again and still names
+  the 5th edition of June 1991; erratum 9095 of RFC 8259 touches only the media type registration, not the JSON kheck
+  writes.
 
 ## 1.0.3 - 2026-11-27
 
