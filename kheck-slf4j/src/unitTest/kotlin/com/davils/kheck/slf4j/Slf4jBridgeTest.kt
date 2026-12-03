@@ -107,7 +107,7 @@ class Slf4jBridgeTest : FunSpec({
                     while (!Slf4jBridge.lock.hasQueuedThreads()) Thread.onSpinWait()
                     Slf4jBridge.attach(logging)
                 }
-                racer.join()
+                while (racer.isAlive) Thread.onSpinWait()
                 logging.flush()
 
                 sink.messages shouldBe listOf("racing")
