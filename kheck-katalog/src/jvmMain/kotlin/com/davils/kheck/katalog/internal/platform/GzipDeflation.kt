@@ -40,8 +40,8 @@ internal class GzipDeflation(level: Int) : Deflation {
         val output = started()
         deflater.finish()
         drained(output) { deflater.finished() }
-        output.write(littleEndian(checksum.value))
-        output.write(littleEndian(size))
+        output.writeBytes(littleEndian(checksum.value))
+        output.writeBytes(littleEndian(size))
         return output.toByteArray()
     }
 

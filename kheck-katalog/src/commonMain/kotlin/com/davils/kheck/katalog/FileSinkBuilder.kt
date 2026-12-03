@@ -39,7 +39,8 @@ import kotlin.time.Duration.Companion.seconds
  *
  * @param fileSystem the file system of katalog the sink writes to.
  * @param path the active log.
- * @param clock the clock of the logging.
+ * @property clock the clock of the periods, of the names of archives and of the retention; the clock of the logging by
+ * default.
  * @param diagnostics the diagnostics of the logging.
  * @since 2.0.0
  */
@@ -47,7 +48,7 @@ import kotlin.time.Duration.Companion.seconds
 public class FileSinkBuilder internal constructor(
     internal val fileSystem: FileSystem,
     internal val path: Path,
-    clock: Clock,
+    public var clock: Clock,
     internal val diagnostics: LogDiagnostics,
 ) : LogSinkBuilder<FileSinkConfiguration>() {
     private var rotation: RotationConfiguration? = null
@@ -95,13 +96,6 @@ public class FileSinkBuilder internal constructor(
      * @since 2.0.0
      */
     public var maxWrite: DataSize = DEFAULT_MAX_WRITE
-
-    /**
-     * The clock of the periods, of the names of archives and of the retention; the clock of the logging by default.
-     *
-     * @since 2.0.0
-     */
-    public var clock: Clock = clock
 
     /**
      * Configures the rotation; without it, the log rotates daily and at 32 MiB.

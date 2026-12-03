@@ -24,7 +24,9 @@ private const val BUFFER: Int = 64 * 1_024
 
 internal actual fun gzipDeflation(level: Int): Deflation? = GzipDeflation(level)
 
-internal actual suspend fun gunzipped(bytes: ByteArray, maxSize: Long): ByteArray? =
+internal actual suspend fun gunzipped(bytes: ByteArray, maxSize: Long): ByteArray? = inflated(bytes, maxSize)
+
+private fun inflated(bytes: ByteArray, maxSize: Long): ByteArray =
     GZIPInputStream(ByteArrayInputStream(bytes)).use { input ->
         val output = ByteArrayOutputStream()
         val buffer = ByteArray(BUFFER)

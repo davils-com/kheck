@@ -142,8 +142,7 @@ internal class FileSink(private val configuration: FileSinkConfiguration) : LogS
     }
 
     private suspend fun durable() {
-        val current = log
-        if (current != null) current.flush().getOrThrow()
+        log?.run { flush().getOrThrow() }
         chain?.flush()
     }
 
