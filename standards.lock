@@ -3,15 +3,15 @@
     "standards": [
         {
             "id": "document:ecma-48",
-            "reviewedOn": "2026-12-02",
-            "note": "The control functions of the plain layout and its colors from 16 to true color. Reviewed again on 2026-12-02: the page still names the 5th edition of June 1991; only its markup changed.",
+            "reviewedOn": "2026-12-03",
+            "note": "The control functions of the plain layout and its colors from 16 to true color. Reviewed again on 2026-12-03: the page still names the 5th edition of June 1991; only its markup changed.",
             "snapshot": {
                 "title": "document:ecma-48",
                 "withdrawn": false,
                 "replacedBy": [],
                 "updatedBy": [],
                 "errata": {},
-                "fingerprint": "sha256:09f937e4d5f5b820f15b1a0d3594aa5f5f12a2606af5097dadf7944e212690e2"
+                "fingerprint": "sha256:8f32c35c145504b284a7fa0588b4d8308ff305961bdefc12cfae98ff6626fe8f"
             }
         },
         {
@@ -221,8 +221,8 @@
         },
         {
             "id": "rfc:8259",
-            "reviewedOn": "2026-11-26",
-            "note": "JSON: the bounded writer behind the kheck, ECS, Logstash and OpenTelemetry layouts.",
+            "reviewedOn": "2026-12-03",
+            "note": "JSON: the bounded writer behind the kheck, ECS, Logstash and OpenTelemetry layouts. Reviewed again on 2026-12-03: erratum 9095, held for document update, removes the note on a charset parameter from the media type registration of section 11; it changes nothing kheck writes.",
             "snapshot": {
                 "title": "The JavaScript Object Notation (JSON) Data Interchange Format",
                 "status": "INTERNET STANDARD",
@@ -246,7 +246,7 @@
                     "8438": "HELD",
                     "8622": "REJECTED",
                     "8874": "REJECTED",
-                    "9095": "REPORTED"
+                    "9095": "HELD"
                 }
             }
         },
