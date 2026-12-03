@@ -69,8 +69,8 @@ public class TextStyle(
      * @since 1.0.0
      */
     override fun hashCode(): Int {
-        var result = foreground?.hashCode() ?: 0
-        result = HASH_FACTOR * result + (background?.hashCode() ?: 0)
+        var result = foreground.hashCode()
+        result = HASH_FACTOR * result + background.hashCode()
         return HASH_FACTOR * result + flags
     }
 

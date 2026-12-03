@@ -59,7 +59,7 @@ public class LogFrame(
     override fun hashCode(): Int {
         var result = className.hashCode()
         result = HASH_FACTOR * result + methodName.hashCode()
-        result = HASH_FACTOR * result + (fileName?.hashCode() ?: 0)
+        result = HASH_FACTOR * result + fileName.hashCode()
         return HASH_FACTOR * result + lineNumber
     }
 

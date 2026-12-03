@@ -52,7 +52,7 @@ public class LogSource(
     override fun hashCode(): Int {
         var result = logger.hashCode()
         result = HASH_FACTOR * result + thread.hashCode()
-        return HASH_FACTOR * result + (caller?.hashCode() ?: 0)
+        return HASH_FACTOR * result + caller.hashCode()
     }
 
     /**

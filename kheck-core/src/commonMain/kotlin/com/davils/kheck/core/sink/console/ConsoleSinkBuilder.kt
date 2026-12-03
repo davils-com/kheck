@@ -25,11 +25,12 @@ import com.davils.kore.core.annotation.DavilsDsl
 /**
  * Configures a console sink inside `console { }`.
  *
- * @param environment the environment the colors are detected from, the one of the logging by default.
+ * @property environment the environment the colors are detected from, an environment of knot; the one of the logging
+ * by default.
  * @since 1.0.0
  */
 @DavilsDsl
-public class ConsoleSinkBuilder internal constructor(environment: Environment) :
+public class ConsoleSinkBuilder internal constructor(public var environment: Environment) :
     LogSinkBuilder<ConsoleSinkConfiguration>() {
     /**
      * Names the sink in a report.
@@ -51,13 +52,6 @@ public class ConsoleSinkBuilder internal constructor(environment: Environment) :
      * @since 1.0.0
      */
     public var terminal: Terminal = Terminal.SYSTEM
-
-    /**
-     * The environment the colors are detected from, an environment of knot; the one of the logging by default.
-     *
-     * @since 1.0.0
-     */
-    public var environment: Environment = environment
 
     /**
      * Creates the configuration.
