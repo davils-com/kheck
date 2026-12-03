@@ -45,9 +45,6 @@ val testConfigurations: Set<String> = setOf("commonUnitTestImplementation", "was
 configurations.matching { configuration -> configuration.name in testConfigurations }.configureEach {
     dependencies.add(project.dependencies.create(project(":kheck-testing")))
     dependencies.add(project.dependencies.create(libs.kotlinx.coroutines.test.get()))
-}
-
-configurations.matching { configuration -> configuration.name in testConfigurations }.configureEach {
     dependencies.add(project.dependencies.create(libs.kotlinx.serialization.json.get()))
     dependencies.add(project.dependencies.create(libs.kontinuity.testing.get()))
     dependencies.add(project.dependencies.create(libs.knot.testing.get()))
