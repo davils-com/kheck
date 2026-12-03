@@ -33,7 +33,7 @@ val FULL: String = linesOf(
     "  keys: [password, token]",
     "  rules: [personal-data, jwt]",
     "  mask: hash",
-    "  hashKey: \${env:LOG_HASH_KEY}",
+    $$"  hashKey: ${env:LOG_HASH_KEY}",
     "sampling:",
     "  rate: 0.5",
     "  alwaysFrom: warn",
@@ -89,6 +89,6 @@ val FULL: String = linesOf(
     "    lockTimeout: 2s",
     "    maxWrite: 512 KiB",
     "    integrity:",
-    "      key: \${env:LOG_CHAIN_KEY}",
+    $$"      key: ${env:LOG_CHAIN_KEY}",
     "      algorithm: hmac-sha512",
 )

@@ -193,7 +193,7 @@ class LoggingSettingsTest : FunSpec({
                 pointersOf(this, linesOf(MASKING, "  rules: [nonsense]")) shouldContain "/masking/rules/0"
                 pointersOf(
                     this,
-                    linesOf(MASKING, "  hashKey: \${env:SHORT_KEY}"),
+                    linesOf(MASKING, $$"  hashKey: ${env:SHORT_KEY}"),
                     mapOf("SHORT_KEY" to "short"),
                 ) shouldContain
                     "/masking/hashKey"
@@ -233,7 +233,7 @@ class LoggingSettingsTest : FunSpec({
                 ) shouldContain "/sinks/f/rotation/zone"
                 pointersOf(
                     this,
-                    linesOf(SINKS, "  c:", CONSOLE_TYPE, "    integrity:", "      key: \${env:SHORT_KEY}"),
+                    linesOf(SINKS, "  c:", CONSOLE_TYPE, "    integrity:", $$"      key: ${env:SHORT_KEY}"),
                     mapOf("SHORT_KEY" to "short"),
                 ) shouldContain "/sinks/c/integrity/key"
             }
