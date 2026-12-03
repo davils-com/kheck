@@ -87,7 +87,7 @@ public class LogEvent(
     override fun hashCode(): Int {
         var result = message.hashCode()
         result = HASH_FACTOR * result + fields.hashCode()
-        result = HASH_FACTOR * result + (cause?.hashCode() ?: 0)
+        result = HASH_FACTOR * result + cause.hashCode()
         result = HASH_FACTOR * result + markers.hashCode()
         return HASH_FACTOR * result + omitted
     }
