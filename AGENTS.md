@@ -65,8 +65,9 @@ The rules of Kore apply unchanged; the most important ones:
 - **No `else`**, at most two `return` statements per function, **at most two chained calls**, named arguments for
   calls with more than three arguments or several arguments of one type.
 - **One top-level type per file; no package for a single file** except the root package and `internal` packages.
-- **No `!!`, no `lateinit`, explicit API, no library prefix** in names, no public `data class`: a public value writes
-  `equals`, `hashCode` and `toString` by hand and is listed in the `UseDataClass` excludes of `detekt.yaml`.
+- **No `!!`, no `lateinit`, explicit API, no library prefix** in names, no public `data class`: a public value
+  declares its properties in the constructor and writes `equals`, `hashCode` and `toString` by hand; `UseDataClass`
+  is off in `detekt.yaml` for that reason.
 - **Ordered, read-only collections.** Public maps and sets of kheck keep the order of insertion through
   `orderedCopy()` of `kheck-api`; lists use `immutableList()` of Kore. `immutableMap()` and `immutableSet()` of Kore
   lose the order and are not used for fields, markers or declarations.
