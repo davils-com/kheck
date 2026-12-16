@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## 3.0.0
+## 3.0.0 - 2026-12-16
 
 kheck implements the logging API of Kore and runs on Kotlin/Native: `kheck-api` is gone in favour of `kore-kheck`
 3.4.1, and `kheck-core`, `kheck-katalog`, `kheck-konfig` and `kheck-testing` gain the targets `linuxX64`,
