@@ -57,7 +57,7 @@ public suspend fun <T> withLogContext(fields: LogFieldsBuilder.() -> Unit, block
  * [withLogContext] adds to the enclosing fields instead of replacing them.
  *
  * At most [Limits.MAX_FIELDS] fields are kept; blank names and names longer than [Limits.MAX_NAME_LENGTH] are left
- * out. On WebAssembly the fields reach no record, as described at [LogContext].
+ * out. On WebAssembly and Kotlin/Native the fields reach no record, as described at [LogContext].
  *
  * @param fields the fields of the context, copied.
  * @return the context, made of a [LogContext] and its binding.

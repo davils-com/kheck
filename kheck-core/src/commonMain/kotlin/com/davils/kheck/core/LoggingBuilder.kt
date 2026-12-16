@@ -87,7 +87,7 @@ public class LoggingBuilder internal constructor() : ValidatingBuilder<LoggingCo
      * itself refused with [LoggingViolationCodes.CRYPTO_REFUSED], so no record is lost to a refusal later. A FIPS
      * policy also needs the provider of its environment; without it every hash fails, the masking drops the record
      * and the diagnostics report it. On WebAssembly the cryptography needs WebCrypto, which a browser offers only in
-     * a secure context.
+     * a secure context; on Kotlin/Native it needs `libcrypto` of OpenSSL 3.
      *
      * @since 1.0.0
      */

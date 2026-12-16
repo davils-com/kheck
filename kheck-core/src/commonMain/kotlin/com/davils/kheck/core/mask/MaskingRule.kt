@@ -28,8 +28,9 @@ import com.davils.kore.core.text.SafeText
  * `Bearer ****`; the group is located by its last occurrence in the match, so it belongs at the end of the pattern.
  * [hints] make the rule cheap: the pattern runs only on text that contains one of them, ignoring case.
  *
- * Patterns run on the regular expressions of the platform, which differ between the JVM and WebAssembly; the
- * patterns of [MaskingRules] use only what both offer, and a pattern of an application should too. A pattern must
+ * Patterns run on the regular expressions of the platform, which differ between the JVM, WebAssembly and
+ * Kotlin/Native; the patterns of [MaskingRules] use only what all of them offer, and a pattern of an application
+ * should too. A pattern must
  * not backtrack without bound: the masking limits the length of the text it scans, but not the work of a pattern.
  *
  * @property name the name of the rule, counted in the statistics.

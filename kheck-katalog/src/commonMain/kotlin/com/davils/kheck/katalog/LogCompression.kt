@@ -40,10 +40,10 @@ public sealed interface LogCompression {
     /**
      * Compresses archives as gzip (RFC 1952) into `<archive>.gz`, then deletes the uncompressed archive; the default.
      *
-     * On the JVM the archive is deflated as it is read at [level]. On WebAssembly the archive is compressed by the
-     * `CompressionStream` of the runtime, which knows no level and holds the archive in memory; where it is missing,
-     * the archive stays uncompressed and the diagnostics report it. A compression that fails leaves the archive
-     * uncompressed and is tried again when the sink opens.
+     * On the JVM and Kotlin/Native the archive is deflated as it is read at [level], on Kotlin/Native by the zlib of
+     * the platform. On WebAssembly the archive is compressed by the `CompressionStream` of the runtime, which knows no
+     * level and holds the archive in memory; where it is missing, the archive stays uncompressed and the diagnostics
+     * report it. A compression that fails leaves the archive uncompressed and is tried again when the sink opens.
      *
      * @property level the level of the deflation, from [MIN_LEVEL], the fastest, to [MAX_LEVEL], the smallest.
      * @since 2.0.0

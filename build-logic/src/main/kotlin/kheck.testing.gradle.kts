@@ -40,6 +40,7 @@ kreate {
             failOnNoDiscoveredTests = true
             legacyTestSourceSet = LegacyTestPolicy.FAIL
             maxParallelForks = parallelForks
+            compileNativeTestsOfOtherHosts = true
 
             report {
                 enabled = true

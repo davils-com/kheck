@@ -49,8 +49,8 @@ public interface Terminal {
      */
     public companion object {
         /**
-         * The standard output and error of the process on the JVM, and `console.log` and `console.error` on
-         * WebAssembly, which never count as interactive there.
+         * The standard output and error of the process on the JVM and Kotlin/Native, and `console.log` and
+         * `console.error` on WebAssembly, which never count as interactive there.
          *
          * @since 1.0.0
          */

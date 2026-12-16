@@ -24,7 +24,8 @@ import com.davils.kore.kheck.record.LogValue
 /**
  * Reads and replaces the fields of the log context bound to the current thread, for bridges such as the MDC of SLF4J.
  *
- * On WebAssembly no fields are bound to a thread: [current] is always empty and [replace] does nothing.
+ * On WebAssembly no fields are bound to a thread: [current] is always empty and [replace] does nothing. On
+ * Kotlin/Native the fields stay with the thread that bound them, but a coroutine does not carry them to another thread.
  *
  * @since 1.0.0
  */

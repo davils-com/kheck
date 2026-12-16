@@ -23,7 +23,9 @@ import com.davils.kore.core.text.SafeText
  * One frame of a stack: where a record was logged or where a throwable passed.
  *
  * The names come from the platform and are written escaped by every layout. On WebAssembly the platform reports no
- * frames, so records there carry none.
+ * frames, so records there carry none. On Kotlin/Native they are read from the symbolized stack trace: the name of a
+ * top-level function carries its package as [className], and a binary without debug information knows no file and no
+ * line.
  *
  * @property className the qualified name of the class.
  * @property methodName the name of the method.
