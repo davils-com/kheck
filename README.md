@@ -4,8 +4,9 @@ kheck is the logging library of Davils: typed records, routing through a hierarc
 personal data, deterministic sampling, deduplication and rate limits, a plain layout with ANSI themes, JSON layouts
 for the Elastic Common Schema, Logstash and OpenTelemetry, bounded queues with overflow policies, resilient sinks with
 retries, circuit breakers, time limiters and fallbacks, tamper-evident integrity chains, statistics, meters, health and
-events, and bridges for SLF4J 2 and `java.util.logging`, for Kotlin on the JVM and on WebAssembly (`wasmJs`). It is
-built on [Kore](https://github.com/davils-com/kore) and the Davils libraries
+events, and bridges for SLF4J 2 and `java.util.logging`, for Kotlin on the JVM, on WebAssembly (`wasmJs`) and on
+Kotlin/Native (`linuxX64`, `macosArm64`, `mingwX64`). It implements `kore-kheck`, the logging API of
+[Kore](https://github.com/davils-com/kore), and is built on Kore and the Davils libraries
 [kontinuity](https://github.com/davils-com/kontinuity), [krypt](https://github.com/davils-com/krypt),
 [knot](https://github.com/davils-com/knot), [konfetti](https://github.com/davils-com/konfetti),
 [kollect](https://github.com/davils-com/kollect), [katalog](https://github.com/davils-com/katalog) and
@@ -16,8 +17,7 @@ destination is a sink of the application.
 
 | Module | Artifact | What it holds |
 |---|---|---|
-| `kheck-api` | `com.davils:kheck-api` | What a library needs to log: `Logger`, `LogLevel`, `LoggerName` and the typed events, fields, markers and values |
-| `kheck-core` | `com.davils:kheck-core` | The engine: configuration, routing, filters, enrichment, masking, sampling, the plain and JSON layouts, the console and custom sinks, resilience and integrity chains of sinks, statistics, meters, health and events, the closing of the logging in a [knot](https://github.com/davils-com/knot) shutdown and the unexpected failures of knot written as records |
+| `kheck-core` | `com.davils:kheck-core` | The engine behind the `Logger` of `kore-kheck`: configuration, routing, filters, enrichment, masking, sampling, the plain and JSON layouts, the console and custom sinks, resilience and integrity chains of sinks, statistics, meters, health and events, the closing of the logging in a [knot](https://github.com/davils-com/knot) shutdown and the unexpected failures of knot written as records |
 | `kheck-katalog` | `com.davils:kheck-katalog` | The file sink on the file system of [katalog](https://github.com/davils-com/katalog): rotation by size and time, dated archives, retention, gzip, an exclusive lock, crash recovery and integrity chains across files with their verification |
 | `kheck-konfig` | `com.davils:kheck-konfig` | The whole logging with its sinks from a configuration file of [konfig](https://github.com/davils-com/konfig): validated, overridable by the environment, with secrets by reference, and followed when the file changes |
 | `kheck-slf4j` | `com.davils:kheck-slf4j` | The SLF4J 2 provider: loggers, MDC, markers and key value pairs routed into kheck; JVM only |
@@ -25,7 +25,10 @@ destination is a sink of the application.
 | `kheck-testing` | `com.davils:kheck-testing` | Test support: recording loggers, capturing sinks, a fake terminal, record builders, recorded diagnostics and the contract of a sink |
 | `kheck-bom` | `com.davils:kheck-bom` | One version for every module |
 
-kheck requires Kotlin 2.4 or newer and, on the JVM, JDK 25. On Wasm it is tested under Node.js.
+kheck requires Kotlin 2.5 or newer and, on the JVM, JDK 25. On Wasm it is tested under Node.js. `kheck-slf4j` and
+`kheck-jul` are for the JVM only. On Kotlin/Native the hash mask and the integrity chains run on `libcrypto` of
+OpenSSL 3 through krypt, linked dynamically: the system's on Linux, that of Homebrew (`openssl@3`) on macOS and that of
+MSYS2 (`mingw-w64-x86_64-openssl`) on Windows.
 
 ## Installation
 
@@ -47,14 +50,15 @@ dependencyResolutionManagement {
 ```kotlin
 // build.gradle.kts
 dependencies {
-    implementation(platform("com.davils:kheck-bom:2.0.0"))
+    implementation(platform("com.davils:kheck-bom:3.0.0"))
     implementation("com.davils:kheck-core")
     runtimeOnly("com.davils:kheck-slf4j")
     testImplementation("com.davils:kheck-testing")
 }
 ```
 
-A library that only logs depends on `kheck-api` alone and takes a `Logger` from its caller.
+A library that only logs depends on `com.davils:kore-kheck` of Kore alone and takes a `Logger` from its caller; the
+`Logger` of `kheck-core` implements it.
 
 ## A short tour
 
@@ -259,8 +263,8 @@ val logger = followed.logging.logger("com.example.inventory")
 ## Design
 
 - **Nothing of a record can fail the caller.** Fields, markers and nested values beyond the limits of
-  `com.davils.kheck.api.Limits` are left out and counted in `omitted`, which every layout writes. Filters, masking,
-  listeners, health rules and sinks run contained; their failures are counted and reported to the diagnostics.
+  `com.davils.kore.kheck.Limits` are left out and counted in `omitted`, which every layout writes. Filters, masking,
+  listeners, health rules and sinks run isolated; their failures are counted and reported to the diagnostics.
 - **Every foreign text is escaped where it is written.** The plain layout escapes control, format and bidirectional
   characters as `\n` or `\u{…}`; the JSON layouts escape them as JSON `\u` escapes, so the text stays exact. Long texts
   are shortened and marked.
@@ -273,19 +277,19 @@ val logger = followed.logging.logger("com.example.inventory")
 
 ## Platforms
 
-| Feature | JVM | WebAssembly |
-|---|---|---|
-| Console | `System.out` and `System.err`, colors detected from the terminal and the environment | `console.log` and `console.error`, no colors by default |
-| Context of coroutines (`withLogContext`, MDC) | follows the coroutine across threads | not visible to a call of a logger; pass fields instead |
-| Callers and stack frames | located with `StackWalker` | not available |
-| `LogOverflow.Block` on the intake | blocks the caller up to the wait | drops the record, a single thread cannot wait |
-| Named time zones of the plain layout | from the JDK | need the time zone database of `kotlinx-datetime` |
-| Guard against a sink that logs while it writes | thread-local | none |
-| Names of anonymous and local classes (`LoggerName.of`) | the binary name, such as `Service$1` | the simple name or the root |
-| Hash mask and integrity chains | JCA through krypt | WebCrypto through krypt, which a browser offers only in a secure context |
-| Windows hosts for the colors of the console | detected by knot | detected by knot, also under Node.js |
-| Files of `kheck-katalog` | the local disk of katalog, appended with `O_APPEND` and made durable with `fsync` | the origin private file system of a browser, committed on every flush; under Node.js not available, so records go to the fallback |
-| gzip of archives | deflated as they are read, at the configured level | `CompressionStream` of the runtime, in memory and without a level; without it, archives stay uncompressed and the diagnostics say so |
+| Feature | JVM | WebAssembly | Kotlin/Native |
+|---|---|---|---|
+| Console | `System.out` and `System.err`, colors detected from the terminal and the environment | `console.log` and `console.error`, no colors by default | `stdout` and `stderr` of the C library, colors detected from the terminal and the environment |
+| Context of coroutines (`withLogContext`, MDC) | follows the coroutine across threads | not visible to a call of a logger; pass fields instead | not visible to a call of a logger; pass fields instead |
+| Callers and stack frames | located with `StackWalker` | not available | read from the stack trace of Kotlin/Native; files and lines only in a binary with debug information |
+| `LogOverflow.Block` on the intake | blocks the caller up to the wait | drops the record, a single thread cannot wait | blocks the caller up to the wait |
+| Named time zones of the plain layout | from the JDK | need the time zone database of `kotlinx-datetime` | from the time zone database of the operating system |
+| Guard against a sink that logs while it writes | thread-local | none | none |
+| Names of anonymous and local classes (`LoggerName.of`) | the binary name, such as `Service$1` | the simple name or the root | the simple name or the root |
+| Hash mask and integrity chains | JCA through krypt | WebCrypto through krypt, which a browser offers only in a secure context | OpenSSL 3 through krypt |
+| Windows hosts for the colors of the console | detected by knot | detected by knot, also under Node.js | detected by knot |
+| Files of `kheck-katalog` | the local disk of katalog, appended with `O_APPEND` and made durable with `fsync` | the origin private file system of a browser, committed on every flush; under Node.js not available, so records go to the fallback | the local disk of katalog, as on the JVM |
+| gzip of archives | deflated as they are read, at the configured level | `CompressionStream` of the runtime, in memory and without a level; without it, archives stay uncompressed and the diagnostics say so | deflated with zlib of the platform as they are read, at the configured level |
 
 ## Building
 

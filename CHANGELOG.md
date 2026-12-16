@@ -5,6 +5,55 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 3.0.0
+
+kheck implements the logging API of Kore and runs on Kotlin/Native: `kheck-api` is gone in favour of `kore-kheck`
+3.4.1, and `kheck-core`, `kheck-katalog`, `kheck-konfig` and `kheck-testing` gain the targets `linuxX64`,
+`macosArm64` and `mingwX64`. Built with Kotlin 2.5.0, Kreate 5.12.0 and Gradle 9.9.4 on Kore 3.4.1, Knot 4.0.0,
+konfetti 2.1.1, kollect 3.0.0, kontinuity 3.0.0, katalog 2.0.0, konfig 2.0.0 and krypt 2.0.0.
+
+### Removed
+
+- **`kheck-api` is gone; kheck implements `kore-kheck` of Kore.** The logger, its levels and names and the typed
+  records moved to Kore 3.2.0 unchanged in shape, so the libraries of Davils log without depending on kheck.
+  `kheck-core` brings `com.davils:kore-kheck` as an API dependency. Replace the dependency on `com.davils:kheck-api`
+  with `com.davils:kore-kheck` in a library that only logs, and change the imports:
+
+  | kheck 2.x | kheck 3.0.0 |
+  |---|---|
+  | `com.davils.kheck.api.Logger`, `LogLevel`, `LoggerName`, `Limits` | `com.davils.kore.kheck.Logger`, `LogLevel`, `LoggerName`, `Limits` |
+  | `com.davils.kheck.api.log`, `trace`, `debug`, `info`, `warn`, `error` | `com.davils.kore.kheck.log`, `trace`, `debug`, `info`, `warn`, `error` |
+  | `com.davils.kheck.api.record.LogEvent`, `LogEventBuilder`, `LogFieldsBuilder`, `LogMarker`, `LogValue` | `com.davils.kore.kheck.record.LogEvent`, `LogEventBuilder`, `LogFieldsBuilder`, `LogMarker`, `LogValue` |
+  | `com.davils.kheck.api.internal.orderedCopy` | `com.davils.kore.core.collection.orderedCopy` of `kore-core` |
+
+  Every public signature of kheck that named a type of `kheck-api`, such as `Logging.logger`, `LogRecord`,
+  `LoggingBuilder.level` and `EnrichmentBuilder`, now names the same type of `kore-kheck`, so code compiled against
+  kheck 2.x has to be compiled again.
+
+### Added
+
+- **Kotlin/Native.** `kheck-core`, `kheck-katalog`, `kheck-konfig` and `kheck-testing` are published for `linuxX64`,
+  `macosArm64` and `mingwX64`. The console writes to `stdout` and `stderr` of the C library and detects a terminal;
+  callers and the frames of a cause are read from the stack trace of Kotlin/Native, with file and line where the
+  binary has debug information; `LogOverflow.Block` blocks the caller as on the JVM; the hash mask and the integrity
+  chains run on OpenSSL 3 through krypt. `kheck-katalog` writes and verifies gzip archives with the zlib of the
+  platform, with the same gzip header as on the JVM. The context of a coroutine does not reach a call of a logger, as on
+  WebAssembly. The README lists every difference between the targets.
+
+### Changed
+
+- **Records follow the rules of `kore-kheck`.** An event keeps at most `Limits.MAX_VALUES` (8 192) values in total;
+  the first value of a repeated field name is kept and the later one counted; a list or group at `Limits.MAX_DEPTH`
+  is kept and only a deeper one is cut; `omitted` stops at `Int.MAX_VALUE`; two events are equal only with the same
+  cause, compared by identity; `toString` escapes the names of fields, markers and causes; and
+  `LogValue.Decimal.toString` writes the shortest form of the JVM on every target.
+- **Foreign code runs in `isolated` of Kore,** which replaced `contained` in Kore 3.0.0: a filter, a listener, a
+  health rule or a format that throws a `CancellationException` of its own counts as failed instead of cancelling
+  the logging.
+- **Built on Kore 3.4.1, Knot 4.0.0, konfetti 2.1.1, kollect 3.0.0, kontinuity 3.0.0, katalog 2.0.0, konfig 2.0.0,
+  krypt 2.0.0, Kotlin 2.5.0, Kreate 5.12.0 and Gradle 9.9.4.** The algorithms of the hash mask and the integrity
+  chains stay HMAC-SHA-256 by default; the new defaults of the policies of krypt 2.0.0 do not change them.
+
 ## 2.0.0 - 2026-12-03
 
 kheck writes logs to files and reads its configuration from a file: two new modules build on

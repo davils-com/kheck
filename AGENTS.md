@@ -2,16 +2,16 @@
 
 Binding rules for every agent and every person working in this repository. kheck is the logging library of Davils:
 typed records, routing, masking, sampling, plain and JSON layouts, sinks with bounded queues, statistics, health and
-events, and bridges for SLF4J 2 and `java.util.logging`, for Kotlin on the JVM and on WebAssembly (`wasmJs`), built on
-[Kore](https://github.com/davils-com/kore). It is published under the Apache License 2.0 and is built to the standard
-it is used for, with security first.
+events, and bridges for SLF4J 2 and `java.util.logging`, for Kotlin on the JVM, on WebAssembly (`wasmJs`) and on
+Kotlin/Native (`linuxX64`, `macosArm64`, `mingwX64`). It implements `kore-kheck`, the logging API of
+[Kore](https://github.com/davils-com/kore), and is built on Kore. It is published under the Apache License 2.0 and is
+built to the standard it is used for, with security first.
 
 ## Repository
 
 | Module | Artifact | Purpose |
 |---|---|---|
-| `kheck-api` | `com.davils:kheck-api` | The logger, its levels and names, and the typed events, fields, markers and values a library logs |
-| `kheck-core` | `com.davils:kheck-core` | The engine: configuration, routing, filters, enrichment, masking, sampling, layouts, console and custom sinks, statistics, health, events, and in `lifecycle` the closing in a knot shutdown and the failures of knot as records |
+| `kheck-core` | `com.davils:kheck-core` | The engine behind the `Logger` of `kore-kheck`: configuration, routing, filters, enrichment, masking, sampling, layouts, console and custom sinks, statistics, health, events, and in `lifecycle` the closing in a knot shutdown and the failures of knot as records |
 | `kheck-slf4j` | `com.davils:kheck-slf4j` | The SLF4J 2 provider; JVM only |
 | `kheck-jul` | `com.davils:kheck-jul` | The bridge of `java.util.logging`; JVM only |
 | `kheck-katalog` | `com.davils:kheck-katalog` | The file sink on a file system of katalog: rotation, retention, gzip, the lock, crash recovery and integrity chains across files |
@@ -32,13 +32,19 @@ kollect for meters and health, katalog for files and konfig for the configuratio
 
 ## Targets
 
-`kheck-api`, `kheck-core`, `kheck-katalog`, `kheck-konfig` and `kheck-testing` are Kotlin Multiplatform libraries for
-`jvm` and `wasmJs`; the Wasm tests run under Node.js. `kheck-slf4j` and `kheck-jul` have the `jvm` target alone.
+`kheck-core`, `kheck-katalog`, `kheck-konfig` and `kheck-testing` are Kotlin Multiplatform libraries for `jvm`,
+`wasmJs`, `linuxX64`, `macosArm64` and `mingwX64`; the Wasm tests run under Node.js. `kheck-slf4j` and `kheck-jul`
+have the `jvm` target alone. The logger, its levels, names and records are `kore-kheck` of Kore, which `kheck-core`
+exposes as an API dependency; kheck never declares a logging API of its own.
 
-- Code lives in `src/commonMain/kotlin`. What only the JVM offers, such as thread-locals, `StackWalker`, `System.out`
-  and blocking, hides behind an `internal expect fun` in `com.davils.kheck.core.internal.platform`, in `<Role>.kt` with
-  its `actual` in `<Role>.jvm.kt` and `<Role>.wasmJs.kt`; `kheck-api` has the same seam in
-  `com.davils.kheck.api.internal.platform`. kheck declares no `expect` or `actual` class. What knot already detects,
+- Code lives in `src/commonMain/kotlin`. What a platform offers differently, such as thread-locals, stack frames, the
+  standard streams and blocking, hides behind an `internal expect fun` in `com.davils.kheck.core.internal.platform`
+  (`com.davils.kheck.katalog.internal.platform` for the compression of `kheck-katalog`), in `<Role>.kt` with its
+  `actual` in `<Role>.jvm.kt`, `<Role>.wasmJs.kt` and `<Role>.native.kt`. kheck declares no `expect` or `actual`
+  class.
+- Kotlin/Native reaches the operating system only through the platform libraries (`platform.posix`), never through a
+  `cinterop` of its own, and every use of foreign memory sits behind a file-level `@file:OptIn`. The native tests link
+  `libcrypto` of OpenSSL 3 through krypt, so a machine that runs them has it installed. What knot already detects,
   such as the host system, is read from knot and not detected again.
 - JavaScript interop is written with `@JsFun` externals in `src/wasmJsMain/kotlin` only.
 - The README lists what differs between the targets; a new difference is added there.
@@ -69,26 +75,27 @@ The rules of Kore apply unchanged; the most important ones:
   declares its properties in the constructor and writes `equals`, `hashCode` and `toString` by hand; `UseDataClass`
   is off in `detekt.yaml` for that reason.
 - **Ordered, read-only collections.** Public maps and sets of kheck keep the order of insertion through
-  `orderedCopy()` of `kheck-api`; lists use `immutableList()` of Kore. `immutableMap()` and `immutableSet()` of Kore
-  lose the order and are not used for fields, markers or declarations.
+  `orderedCopy()` of Kore (`com.davils.kore.core.collection`); lists use `immutableList()` of Kore. `immutableMap()`
+  and `immutableSet()` of Kore lose the order and are not used for fields, markers or declarations.
 - **Atomics** from `kotlin.concurrent.atomics`; **randomness** is not used at all — sampling is deterministic, and the
   backoffs kheck builds with kontinuity are never jittered.
 - **Nothing global.** No mutable singletons and no threads or timers of the library's own; the application hands the
-  scope and the dispatcher to `logging`. The only process-wide state is `Slf4jBridge` and the thread-locals of the
-  log context on the JVM, because SLF4J and thread-bound context are process-wide by nature. kheck never registers a
-  shutdown hook; the application closes its logging, directly or through `lifecycle` of `kheck-core`, and closes the
-  file system of `kheck-katalog` after it, such as with `fileLogging`. Resilience instances, buses,
+  scope and the dispatcher to `logging`. The only process-wide state is `Slf4jBridge` and the thread-locals of the log
+  context on the JVM and Kotlin/Native, because SLF4J and thread-bound context are process-wide by nature. kheck never
+  registers a shutdown hook; the application closes its logging, directly or through `lifecycle` of `kheck-core`, and
+  closes the file system of `kheck-katalog` after it, such as with `fileLogging`. Resilience instances, buses,
   registries and cryptography come from the application, built on its own scope, time source and policy.
 
 ## Logging rules
 
-- **A call of a logger never fails and never blocks for long.** What exceeds the limits of `com.davils.kheck.api.Limits`
-  is left out and counted in `omitted`, which every layout writes. Only `LogOverflow.Block` on the intake may wait,
-  bounded by its `maxWait`.
+- **A call of a logger never fails and never blocks for long.** What exceeds the limits of
+  `com.davils.kore.kheck.Limits` is left out and counted in `omitted`, which every layout writes. Only
+  `LogOverflow.Block` on the intake may wait, bounded by its `maxWait`.
 - **Foreign code is contained.** Filters, validators of masking rules, listeners, health rules, formats and sinks run
-  inside `contained` or `attempted` of Kore. A failing filter accepts, a failing masking drops the record, a failing
+  inside `isolated` or `attempted` of Kore. A failing filter accepts, a failing masking drops the record, a failing
   sink is retried as configured and then handed to its fallback; every failure is counted and reported to the
-  diagnostics. Cancellations and failures of the platform pass through.
+  diagnostics. Failures of the platform pass through, and so does the cancellation of the logging itself; a
+  cancellation that foreign code throws counts as its failure.
 - **Every loss is counted.** Dropped records of the intake and of every sink, suppressed records per reason, records
   after close, reentrant records and failed listeners appear in `LoggingStatistics`.
 
@@ -114,8 +121,11 @@ The rules of Kore apply unchanged; the most important ones:
 - Kotest `FunSpec` only, Kotest assertions only, no mocking library; fakes come from `kheck-testing` or a `fixture`.
 - Tests live in `src/commonUnitTest/kotlin` in the package of the code they test; tests that need the JVM, such as
   crashes with a `VirtualMachineError`, threads, `StackWalker` or thread-bound context, live in
-  `src/jvmUnitTest/kotlin`, and in `src/unitTest/kotlin` of the JVM-only modules. A `fixture` folder holds at least two
-  files.
+  `src/jvmUnitTest/kotlin`, and in `src/unitTest/kotlin` of the JVM-only modules. Logic that a platform seam only
+  calls, such as the parsing of a native stack trace, lives in `commonMain` so its tests run on every target. A
+  `fixture` folder holds at least two files.
+- The native tests run on a host of their operating system only; the build compiles the tests of the other native
+  targets, so they fail to compile on every machine.
 - Virtual time through `runTest` and the `TestClock` of `kore-testing`. Tests of the real disk run in real time in
   `src/jvmUnitTest/kotlin`, because katalog bounds every operation with a timeout that virtual time would trip; on
   Wasm, work the runtime does asynchronously, such as `CompressionStream`, runs outside every operation of katalog.
@@ -139,11 +149,17 @@ The rules of Kore apply unchanged; the most important ones:
   ```
 
 - An `ignore` rule of the assurance gate has a reason, the exact module and an expiry no more than six months ahead.
+- A Davils library that is not released yet comes from Kreate's local development: `./gradlew kreateLocalPublish` in
+  its repository, an ordinary build here. `kreateSettings.localRepository` in both settings files and the trust rule
+  for `-local-SNAPSHOT` builds in `gradle/verification-metadata.xml` admit those builds and nothing else; the pipeline
+  removes the rule before every CI build. Local mode refuses `--write-locks` and `--write-verification-metadata`, so
+  the lock state of the configurations that resolve a local build is recorded once the library is released.
 
 ## Kore internals
 
 kheck opts into these `@DavilsInternal` declarations of Kore: `SafeText.text`, `SafeText.quoted`, `SafeText.isSafe`,
-`SafeText.REDACTED` and `immutableList`. The host system comes from knot, no longer from `HostPlatform` and
+`SafeText.REDACTED`, `immutableList` and `orderedCopy` of `kore-core`, and the constructor of `LogFieldsBuilder` and
+`LogFieldsBuilder.collected` of `kore-kheck`. The host system comes from knot, no longer from `HostPlatform` and
 `OperatingSystem` of Kore. A new use is added here and to the table of Kore's `AGENTS.md`.
 
 ## Public API
