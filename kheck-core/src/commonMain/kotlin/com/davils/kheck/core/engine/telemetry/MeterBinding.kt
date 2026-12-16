@@ -50,19 +50,19 @@ internal class MeterBinding(
 
     private fun observed(): List<Registration<ObservedFamily>> = listOf(
         counter(name = LoggingMetricNames.RECORDS, key = LoggingMetricNames.LEVEL) { statistics ->
-            statistics.recorded.forEach { (level, count) -> labelled(count, level.name.lowercase()) }
+            statistics.recorded.forEach { [level, count] -> labelled(count, level.name.lowercase()) }
         },
         counter(name = LoggingMetricNames.SUPPRESSED, key = LoggingMetricNames.REASON) { statistics ->
-            statistics.suppressed.forEach { (reason, count) -> labelled(count, reason.name.lowercase()) }
+            statistics.suppressed.forEach { [reason, count] -> labelled(count, reason.name.lowercase()) }
         },
         counter(name = LoggingMetricNames.DROPPED, key = LoggingMetricNames.SINK) { statistics ->
             labelled(statistics.intakeDropped, LoggingMetricNames.INTAKE)
-            statistics.sinks.forEach { (name, sink) -> labelled(sink.dropped, name) }
+            statistics.sinks.forEach { [name, sink] -> labelled(sink.dropped, name) }
         },
         counter(name = LoggingMetricNames.DROPPED_AFTER_CLOSE) { statistics -> labelled(statistics.droppedAfterClose) },
         counter(name = LoggingMetricNames.REENTRANT) { statistics -> labelled(statistics.reentrant) },
         counter(name = LoggingMetricNames.MASKED, key = LoggingMetricNames.RULE) { statistics ->
-            statistics.masked.forEach { (rule, count) -> labelled(count, rule) }
+            statistics.masked.forEach { [rule, count] -> labelled(count, rule) }
         },
         counter(name = LoggingMetricNames.FAILED_LISTENERS) { statistics -> labelled(statistics.failedListeners) },
         counter(name = LoggingMetricNames.EVENTS_REJECTED) { statistics -> labelled(statistics.eventsRejected) },
@@ -73,36 +73,36 @@ internal class MeterBinding(
         gauge(name = LoggingMetricNames.SINKS_FAILING) { statistics -> labelled(statistics.sinksFailing.toLong()) },
         gauge(name = LoggingMetricNames.CIRCUITS_OPEN) { statistics -> labelled(statistics.circuitsOpen.toLong()) },
         counter(name = LoggingMetricNames.SINK_WRITTEN, key = LoggingMetricNames.SINK) { statistics ->
-            statistics.sinks.forEach { (name, sink) -> labelled(sink.written, name) }
+            statistics.sinks.forEach { [name, sink] -> labelled(sink.written, name) }
         },
         counter(name = LoggingMetricNames.SINK_FAILED, key = LoggingMetricNames.SINK) { statistics ->
-            statistics.sinks.forEach { (name, sink) -> labelled(sink.failed, name) }
+            statistics.sinks.forEach { [name, sink] -> labelled(sink.failed, name) }
         },
         counter(name = LoggingMetricNames.SINK_REJECTED, key = LoggingMetricNames.SINK) { statistics ->
-            statistics.sinks.forEach { (name, sink) -> labelled(sink.rejected, name) }
+            statistics.sinks.forEach { [name, sink] -> labelled(sink.rejected, name) }
         },
         counter(name = LoggingMetricNames.SINK_BATCHES, key = LoggingMetricNames.SINK) { statistics ->
-            statistics.sinks.forEach { (name, sink) -> labelled(sink.batches, name) }
+            statistics.sinks.forEach { [name, sink] -> labelled(sink.batches, name) }
         },
         gauge(name = LoggingMetricNames.SINK_QUEUED, key = LoggingMetricNames.SINK) { statistics ->
-            statistics.sinks.forEach { (name, sink) -> labelled(sink.queued, name) }
+            statistics.sinks.forEach { [name, sink] -> labelled(sink.queued, name) }
         },
         counter(
             name = LoggingMetricNames.SINK_WRITE_TIME,
             key = LoggingMetricNames.SINK,
             unit = MeasureUnit.SECONDS,
         ) { statistics ->
-            statistics.sinks.forEach { (name, sink) -> labelled(sink.writeTime.seconds(), name) }
+            statistics.sinks.forEach { [name, sink] -> labelled(sink.writeTime.seconds(), name) }
         },
         gauge(
             name = LoggingMetricNames.SINK_MAX_WRITE_TIME,
             key = LoggingMetricNames.SINK,
             unit = MeasureUnit.SECONDS,
         ) { statistics ->
-            statistics.sinks.forEach { (name, sink) -> labelled(sink.maxWriteTime.seconds(), name) }
+            statistics.sinks.forEach { [name, sink] -> labelled(sink.maxWriteTime.seconds(), name) }
         },
         gauge(name = LoggingMetricNames.SINK_FAILING, key = LoggingMetricNames.SINK) { statistics ->
-            statistics.sinks.forEach { (name, sink) -> labelled(flag(sink.isFailing), name) }
+            statistics.sinks.forEach { [name, sink] -> labelled(flag(sink.isFailing), name) }
         },
     )
 

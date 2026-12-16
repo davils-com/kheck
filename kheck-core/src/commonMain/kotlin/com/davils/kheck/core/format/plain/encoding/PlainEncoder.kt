@@ -150,7 +150,7 @@ internal class PlainEncoder(format: PlainFormat, depth: ColorDepth) : LogEncoder
             if (values.isEmpty()) return
             affixed(layout.affix) {
                 var index = 0
-                values.forEach { (key, value) ->
+                values.forEach { [key, value] ->
                     if (index > 0) out.append(layout.separator)
                     styledText(layout.styles.key) { text -> text.appendSanitized(key) }
                     styled(EQUALS, layout.styles.punctuation)

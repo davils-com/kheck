@@ -44,7 +44,7 @@ internal class Deduplicator(
 
     fun expired(): List<LogRecord> {
         val stale = entries.filterValues { entry -> entry.started.elapsedNow() >= deduplication.window }
-        stale.forEach { (key, entry) -> retire(key, entry) }
+        stale.forEach { [key, entry] -> retire(key, entry) }
         if (summaries.isEmpty()) return emptyList()
         val result = summaries.toList()
         summaries.clear()

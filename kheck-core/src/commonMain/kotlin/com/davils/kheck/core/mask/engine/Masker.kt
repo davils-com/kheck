@@ -89,7 +89,7 @@ internal class Masker(
     private suspend fun entries(values: Map<String, LogValue>, depth: Int): Map<String, LogValue> {
         if (values.isEmpty()) return values
         val result = LinkedHashMap<String, LogValue>(values.size)
-        values.forEach { (key, value) ->
+        values.forEach { [key, value] ->
             val masked = entry(key, value, depth) ?: return@forEach
             result[key] = masked
         }

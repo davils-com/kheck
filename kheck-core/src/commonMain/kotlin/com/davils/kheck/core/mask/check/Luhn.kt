@@ -27,7 +27,7 @@ internal object Luhn : MaskingValidator {
         val digits = candidate.filter(Char::isDigit)
         if (digits.length !in MIN_DIGITS..MAX_DIGITS) return false
         val reversed = digits.reversed()
-        val sum = reversed.withIndex().sumOf { (index, character) -> weighted(index, character.digitToInt()) }
+        val sum = reversed.withIndex().sumOf { [index, character] -> weighted(index, character.digitToInt()) }
         return sum % DECIMAL == 0
     }
 

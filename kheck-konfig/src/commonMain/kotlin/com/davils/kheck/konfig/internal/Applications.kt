@@ -49,12 +49,12 @@ private const val NO_FILE_SYSTEM: String =
 
 internal fun LoggingBuilder.applied(settings: LoggingSettings, files: FileSystem?) {
     settings.level?.let { found -> level = found }
-    settings.loggers.forEach { (name, logger) -> logger(name) { applied(logger) } }
+    settings.loggers.forEach { [name, logger] -> logger(name) { applied(logger) } }
     settings.masking?.let { masking -> mask { applied(masking) } }
     settings.sampling?.let { sampling -> sample { applied(sampling) } }
     settings.intake?.let { intake -> intake { applied(intake) } }
     settings.enrichment?.let { enrichment -> enrich { applied(enrichment) } }
-    settings.sinks.forEach { (name, sink) ->
+    settings.sinks.forEach { [name, sink] ->
         declared(
             name = name,
             sink = sink,
@@ -90,7 +90,7 @@ private fun IntakeBuilder.applied(settings: IntakeSettings) {
 }
 
 private fun EnrichmentBuilder.applied(settings: EnrichmentSettings) {
-    settings.fields.forEach { (name, value) -> field(name = name, value = value) }
+    settings.fields.forEach { [name, value] -> field(name = name, value = value) }
     if (settings.isHostnameIncluded) hostname()
     if (settings.isProcessIdIncluded) processId()
     if (settings.isUserIncluded) user()

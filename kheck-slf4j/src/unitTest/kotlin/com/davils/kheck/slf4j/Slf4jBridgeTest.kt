@@ -161,7 +161,7 @@ class Slf4jBridgeTest : FunSpec({
                     "missing" to null,
                 )
                 val marked = logger.atWarn().addMarker(MarkerFactory.getMarker("SECURITY"))
-                val event = pairs.fold(marked) { builder, (key, value) -> builder.addKeyValue(key, value) }
+                val event = pairs.fold(marked) { builder, [key, value] -> builder.addKeyValue(key, value) }
                 event.log("checked {}", RACK)
                 val hidden = logger.atDebug().addKeyValue("hidden", 1)
                 hidden.log("hidden")

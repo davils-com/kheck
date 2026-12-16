@@ -40,7 +40,7 @@ class DisabledCallCostTest : FunSpec({
     context("a call below the level of its logger") {
         test("allocates nothing and reaches no sink, however often it runs") {
             val pool = Executors.newSingleThreadExecutor()
-            val (allocated, messages) = pool.asCoroutineDispatcher().use { dispatcher -> measuredOn(dispatcher) }
+            val [allocated, messages] = pool.asCoroutineDispatcher().use { dispatcher -> measuredOn(dispatcher) }
 
             allocated shouldBeLessThan ALLOWED_BYTES
             messages.shouldBeEmpty()

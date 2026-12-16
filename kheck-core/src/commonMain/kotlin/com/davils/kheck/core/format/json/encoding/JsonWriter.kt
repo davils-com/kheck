@@ -103,7 +103,7 @@ internal class JsonWriter(private val out: StringBuilder) {
 
     fun entries(values: Map<String, LogValue>) {
         beginObject()
-        values.forEach { (name, item) ->
+        values.forEach { [name, item] ->
             name(name)
             value(item)
         }

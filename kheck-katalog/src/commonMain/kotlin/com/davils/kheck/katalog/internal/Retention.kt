@@ -36,9 +36,9 @@ internal class Retention(
     suspend fun applied() {
         val entries = fileSystem.list(naming.directory).getOrThrow()
         val archives = entries.mapNotNull { entry -> naming.parse(entry.name)?.let { name -> name to entry } }
-        val newestFirst = archives.sortedByDescending { (name, _) -> name }
+        val newestFirst = archives.sortedByDescending { [name, _] -> name }
         var total = 0L
-        newestFirst.forEachIndexed { position, (name, entry) ->
+        newestFirst.forEachIndexed { position, [name, entry] ->
             total += entry.attributes.size
             if (!isKept(position = position, name = name, total = total)) removed(name, entry)
         }

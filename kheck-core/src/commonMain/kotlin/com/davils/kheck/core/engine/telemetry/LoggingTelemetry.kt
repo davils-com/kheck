@@ -154,17 +154,17 @@ internal class LoggingTelemetry(
     }
 
     fun statistics(): LoggingStatistics = LoggingStatistics(
-        recorded = recorded.mapValues { (_, count) -> count.load() },
-        suppressed = suppressed.mapValues { (_, count) -> count.load() },
+        recorded = recorded.mapValues { [_, count] -> count.load() },
+        suppressed = suppressed.mapValues { [_, count] -> count.load() },
         intakeQueued = intakeQueued.load().coerceAtLeast(0L),
         intakeCapacity = intakeCapacity,
         intakeDropped = intakeDropped.load(),
         droppedAfterClose = closedDropped.load(),
         reentrant = reentrant.load(),
-        masked = masked.load().mapValues { (_, count) -> count.load() },
+        masked = masked.load().mapValues { [_, count] -> count.load() },
         failedListeners = failedListeners.load(),
         eventsRejected = eventsRejected.load(),
-        sinks = sinks.load().mapValues { (_, tally) -> tally.snapshot() },
+        sinks = sinks.load().mapValues { [_, tally] -> tally.snapshot() },
     )
 
     fun health(rules: List<HealthRule>): LoggingHealth {

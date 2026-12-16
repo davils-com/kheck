@@ -59,7 +59,7 @@ class SerializersTest : FunSpec({
             LevelSerializer to "loud",
         )
 
-        refused.forEach { (serializer, text) ->
+        refused.forEach { [serializer, text] ->
             val failure = shouldThrow<SerializationException> { read(serializer, text) }
             failure.message shouldContain "must be"
         }

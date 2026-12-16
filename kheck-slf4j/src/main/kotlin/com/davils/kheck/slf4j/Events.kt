@@ -33,7 +33,7 @@ internal fun eventOf(
     markers: List<Marker>,
 ): LogEvent {
     val fields = LogFieldsBuilder()
-    keyValues.forEach { (key, value) -> fields.field(name = key, value = valueOf(value)) }
+    keyValues.forEach { [key, value] -> fields.field(name = key, value = valueOf(value)) }
     val accepted = markers.mapNotNull { marker -> markerOf(marker.name) }
     val kept = accepted.take(Limits.MAX_MARKERS).toSet()
     val omitted = fields.omitted + markers.size - kept.size

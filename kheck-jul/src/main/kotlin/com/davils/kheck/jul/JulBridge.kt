@@ -71,12 +71,12 @@ public class JulBridge internal constructor(
     }
 
     private fun mirrored(overrides: Map<LoggerName, LogLevel>) {
-        val configured = logging.configuration.loggers.mapNotNull { (name, logger) ->
+        val configured = logging.configuration.loggers.mapNotNull { [name, logger] ->
             logger.level?.let { level -> LoggerName(name) to level }
         }
         val levels = configured.toMap() + overrides
         root.level = (levels[LoggerName.ROOT] ?: logging.configuration.level).toJulLevel()
-        levels.filterKeys { name -> !name.isRoot }.forEach { (name, level) -> mirror(name.value, level) }
+        levels.filterKeys { name -> !name.isRoot }.forEach { [name, level] -> mirror(name.value, level) }
     }
 
     private fun mirror(name: String, level: LogLevel) {

@@ -19,4 +19,4 @@ package com.davils.kheck.konfig.internal
 private const val NONE: String = "none"
 
 internal fun shown(name: String, facts: List<Pair<String, Any?>>): String =
-    facts.joinToString(prefix = "$name(", postfix = ")") { (key, value) -> "$key=${value ?: NONE}" }
+    facts.joinToString(prefix = "$name(", postfix = ")") { [key, value] -> "$key=${value ?: NONE}" }

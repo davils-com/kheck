@@ -71,7 +71,7 @@ public suspend fun FileSystem.verifyLog(
     val refusal = listOf(path, chainPath).firstNotNullOfOrNull { file -> refusalOf(file, maxSize) }
     if (refusal != null) return refusal
     val stored = storedOf(path = path, chainPath = chainPath, maxSize = maxSize)
-    val verified = stored?.let { (log, chain) ->
+    val verified = stored?.let { [log, chain] ->
         val report = IntegrityChain.verify(crypto = crypto, key = key, algorithm = algorithm, log = log, chain = chain)
         LogVerification.Verified(report)
     }

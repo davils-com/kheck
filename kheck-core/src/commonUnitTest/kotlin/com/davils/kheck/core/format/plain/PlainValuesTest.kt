@@ -108,7 +108,7 @@ class PlainValuesTest : FunSpec({
             segments shouldBe again
             segments.map(PlainSegment::hashCode) shouldBe again.map(PlainSegment::hashCode)
             segments.first().toString() shouldContain "value=\"|\""
-            segments.zipWithNext().all { (left, right) -> left != right } shouldBe true
+            segments.zipWithNext().all { [left, right] -> left != right } shouldBe true
         }
 
         test("compare JSON formats by their options") {
@@ -168,7 +168,7 @@ class PlainValuesTest : FunSpec({
                 }
             }.segments
 
-            first.zip(second).forEach { (left, right) ->
+            first.zip(second).forEach { [left, right] ->
                 (left == right) shouldBe false
                 left.equals(FOREIGN) shouldBe false
                 left.toString().isNotEmpty() shouldBe true

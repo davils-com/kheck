@@ -23,7 +23,7 @@ internal fun Map<String, LogValue>.bounded(): Map<String, LogValue> {
     val isWithin = size <= Limits.MAX_FIELDS && keys.all { name -> name.isAcceptable() }
     if (isWithin) return this
     val kept = LinkedHashMap<String, LogValue>()
-    for ((name, value) in this) {
+    for ([name, value] in this) {
         if (kept.size == Limits.MAX_FIELDS) break
         if (name.isAcceptable()) kept[name] = value
     }

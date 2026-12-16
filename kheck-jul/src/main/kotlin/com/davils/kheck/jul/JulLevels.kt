@@ -38,5 +38,5 @@ internal fun LogLevel.toJulLevel(): Level = when (this) {
 internal fun Level.toLogLevel(): LogLevel {
     val value = intValue()
     if (value >= Level.SEVERE.intValue()) return LogLevel.Error
-    return BELOW_SEVERE.first { (threshold, _) -> value >= threshold.intValue() }.second
+    return BELOW_SEVERE.first { [threshold, _] -> value >= threshold.intValue() }.second
 }

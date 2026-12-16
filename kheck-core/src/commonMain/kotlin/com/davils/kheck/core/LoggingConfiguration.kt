@@ -197,7 +197,7 @@ public class LoggingConfiguration internal constructor(builder: LoggingBuilder) 
 
     private fun ValidationScope.checkStages() {
         val stages = sinks.values.flatMap { definition -> definition.options.stages }
-        val isShared = stages.withIndex().any { (index, stage) ->
+        val isShared = stages.withIndex().any { [index, stage] ->
             val earlier = stages.subList(fromIndex = 0, toIndex = index)
             earlier.any { other -> other === stage }
         }

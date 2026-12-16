@@ -26,7 +26,7 @@ internal class LevelResolver(
     private val overrides: Map<LoggerName, LogLevel>,
 ) {
     private val configured: Map<LoggerName, LoggerConfiguration> =
-        configuration.loggers.mapKeys { (name, _) -> LoggerName(name) }
+        configuration.loggers.mapKeys { [name, _] -> LoggerName(name) }
 
     fun threshold(name: LoggerName): LogLevel = chain(
         name,

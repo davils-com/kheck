@@ -40,7 +40,7 @@ public class SegmentStyleBuilder internal constructor() : TextStyleBuilder() {
 
     internal fun segmentStyle(): SegmentStyle {
         val base = textStyle()
-        val levels = levelBlocks.mapValues { (_, block) ->
+        val levels = levelBlocks.mapValues { [_, block] ->
             val builder = TextStyleBuilder(base)
             builder.block()
             builder.textStyle()

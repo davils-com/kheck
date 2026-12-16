@@ -45,10 +45,10 @@ internal class BridgeMdcAdapter : MDCAdapter {
     }
 
     override fun getCopyOfContextMap(): Map<String, String?> =
-        ContextAccess.current().mapValues { (_, value) -> textOf(value) }
+        ContextAccess.current().mapValues { [_, value] -> textOf(value) }
 
     override fun setContextMap(contextMap: Map<String, String?>) {
-        ContextAccess.replace(contextMap.mapValues { (_, value) -> valueOf(value) })
+        ContextAccess.replace(contextMap.mapValues { [_, value] -> valueOf(value) })
     }
 
     override fun pushByKey(key: String, value: String) {

@@ -26,7 +26,7 @@ import kotlinx.serialization.encoding.Encoder
 
 internal open class NamedSerializer<T : Any>(serialName: String, private val names: Map<T, String>) :
     KSerializer<T> {
-    private val values: Map<String, T> = names.entries.associate { (value, name) -> name to value }
+    private val values: Map<String, T> = names.entries.associate { [value, name] -> name to value }
 
     override val descriptor: SerialDescriptor = PrimitiveSerialDescriptor(serialName, PrimitiveKind.STRING)
 

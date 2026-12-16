@@ -25,7 +25,7 @@ import com.davils.kore.kheck.LoggerName
 
 internal class Router(configuration: LoggingConfiguration) {
     private val configured: Map<LoggerName, LoggerConfiguration> =
-        configuration.loggers.mapKeys { (name, _) -> LoggerName(name) }
+        configuration.loggers.mapKeys { [name, _] -> LoggerName(name) }
 
     private val defaults: List<String> =
         configuration.sinks.values

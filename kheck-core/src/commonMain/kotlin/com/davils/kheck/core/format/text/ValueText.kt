@@ -70,7 +70,7 @@ private fun StringBuilder.appendItems(values: List<LogValue>) {
 private fun StringBuilder.appendEntries(values: Map<String, LogValue>) {
     append('{')
     var index = 0
-    values.forEach { (key, item) ->
+    values.forEach { [key, item] ->
         if (index > 0) append(", ")
         appendSanitized(key)
         append('=')

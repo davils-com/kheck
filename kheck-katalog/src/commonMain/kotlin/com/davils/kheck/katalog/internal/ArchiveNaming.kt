@@ -43,7 +43,7 @@ internal class ArchiveNaming(val active: Path) {
 
     fun parse(name: String?): ArchiveName? {
         val match = name?.let(pattern::matchEntire) ?: return null
-        val (date, index, gzip) = match.destructured
+        val [date, index, gzip] = match.destructured
         val day = LocalDate.Formats.ISO.parseOrNull(date)
         return day?.let { found -> ArchiveName(date = found, index = index.toInt(), isCompressed = gzip.isNotEmpty()) }
     }

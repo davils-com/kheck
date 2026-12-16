@@ -48,7 +48,7 @@ internal class Pipeline(private val configuration: LoggingConfiguration, private
         crypto = configuration.crypto,
     )
     private val fallbacks = HashMap<String, SinkWorker>()
-    private val workers: Map<String, SinkWorker> = configuration.sinks.mapValues { (_, definition) ->
+    private val workers: Map<String, SinkWorker> = configuration.sinks.mapValues { [_, definition] ->
         SinkWorker(definition, workerContext) { name -> fallbacks.getValue(name) }
     }
     private var ticker: Job? = null

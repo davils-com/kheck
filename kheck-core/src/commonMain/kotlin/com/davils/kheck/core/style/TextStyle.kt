@@ -88,7 +88,7 @@ public class TextStyle(
             UNDERLINE to isUnderline,
             STRIKETHROUGH to isStrikethrough,
         )
-        val shown = attributes.filter { (_, isSet) -> isSet }.map { (name, _) -> name }
+        val shown = attributes.filter { [_, isSet] -> isSet }.map { [name, _] -> name }
         return "TextStyle(foreground=${foreground ?: NONE_COLOR}, background=${background ?: NONE_COLOR}, " +
             "attributes=$shown)"
     }
