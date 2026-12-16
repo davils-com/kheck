@@ -3,25 +3,25 @@
     "standards": [
         {
             "id": "document:ecma-48",
-            "reviewedOn": "2026-12-03",
-            "note": "The control functions of the plain layout and its colors from 16 to true color. Reviewed again on 2026-12-03: the page still names the 5th edition of June 1991; only its markup changed.",
+            "reviewedOn": "2026-12-16",
+            "note": "The control functions of the plain layout and its colors from 16 to true color. Reviewed again on 2026-12-16: the page still names the 5th edition of June 1991; only its markup changed.",
             "snapshot": {
                 "title": "document:ecma-48",
                 "withdrawn": false,
                 "replacedBy": [],
                 "updatedBy": [],
                 "errata": {},
-                "fingerprint": "sha256:8f32c35c145504b284a7fa0588b4d8308ff305961bdefc12cfae98ff6626fe8f"
+                "fingerprint": "sha256:0dc9f0c4f6e333086a7e0b3afa326125986da5741cf55bd5380e3b70dd612ec8"
             }
         },
         {
             "id": "github:elastic/ecs",
-            "reviewedOn": "2026-11-26",
-            "note": "The Elastic Common Schema: the field names and types of the ECS layout.",
+            "reviewedOn": "2026-12-16",
+            "note": "The Elastic Common Schema: the field names and types of the ECS layout. Reviewed v9.6.0 on 2026-12-16: it only adds fields of service and gen_ai and clarifies x509.serial_number; none of them is a field the ECS layout writes.",
             "snapshot": {
                 "title": "elastic/ecs",
-                "revision": "v9.5.0",
-                "published": "2026-08-04",
+                "revision": "v9.6.0",
+                "published": "2026-12-07",
                 "withdrawn": false,
                 "replacedBy": [],
                 "updatedBy": [],
