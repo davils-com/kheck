@@ -103,17 +103,26 @@ ktlint:
   MultilineExpressionWrapping:
     active: false
 
-potential-bugs:
-  # Tests cast public collections to MutableList on purpose, to prove that they cannot be changed.
-  DontDowncastCollectionTypes:
+coroutines:
+  # Fixtures of the tests are throwables that fail on purpose, such as one whose stack trace throws, to prove that kheck
+  # contains them; no coroutine ever recovers their stack traces, so they need no CopyableThrowable.
+  MissingStackTraceRecoverable:
     active: true
     excludes: *testSources
+
+potential-bugs:
   # Tests included: a test never needs lateinit either.
   LateinitUsage:
     active: true
     excludes: []
   UnnamedParameterUse:
     active: true
+
+standard-library:
+  # Tests cast public collections to MutableList on purpose, to prove that they cannot be changed.
+  DontDowncastCollectionTypes:
+    active: true
+    excludes: *testSources
 
 style:
   ForbiddenComment:

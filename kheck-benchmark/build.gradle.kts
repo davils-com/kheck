@@ -26,6 +26,12 @@ kreate {
     }
 }
 
+dependencies {
+    constraints {
+        implementation(libs.jetbrains.annotations)
+    }
+}
+
 configurations.matching { configuration -> configuration.name == "benchmarksImplementation" }.configureEach {
     dependencies.add(project.dependencies.project(":kheck-core"))
     dependencies.add(project.dependencies.project(":kheck-katalog"))

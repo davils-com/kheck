@@ -38,6 +38,10 @@ dependencies {
     commonMainApi(libs.konfetti.core)
     commonMainApi(libs.kollect.core)
     commonMainImplementation(libs.knot.platform)
+
+    constraints {
+        commonMainApi(libs.kotlinx.serialization.core)
+    }
 }
 
 val testConfigurations: Set<String> = setOf("commonUnitTestImplementation", "wasmJsTestImplementation")

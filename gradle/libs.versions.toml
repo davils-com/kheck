@@ -1,21 +1,23 @@
 [versions]
-kotlin = "2.4.21"
-kreate = "5.6.3"
+# kotlin and build
+kotlin = "2.5.0"
+kreate = "5.12.0"
 
 # davils
-kore = "2.5.2"
-kollect = "1.1.2"
-konfetti = "1.1.3"
-kontinuity = "1.2.1"
-krypt = "1.2.1"
-knot = "2.0.0"
-katalog = "1.1.0"
-konfig = "1.0.1"
+kore = "3.4.1"
+konfetti = "2.1.1"
+kollect = "3.0.0"
+kontinuity = "3.0.0"
+knot = "4.0.0"
+katalog = "2.0.0"
+konfig = "2.0.0"
+krypt = "2.0.0"
 
 # kotlinx
 coroutines = "1.11.0"
 serialization = "1.13.0"
 datetime = "0.8.0"
+jetbrains-annotations = "23.0.0"
 
 # logging facades bridged by kheck
 slf4j = "2.0.20"
@@ -29,28 +31,33 @@ jmh = "1.37"
 
 # classpath patches to fix vulnerabilities, read by kheck.tool-classpaths through findVersion
 #noinspection UnusedVersionCatalogEntry
-tooling-jackson = "2.23.0"
+tooling-jackson = "2.23.1"
 #noinspection UnusedVersionCatalogEntry
 tooling-bouncycastle = "1.87"
+#noinspection UnusedVersionCatalogEntry
+tooling-opentelemetry = "1.69.0"
+#noinspection UnusedVersionCatalogEntry
+tooling-guava = "33.8.0-jre"
+#noinspection UnusedVersionCatalogEntry
+tooling-lz4 = "1.16.0"
 
 [libraries]
 # kore
 kore-core = { module = "com.davils:kore-core", version.ref = "kore" }
+# the logging API that kheck implements
+kore-kheck = { module = "com.davils:kore-kheck", version.ref = "kore" }
 kore-testing = { module = "com.davils:kore-testing", version.ref = "kore" }
-
-# kollect
-kollect-core = { module = "com.davils:kollect-core", version.ref = "kollect" }
 
 # konfetti
 konfetti-core = { module = "com.davils:konfetti-core", version.ref = "konfetti" }
 konfetti-testing = { module = "com.davils:konfetti-testing", version.ref = "konfetti" }
 
+# kollect
+kollect-core = { module = "com.davils:kollect-core", version.ref = "kollect" }
+
 # kontinuity
 kontinuity-policy = { module = "com.davils:kontinuity-policy", version.ref = "kontinuity" }
 kontinuity-testing = { module = "com.davils:kontinuity-testing", version.ref = "kontinuity" }
-
-# krypt
-krypt-primitive = { module = "com.davils:krypt-primitive", version.ref = "krypt" }
 
 # knot
 knot-environment = { module = "com.davils:knot-environment", version.ref = "knot" }
@@ -61,6 +68,7 @@ knot-testing = { module = "com.davils:knot-testing", version.ref = "knot" }
 
 # katalog
 katalog-core = { module = "com.davils:katalog-core", version.ref = "katalog" }
+# the provider of the local disk, for the tests of the file sink on a real disk
 katalog-local = { module = "com.davils:katalog-local", version.ref = "katalog" }
 
 # konfig
@@ -68,16 +76,23 @@ konfig-core = { module = "com.davils:konfig-core", version.ref = "konfig" }
 konfig-store = { module = "com.davils:konfig-store", version.ref = "konfig" }
 konfig-testing = { module = "com.davils:konfig-testing", version.ref = "konfig" }
 
+# krypt
+krypt-primitive = { module = "com.davils:krypt-primitive", version.ref = "krypt" }
+
 # coroutines
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
 kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }
 
-# serialization
+# serialization: the core is lifted by a constraint, so kotlinx-datetime, which names an older one, and konfig share
+# one version on every target
 kotlinx-serialization-core = { module = "org.jetbrains.kotlinx:kotlinx-serialization-core", version.ref = "serialization" }
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization" }
 
 # datetime
 kotlinx-datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.ref = "datetime" }
+
+# annotations: lifted by a constraint on the class path of the benchmarks, to the version of the coroutines
+jetbrains-annotations = { module = "org.jetbrains:annotations", version.ref = "jetbrains-annotations" }
 
 # slf4j
 slf4j-api = { module = "org.slf4j:slf4j-api", version.ref = "slf4j" }
