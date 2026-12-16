@@ -47,9 +47,9 @@ check:
 
 policy:
   # Scheduling, timers and line breaks differ on Windows, and kheck's race and stress tests run real threads, so
-  # develop, main and a tag run there too. develop also runs on macOS, the only host whose tests reach the macosArm64
-  # target. kotlin-workflow makes it an optional runner there, which runs only the tests of its own platform and holds
-  # nothing up.
+  # develop, main and a tag run there too, and on macOS, the only host whose tests reach the macosArm64 target. On
+  # develop and main kotlin-workflow makes macOS an optional runner, which runs only the tests of its own platform and
+  # holds nothing up; a tag needs it.
   push-develop:
     stages: [check, snapshot]
     os: [ubuntu-latest, windows-latest, macos-latest]
@@ -57,12 +57,12 @@ policy:
       check:
         reproducible: { enabled: true }
   push-main:
-    os: [ubuntu-latest, windows-latest]
+    os: [ubuntu-latest, windows-latest, macos-latest]
     overrides:
       check:
         reproducible: { enabled: true }
   tag:
-    os: [ubuntu-latest, windows-latest]
+    os: [ubuntu-latest, windows-latest, macos-latest]
 
 # The native tests link krypt-primitive, which binds libcrypto of OpenSSL 3 dynamically.
 tools:
