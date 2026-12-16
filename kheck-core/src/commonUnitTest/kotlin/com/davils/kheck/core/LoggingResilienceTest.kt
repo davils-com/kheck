@@ -16,7 +16,6 @@
 
 package com.davils.kheck.core
 
-import com.davils.kheck.api.info
 import com.davils.kheck.core.fixture.CAPTURE
 import com.davils.kheck.core.fixture.HangingOpenSink
 import com.davils.kheck.core.fixture.SERVICE
@@ -41,6 +40,7 @@ import com.davils.kontinuity.policy.resilience
 import com.davils.kontinuity.retry.retry
 import com.davils.kontinuity.testing.RefusingStage
 import com.davils.kontinuity.timelimiter.timeLimiter
+import com.davils.kore.kheck.info
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldContain

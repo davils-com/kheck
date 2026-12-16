@@ -640,11 +640,11 @@ abstract class <#A: com.davils.kheck.core.sink/LogSinkConfiguration> com.davils.
         final fun <get-isExclusive>(): kotlin/Boolean // com.davils.kheck.core.sink/LogSinkBuilder.isExclusive.<get-isExclusive>|<get-isExclusive>(){}[0]
         final fun <set-isExclusive>(kotlin/Boolean) // com.davils.kheck.core.sink/LogSinkBuilder.isExclusive.<set-isExclusive>|<set-isExclusive>(kotlin.Boolean){}[0]
     final var level // com.davils.kheck.core.sink/LogSinkBuilder.level|{}level[0]
-        final fun <get-level>(): com.davils.kheck.api/LogLevel // com.davils.kheck.core.sink/LogSinkBuilder.level.<get-level>|<get-level>(){}[0]
-        final fun <set-level>(com.davils.kheck.api/LogLevel) // com.davils.kheck.core.sink/LogSinkBuilder.level.<set-level>|<set-level>(com.davils.kheck.api.LogLevel){}[0]
+        final fun <get-level>(): com.davils.kore.kheck/LogLevel // com.davils.kheck.core.sink/LogSinkBuilder.level.<get-level>|<get-level>(){}[0]
+        final fun <set-level>(com.davils.kore.kheck/LogLevel) // com.davils.kheck.core.sink/LogSinkBuilder.level.<set-level>|<set-level>(com.davils.kore.kheck.LogLevel){}[0]
     final var markers // com.davils.kheck.core.sink/LogSinkBuilder.markers|{}markers[0]
-        final fun <get-markers>(): kotlin.collections/Set<com.davils.kheck.api.record/LogMarker> // com.davils.kheck.core.sink/LogSinkBuilder.markers.<get-markers>|<get-markers>(){}[0]
-        final fun <set-markers>(kotlin.collections/Set<com.davils.kheck.api.record/LogMarker>) // com.davils.kheck.core.sink/LogSinkBuilder.markers.<set-markers>|<set-markers>(kotlin.collections.Set<com.davils.kheck.api.record.LogMarker>){}[0]
+        final fun <get-markers>(): kotlin.collections/Set<com.davils.kore.kheck.record/LogMarker> // com.davils.kheck.core.sink/LogSinkBuilder.markers.<get-markers>|<get-markers>(){}[0]
+        final fun <set-markers>(kotlin.collections/Set<com.davils.kore.kheck.record/LogMarker>) // com.davils.kheck.core.sink/LogSinkBuilder.markers.<set-markers>|<set-markers>(kotlin.collections.Set<com.davils.kore.kheck.record.LogMarker>){}[0]
     final var maxBatch // com.davils.kheck.core.sink/LogSinkBuilder.maxBatch|{}maxBatch[0]
         final fun <get-maxBatch>(): kotlin/Int // com.davils.kheck.core.sink/LogSinkBuilder.maxBatch.<get-maxBatch>|<get-maxBatch>(){}[0]
         final fun <set-maxBatch>(kotlin/Int) // com.davils.kheck.core.sink/LogSinkBuilder.maxBatch.<set-maxBatch>|<set-maxBatch>(kotlin.Int){}[0]
@@ -667,7 +667,7 @@ abstract class <#A: com.davils.kheck.core.sink/LogSinkConfiguration> com.davils.
 
 final class com.davils.kheck.core.context/LogContext : kotlin.coroutines/AbstractCoroutineContextElement { // com.davils.kheck.core.context/LogContext|null[0]
     final val fields // com.davils.kheck.core.context/LogContext.fields|{}fields[0]
-        final fun <get-fields>(): kotlin.collections/Map<kotlin/String, com.davils.kheck.api.record/LogValue> // com.davils.kheck.core.context/LogContext.fields.<get-fields>|<get-fields>(){}[0]
+        final fun <get-fields>(): kotlin.collections/Map<kotlin/String, com.davils.kore.kheck.record/LogValue> // com.davils.kheck.core.context/LogContext.fields.<get-fields>|<get-fields>(){}[0]
 
     final fun toString(): kotlin/String // com.davils.kheck.core.context/LogContext.toString|toString(){}[0]
 
@@ -1240,18 +1240,18 @@ final class com.davils.kheck.core.record/LogFrame { // com.davils.kheck.core.rec
 }
 
 final class com.davils.kheck.core.record/LogRecord { // com.davils.kheck.core.record/LogRecord|null[0]
-    constructor <init>(kotlin/Long, kotlin.time/Instant, com.davils.kheck.api/LogLevel, com.davils.kheck.core.record/LogSource, kotlin/String, kotlin.collections/Map<kotlin/String, com.davils.kheck.api.record/LogValue> = ..., kotlin.collections/Map<kotlin/String, com.davils.kheck.api.record/LogValue> = ..., kotlin.collections/Set<com.davils.kheck.api.record/LogMarker> = ..., com.davils.kheck.core.record/LogCause? = ..., kotlin/Int = ...) // com.davils.kheck.core.record/LogRecord.<init>|<init>(kotlin.Long;kotlin.time.Instant;com.davils.kheck.api.LogLevel;com.davils.kheck.core.record.LogSource;kotlin.String;kotlin.collections.Map<kotlin.String,com.davils.kheck.api.record.LogValue>;kotlin.collections.Map<kotlin.String,com.davils.kheck.api.record.LogValue>;kotlin.collections.Set<com.davils.kheck.api.record.LogMarker>;com.davils.kheck.core.record.LogCause?;kotlin.Int){}[0]
+    constructor <init>(kotlin/Long, kotlin.time/Instant, com.davils.kore.kheck/LogLevel, com.davils.kheck.core.record/LogSource, kotlin/String, kotlin.collections/Map<kotlin/String, com.davils.kore.kheck.record/LogValue> = ..., kotlin.collections/Map<kotlin/String, com.davils.kore.kheck.record/LogValue> = ..., kotlin.collections/Set<com.davils.kore.kheck.record/LogMarker> = ..., com.davils.kheck.core.record/LogCause? = ..., kotlin/Int = ...) // com.davils.kheck.core.record/LogRecord.<init>|<init>(kotlin.Long;kotlin.time.Instant;com.davils.kore.kheck.LogLevel;com.davils.kheck.core.record.LogSource;kotlin.String;kotlin.collections.Map<kotlin.String,com.davils.kore.kheck.record.LogValue>;kotlin.collections.Map<kotlin.String,com.davils.kore.kheck.record.LogValue>;kotlin.collections.Set<com.davils.kore.kheck.record.LogMarker>;com.davils.kheck.core.record.LogCause?;kotlin.Int){}[0]
 
     final val cause // com.davils.kheck.core.record/LogRecord.cause|{}cause[0]
         final fun <get-cause>(): com.davils.kheck.core.record/LogCause? // com.davils.kheck.core.record/LogRecord.cause.<get-cause>|<get-cause>(){}[0]
     final val context // com.davils.kheck.core.record/LogRecord.context|{}context[0]
-        final fun <get-context>(): kotlin.collections/Map<kotlin/String, com.davils.kheck.api.record/LogValue> // com.davils.kheck.core.record/LogRecord.context.<get-context>|<get-context>(){}[0]
+        final fun <get-context>(): kotlin.collections/Map<kotlin/String, com.davils.kore.kheck.record/LogValue> // com.davils.kheck.core.record/LogRecord.context.<get-context>|<get-context>(){}[0]
     final val fields // com.davils.kheck.core.record/LogRecord.fields|{}fields[0]
-        final fun <get-fields>(): kotlin.collections/Map<kotlin/String, com.davils.kheck.api.record/LogValue> // com.davils.kheck.core.record/LogRecord.fields.<get-fields>|<get-fields>(){}[0]
+        final fun <get-fields>(): kotlin.collections/Map<kotlin/String, com.davils.kore.kheck.record/LogValue> // com.davils.kheck.core.record/LogRecord.fields.<get-fields>|<get-fields>(){}[0]
     final val level // com.davils.kheck.core.record/LogRecord.level|{}level[0]
-        final fun <get-level>(): com.davils.kheck.api/LogLevel // com.davils.kheck.core.record/LogRecord.level.<get-level>|<get-level>(){}[0]
+        final fun <get-level>(): com.davils.kore.kheck/LogLevel // com.davils.kheck.core.record/LogRecord.level.<get-level>|<get-level>(){}[0]
     final val markers // com.davils.kheck.core.record/LogRecord.markers|{}markers[0]
-        final fun <get-markers>(): kotlin.collections/Set<com.davils.kheck.api.record/LogMarker> // com.davils.kheck.core.record/LogRecord.markers.<get-markers>|<get-markers>(){}[0]
+        final fun <get-markers>(): kotlin.collections/Set<com.davils.kore.kheck.record/LogMarker> // com.davils.kheck.core.record/LogRecord.markers.<get-markers>|<get-markers>(){}[0]
     final val message // com.davils.kheck.core.record/LogRecord.message|{}message[0]
         final fun <get-message>(): kotlin/String // com.davils.kheck.core.record/LogRecord.message.<get-message>|<get-message>(){}[0]
     final val omitted // com.davils.kheck.core.record/LogRecord.omitted|{}omitted[0]
@@ -1269,12 +1269,12 @@ final class com.davils.kheck.core.record/LogRecord { // com.davils.kheck.core.re
 }
 
 final class com.davils.kheck.core.record/LogSource { // com.davils.kheck.core.record/LogSource|null[0]
-    constructor <init>(com.davils.kheck.api/LoggerName, kotlin/String, com.davils.kheck.core.record/LogFrame? = ...) // com.davils.kheck.core.record/LogSource.<init>|<init>(com.davils.kheck.api.LoggerName;kotlin.String;com.davils.kheck.core.record.LogFrame?){}[0]
+    constructor <init>(com.davils.kore.kheck/LoggerName, kotlin/String, com.davils.kheck.core.record/LogFrame? = ...) // com.davils.kheck.core.record/LogSource.<init>|<init>(com.davils.kore.kheck.LoggerName;kotlin.String;com.davils.kheck.core.record.LogFrame?){}[0]
 
     final val caller // com.davils.kheck.core.record/LogSource.caller|{}caller[0]
         final fun <get-caller>(): com.davils.kheck.core.record/LogFrame? // com.davils.kheck.core.record/LogSource.caller.<get-caller>|<get-caller>(){}[0]
     final val logger // com.davils.kheck.core.record/LogSource.logger|{}logger[0]
-        final fun <get-logger>(): com.davils.kheck.api/LoggerName // com.davils.kheck.core.record/LogSource.logger.<get-logger>|<get-logger>(){}[0]
+        final fun <get-logger>(): com.davils.kore.kheck/LoggerName // com.davils.kheck.core.record/LogSource.logger.<get-logger>|<get-logger>(){}[0]
     final val thread // com.davils.kheck.core.record/LogSource.thread|{}thread[0]
         final fun <get-thread>(): kotlin/String // com.davils.kheck.core.record/LogSource.thread.<get-thread>|<get-thread>(){}[0]
 
@@ -1291,8 +1291,8 @@ final class com.davils.kheck.core.route/LoggerBuilder : com.davils.kore.core.dsl
         final fun <get-isCallerIncluded>(): kotlin/Boolean? // com.davils.kheck.core.route/LoggerBuilder.isCallerIncluded.<get-isCallerIncluded>|<get-isCallerIncluded>(){}[0]
         final fun <set-isCallerIncluded>(kotlin/Boolean?) // com.davils.kheck.core.route/LoggerBuilder.isCallerIncluded.<set-isCallerIncluded>|<set-isCallerIncluded>(kotlin.Boolean?){}[0]
     final var level // com.davils.kheck.core.route/LoggerBuilder.level|{}level[0]
-        final fun <get-level>(): com.davils.kheck.api/LogLevel? // com.davils.kheck.core.route/LoggerBuilder.level.<get-level>|<get-level>(){}[0]
-        final fun <set-level>(com.davils.kheck.api/LogLevel?) // com.davils.kheck.core.route/LoggerBuilder.level.<set-level>|<set-level>(com.davils.kheck.api.LogLevel?){}[0]
+        final fun <get-level>(): com.davils.kore.kheck/LogLevel? // com.davils.kheck.core.route/LoggerBuilder.level.<get-level>|<get-level>(){}[0]
+        final fun <set-level>(com.davils.kore.kheck/LogLevel?) // com.davils.kheck.core.route/LoggerBuilder.level.<set-level>|<set-level>(com.davils.kore.kheck.LogLevel?){}[0]
 
     final fun sinks(kotlin/Array<out kotlin/String>...) // com.davils.kheck.core.route/LoggerBuilder.sinks|sinks(kotlin.Array<out|kotlin.String>...){}[0]
 }
@@ -1303,7 +1303,7 @@ final class com.davils.kheck.core.route/LoggerConfiguration : com.davils.kore.co
     final val isCallerIncluded // com.davils.kheck.core.route/LoggerConfiguration.isCallerIncluded|{}isCallerIncluded[0]
         final fun <get-isCallerIncluded>(): kotlin/Boolean? // com.davils.kheck.core.route/LoggerConfiguration.isCallerIncluded.<get-isCallerIncluded>|<get-isCallerIncluded>(){}[0]
     final val level // com.davils.kheck.core.route/LoggerConfiguration.level|{}level[0]
-        final fun <get-level>(): com.davils.kheck.api/LogLevel? // com.davils.kheck.core.route/LoggerConfiguration.level.<get-level>|<get-level>(){}[0]
+        final fun <get-level>(): com.davils.kore.kheck/LogLevel? // com.davils.kheck.core.route/LoggerConfiguration.level.<get-level>|<get-level>(){}[0]
     final val sinks // com.davils.kheck.core.route/LoggerConfiguration.sinks|{}sinks[0]
         final fun <get-sinks>(): kotlin.collections/Set<kotlin/String> // com.davils.kheck.core.route/LoggerConfiguration.sinks.<get-sinks>|<get-sinks>(){}[0]
 
@@ -1341,8 +1341,8 @@ final class com.davils.kheck.core.sample/RateLimit { // com.davils.kheck.core.sa
 
 final class com.davils.kheck.core.sample/SamplingBuilder : com.davils.kore.core.dsl/ValidatingBuilder<com.davils.kheck.core.sample/SamplingConfiguration> { // com.davils.kheck.core.sample/SamplingBuilder|null[0]
     final var alwaysFrom // com.davils.kheck.core.sample/SamplingBuilder.alwaysFrom|{}alwaysFrom[0]
-        final fun <get-alwaysFrom>(): com.davils.kheck.api/LogLevel // com.davils.kheck.core.sample/SamplingBuilder.alwaysFrom.<get-alwaysFrom>|<get-alwaysFrom>(){}[0]
-        final fun <set-alwaysFrom>(com.davils.kheck.api/LogLevel) // com.davils.kheck.core.sample/SamplingBuilder.alwaysFrom.<set-alwaysFrom>|<set-alwaysFrom>(com.davils.kheck.api.LogLevel){}[0]
+        final fun <get-alwaysFrom>(): com.davils.kore.kheck/LogLevel // com.davils.kheck.core.sample/SamplingBuilder.alwaysFrom.<get-alwaysFrom>|<get-alwaysFrom>(){}[0]
+        final fun <set-alwaysFrom>(com.davils.kore.kheck/LogLevel) // com.davils.kheck.core.sample/SamplingBuilder.alwaysFrom.<set-alwaysFrom>|<set-alwaysFrom>(com.davils.kore.kheck.LogLevel){}[0]
     final var rate // com.davils.kheck.core.sample/SamplingBuilder.rate|{}rate[0]
         final fun <get-rate>(): kotlin/Double // com.davils.kheck.core.sample/SamplingBuilder.rate.<get-rate>|<get-rate>(){}[0]
         final fun <set-rate>(kotlin/Double) // com.davils.kheck.core.sample/SamplingBuilder.rate.<set-rate>|<set-rate>(kotlin.Double){}[0]
@@ -1358,7 +1358,7 @@ final class com.davils.kheck.core.sample/SamplingBuilder : com.davils.kore.core.
 
 final class com.davils.kheck.core.sample/SamplingConfiguration : com.davils.kore.core.validation/Validatable { // com.davils.kheck.core.sample/SamplingConfiguration|null[0]
     final val alwaysFrom // com.davils.kheck.core.sample/SamplingConfiguration.alwaysFrom|{}alwaysFrom[0]
-        final fun <get-alwaysFrom>(): com.davils.kheck.api/LogLevel // com.davils.kheck.core.sample/SamplingConfiguration.alwaysFrom.<get-alwaysFrom>|<get-alwaysFrom>(){}[0]
+        final fun <get-alwaysFrom>(): com.davils.kore.kheck/LogLevel // com.davils.kheck.core.sample/SamplingConfiguration.alwaysFrom.<get-alwaysFrom>|<get-alwaysFrom>(){}[0]
     final val deduplication // com.davils.kheck.core.sample/SamplingConfiguration.deduplication|{}deduplication[0]
         final fun <get-deduplication>(): com.davils.kheck.core.sample/Deduplication? // com.davils.kheck.core.sample/SamplingConfiguration.deduplication.<get-deduplication>|<get-deduplication>(){}[0]
     final val limit // com.davils.kheck.core.sample/SamplingConfiguration.limit|{}limit[0]
@@ -1446,9 +1446,9 @@ final class com.davils.kheck.core.sink/LogSinkOptions : com.davils.kore.core.val
     final val isExclusive // com.davils.kheck.core.sink/LogSinkOptions.isExclusive|{}isExclusive[0]
         final fun <get-isExclusive>(): kotlin/Boolean // com.davils.kheck.core.sink/LogSinkOptions.isExclusive.<get-isExclusive>|<get-isExclusive>(){}[0]
     final val level // com.davils.kheck.core.sink/LogSinkOptions.level|{}level[0]
-        final fun <get-level>(): com.davils.kheck.api/LogLevel // com.davils.kheck.core.sink/LogSinkOptions.level.<get-level>|<get-level>(){}[0]
+        final fun <get-level>(): com.davils.kore.kheck/LogLevel // com.davils.kheck.core.sink/LogSinkOptions.level.<get-level>|<get-level>(){}[0]
     final val markers // com.davils.kheck.core.sink/LogSinkOptions.markers|{}markers[0]
-        final fun <get-markers>(): kotlin.collections/Set<com.davils.kheck.api.record/LogMarker> // com.davils.kheck.core.sink/LogSinkOptions.markers.<get-markers>|<get-markers>(){}[0]
+        final fun <get-markers>(): kotlin.collections/Set<com.davils.kore.kheck.record/LogMarker> // com.davils.kheck.core.sink/LogSinkOptions.markers.<get-markers>|<get-markers>(){}[0]
     final val maxBatch // com.davils.kheck.core.sink/LogSinkOptions.maxBatch|{}maxBatch[0]
         final fun <get-maxBatch>(): kotlin/Int // com.davils.kheck.core.sink/LogSinkOptions.maxBatch.<get-maxBatch>|<get-maxBatch>(){}[0]
     final val overflow // com.davils.kheck.core.sink/LogSinkOptions.overflow|{}overflow[0]
@@ -1482,7 +1482,7 @@ final class com.davils.kheck.core.statistics/LoggingStatistics { // com.davils.k
     final val masked // com.davils.kheck.core.statistics/LoggingStatistics.masked|{}masked[0]
         final fun <get-masked>(): kotlin.collections/Map<kotlin/String, kotlin/Long> // com.davils.kheck.core.statistics/LoggingStatistics.masked.<get-masked>|<get-masked>(){}[0]
     final val recorded // com.davils.kheck.core.statistics/LoggingStatistics.recorded|{}recorded[0]
-        final fun <get-recorded>(): kotlin.collections/Map<com.davils.kheck.api/LogLevel, kotlin/Long> // com.davils.kheck.core.statistics/LoggingStatistics.recorded.<get-recorded>|<get-recorded>(){}[0]
+        final fun <get-recorded>(): kotlin.collections/Map<com.davils.kore.kheck/LogLevel, kotlin/Long> // com.davils.kheck.core.statistics/LoggingStatistics.recorded.<get-recorded>|<get-recorded>(){}[0]
     final val reentrant // com.davils.kheck.core.statistics/LoggingStatistics.reentrant|{}reentrant[0]
         final fun <get-reentrant>(): kotlin/Long // com.davils.kheck.core.statistics/LoggingStatistics.reentrant.<get-reentrant>|<get-reentrant>(){}[0]
     final val sinks // com.davils.kheck.core.statistics/LoggingStatistics.sinks|{}sinks[0]
@@ -1533,16 +1533,16 @@ final class com.davils.kheck.core.style/LevelStylesBuilder { // com.davils.kheck
 }
 
 final class com.davils.kheck.core.style/SegmentStyle { // com.davils.kheck.core.style/SegmentStyle|null[0]
-    constructor <init>(com.davils.kheck.core.style/TextStyle = ..., kotlin.collections/Map<com.davils.kheck.api/LogLevel, com.davils.kheck.core.style/TextStyle> = ...) // com.davils.kheck.core.style/SegmentStyle.<init>|<init>(com.davils.kheck.core.style.TextStyle;kotlin.collections.Map<com.davils.kheck.api.LogLevel,com.davils.kheck.core.style.TextStyle>){}[0]
+    constructor <init>(com.davils.kheck.core.style/TextStyle = ..., kotlin.collections/Map<com.davils.kore.kheck/LogLevel, com.davils.kheck.core.style/TextStyle> = ...) // com.davils.kheck.core.style/SegmentStyle.<init>|<init>(com.davils.kheck.core.style.TextStyle;kotlin.collections.Map<com.davils.kore.kheck.LogLevel,com.davils.kheck.core.style.TextStyle>){}[0]
 
     final val base // com.davils.kheck.core.style/SegmentStyle.base|{}base[0]
         final fun <get-base>(): com.davils.kheck.core.style/TextStyle // com.davils.kheck.core.style/SegmentStyle.base.<get-base>|<get-base>(){}[0]
     final val levels // com.davils.kheck.core.style/SegmentStyle.levels|{}levels[0]
-        final fun <get-levels>(): kotlin.collections/Map<com.davils.kheck.api/LogLevel, com.davils.kheck.core.style/TextStyle> // com.davils.kheck.core.style/SegmentStyle.levels.<get-levels>|<get-levels>(){}[0]
+        final fun <get-levels>(): kotlin.collections/Map<com.davils.kore.kheck/LogLevel, com.davils.kheck.core.style/TextStyle> // com.davils.kheck.core.style/SegmentStyle.levels.<get-levels>|<get-levels>(){}[0]
 
     final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kheck.core.style/SegmentStyle.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // com.davils.kheck.core.style/SegmentStyle.hashCode|hashCode(){}[0]
-    final fun styleFor(com.davils.kheck.api/LogLevel): com.davils.kheck.core.style/TextStyle // com.davils.kheck.core.style/SegmentStyle.styleFor|styleFor(com.davils.kheck.api.LogLevel){}[0]
+    final fun styleFor(com.davils.kore.kheck/LogLevel): com.davils.kheck.core.style/TextStyle // com.davils.kheck.core.style/SegmentStyle.styleFor|styleFor(com.davils.kore.kheck.LogLevel){}[0]
     final fun toString(): kotlin/String // com.davils.kheck.core.style/SegmentStyle.toString|toString(){}[0]
 
     final object Companion { // com.davils.kheck.core.style/SegmentStyle.Companion|null[0]
@@ -1583,7 +1583,7 @@ final class com.davils.kheck.core.style/TextStyle { // com.davils.kheck.core.sty
     }
 }
 
-final class com.davils.kheck.core/EnrichmentBuilder : com.davils.kheck.api.record/LogFieldsBuilder { // com.davils.kheck.core/EnrichmentBuilder|null[0]
+final class com.davils.kheck.core/EnrichmentBuilder : com.davils.kore.kheck.record/LogFieldsBuilder { // com.davils.kheck.core/EnrichmentBuilder|null[0]
     final fun hostname(kotlin/String = ...) // com.davils.kheck.core/EnrichmentBuilder.hostname|hostname(kotlin.String){}[0]
     final fun processId(kotlin/String = ...) // com.davils.kheck.core/EnrichmentBuilder.processId|processId(kotlin.String){}[0]
     final fun user(kotlin/String = ...) // com.davils.kheck.core/EnrichmentBuilder.user|user(kotlin.String){}[0]
@@ -1591,11 +1591,11 @@ final class com.davils.kheck.core/EnrichmentBuilder : com.davils.kheck.api.recor
 
 final class com.davils.kheck.core/LogLevels { // com.davils.kheck.core/LogLevels|null[0]
     final val overrides // com.davils.kheck.core/LogLevels.overrides|{}overrides[0]
-        final fun <get-overrides>(): kotlinx.coroutines.flow/StateFlow<kotlin.collections/Map<com.davils.kheck.api/LoggerName, com.davils.kheck.api/LogLevel>> // com.davils.kheck.core/LogLevels.overrides.<get-overrides>|<get-overrides>(){}[0]
+        final fun <get-overrides>(): kotlinx.coroutines.flow/StateFlow<kotlin.collections/Map<com.davils.kore.kheck/LoggerName, com.davils.kore.kheck/LogLevel>> // com.davils.kheck.core/LogLevels.overrides.<get-overrides>|<get-overrides>(){}[0]
 
     final fun clear(kotlin/String) // com.davils.kheck.core/LogLevels.clear|clear(kotlin.String){}[0]
     final fun reset() // com.davils.kheck.core/LogLevels.reset|reset(){}[0]
-    final fun set(kotlin/String, com.davils.kheck.api/LogLevel) // com.davils.kheck.core/LogLevels.set|set(kotlin.String;com.davils.kheck.api.LogLevel){}[0]
+    final fun set(kotlin/String, com.davils.kore.kheck/LogLevel) // com.davils.kheck.core/LogLevels.set|set(kotlin.String;com.davils.kore.kheck.LogLevel){}[0]
 }
 
 final class com.davils.kheck.core/Logging { // com.davils.kheck.core/Logging|null[0]
@@ -1609,8 +1609,8 @@ final class com.davils.kheck.core/Logging { // com.davils.kheck.core/Logging|nul
     final fun bindTo(com.davils.kollect.core/MeterRegistry, kotlin.collections/Map<kotlin/String, kotlin/String> = ...): com.davils.kheck.core/LoggingMeters // com.davils.kheck.core/Logging.bindTo|bindTo(com.davils.kollect.core.MeterRegistry;kotlin.collections.Map<kotlin.String,kotlin.String>){}[0]
     final fun health(): com.davils.kheck.core.health/LoggingHealth // com.davils.kheck.core/Logging.health|health(){}[0]
     final fun healthIndicator(): com.davils.kollect.core.health/HealthIndicator // com.davils.kheck.core/Logging.healthIndicator|healthIndicator(){}[0]
-    final fun logger(kotlin.reflect/KClass<*>): com.davils.kheck.api/Logger // com.davils.kheck.core/Logging.logger|logger(kotlin.reflect.KClass<*>){}[0]
-    final fun logger(kotlin/String): com.davils.kheck.api/Logger // com.davils.kheck.core/Logging.logger|logger(kotlin.String){}[0]
+    final fun logger(kotlin.reflect/KClass<*>): com.davils.kore.kheck/Logger // com.davils.kheck.core/Logging.logger|logger(kotlin.reflect.KClass<*>){}[0]
+    final fun logger(kotlin/String): com.davils.kore.kheck/Logger // com.davils.kheck.core/Logging.logger|logger(kotlin.String){}[0]
     final fun statistics(): com.davils.kheck.core.statistics/LoggingStatistics // com.davils.kheck.core/Logging.statistics|statistics(){}[0]
     final fun toString(): kotlin/String // com.davils.kheck.core/Logging.toString|toString(){}[0]
     final suspend fun close() // com.davils.kheck.core/Logging.close|close(){}[0]
@@ -1637,8 +1637,8 @@ final class com.davils.kheck.core/LoggingBuilder : com.davils.kore.core.dsl/Vali
         final fun <get-healthRules>(): kotlin.collections/List<com.davils.kheck.core.health/HealthRule> // com.davils.kheck.core/LoggingBuilder.healthRules.<get-healthRules>|<get-healthRules>(){}[0]
         final fun <set-healthRules>(kotlin.collections/List<com.davils.kheck.core.health/HealthRule>) // com.davils.kheck.core/LoggingBuilder.healthRules.<set-healthRules>|<set-healthRules>(kotlin.collections.List<com.davils.kheck.core.health.HealthRule>){}[0]
     final var level // com.davils.kheck.core/LoggingBuilder.level|{}level[0]
-        final fun <get-level>(): com.davils.kheck.api/LogLevel // com.davils.kheck.core/LoggingBuilder.level.<get-level>|<get-level>(){}[0]
-        final fun <set-level>(com.davils.kheck.api/LogLevel) // com.davils.kheck.core/LoggingBuilder.level.<set-level>|<set-level>(com.davils.kheck.api.LogLevel){}[0]
+        final fun <get-level>(): com.davils.kore.kheck/LogLevel // com.davils.kheck.core/LoggingBuilder.level.<get-level>|<get-level>(){}[0]
+        final fun <set-level>(com.davils.kore.kheck/LogLevel) // com.davils.kheck.core/LoggingBuilder.level.<set-level>|<set-level>(com.davils.kore.kheck.LogLevel){}[0]
     final var timeSource // com.davils.kheck.core/LoggingBuilder.timeSource|{}timeSource[0]
         final fun <get-timeSource>(): kotlin.time/TimeSource.WithComparableMarks // com.davils.kheck.core/LoggingBuilder.timeSource.<get-timeSource>|<get-timeSource>(){}[0]
         final fun <set-timeSource>(kotlin.time/TimeSource.WithComparableMarks) // com.davils.kheck.core/LoggingBuilder.timeSource.<set-timeSource>|<set-timeSource>(kotlin.time.TimeSource.WithComparableMarks){}[0]
@@ -1662,7 +1662,7 @@ final class com.davils.kheck.core/LoggingConfiguration : com.davils.kore.core.va
     final val diagnostics // com.davils.kheck.core/LoggingConfiguration.diagnostics|{}diagnostics[0]
         final fun <get-diagnostics>(): com.davils.kheck.core.diagnostics/LogDiagnostics // com.davils.kheck.core/LoggingConfiguration.diagnostics.<get-diagnostics>|<get-diagnostics>(){}[0]
     final val enrichment // com.davils.kheck.core/LoggingConfiguration.enrichment|{}enrichment[0]
-        final fun <get-enrichment>(): kotlin.collections/Map<kotlin/String, com.davils.kheck.api.record/LogValue> // com.davils.kheck.core/LoggingConfiguration.enrichment.<get-enrichment>|<get-enrichment>(){}[0]
+        final fun <get-enrichment>(): kotlin.collections/Map<kotlin/String, com.davils.kore.kheck.record/LogValue> // com.davils.kheck.core/LoggingConfiguration.enrichment.<get-enrichment>|<get-enrichment>(){}[0]
     final val environment // com.davils.kheck.core/LoggingConfiguration.environment|{}environment[0]
         final fun <get-environment>(): com.davils.knot.environment/Environment // com.davils.kheck.core/LoggingConfiguration.environment.<get-environment>|<get-environment>(){}[0]
     final val events // com.davils.kheck.core/LoggingConfiguration.events|{}events[0]
@@ -1674,7 +1674,7 @@ final class com.davils.kheck.core/LoggingConfiguration : com.davils.kore.core.va
     final val intake // com.davils.kheck.core/LoggingConfiguration.intake|{}intake[0]
         final fun <get-intake>(): com.davils.kheck.core.intake/IntakeConfiguration // com.davils.kheck.core/LoggingConfiguration.intake.<get-intake>|<get-intake>(){}[0]
     final val level // com.davils.kheck.core/LoggingConfiguration.level|{}level[0]
-        final fun <get-level>(): com.davils.kheck.api/LogLevel // com.davils.kheck.core/LoggingConfiguration.level.<get-level>|<get-level>(){}[0]
+        final fun <get-level>(): com.davils.kore.kheck/LogLevel // com.davils.kheck.core/LoggingConfiguration.level.<get-level>|<get-level>(){}[0]
     final val listeners // com.davils.kheck.core/LoggingConfiguration.listeners|{}listeners[0]
         final fun <get-listeners>(): kotlin.collections/List<com.davils.kheck.core/LoggingEventListener> // com.davils.kheck.core/LoggingConfiguration.listeners.<get-listeners>|<get-listeners>(){}[0]
     final val loggers // com.davils.kheck.core/LoggingConfiguration.loggers|{}loggers[0]
@@ -1736,15 +1736,15 @@ open class com.davils.kheck.core.style/TextStyleBuilder { // com.davils.kheck.co
 }
 
 final object com.davils.kheck.core.context/ContextAccess { // com.davils.kheck.core.context/ContextAccess|null[0]
-    final fun current(): kotlin.collections/Map<kotlin/String, com.davils.kheck.api.record/LogValue> // com.davils.kheck.core.context/ContextAccess.current|current(){}[0]
-    final fun replace(kotlin.collections/Map<kotlin/String, com.davils.kheck.api.record/LogValue>): kotlin.collections/Map<kotlin/String, com.davils.kheck.api.record/LogValue> // com.davils.kheck.core.context/ContextAccess.replace|replace(kotlin.collections.Map<kotlin.String,com.davils.kheck.api.record.LogValue>){}[0]
+    final fun current(): kotlin.collections/Map<kotlin/String, com.davils.kore.kheck.record/LogValue> // com.davils.kheck.core.context/ContextAccess.current|current(){}[0]
+    final fun replace(kotlin.collections/Map<kotlin/String, com.davils.kore.kheck.record/LogValue>): kotlin.collections/Map<kotlin/String, com.davils.kore.kheck.record/LogValue> // com.davils.kheck.core.context/ContextAccess.replace|replace(kotlin.collections.Map<kotlin.String,com.davils.kore.kheck.record.LogValue>){}[0]
 }
 
 final object com.davils.kheck.core.filter/LogFilters { // com.davils.kheck.core.filter/LogFilters|null[0]
-    final fun atLeast(com.davils.kheck.api/LogLevel): com.davils.kheck.core.filter/LogFilter // com.davils.kheck.core.filter/LogFilters.atLeast|atLeast(com.davils.kheck.api.LogLevel){}[0]
-    final fun marked(kotlin.collections/Set<com.davils.kheck.api.record/LogMarker>): com.davils.kheck.core.filter/LogFilter // com.davils.kheck.core.filter/LogFilters.marked|marked(kotlin.collections.Set<com.davils.kheck.api.record.LogMarker>){}[0]
+    final fun atLeast(com.davils.kore.kheck/LogLevel): com.davils.kheck.core.filter/LogFilter // com.davils.kheck.core.filter/LogFilters.atLeast|atLeast(com.davils.kore.kheck.LogLevel){}[0]
+    final fun marked(kotlin.collections/Set<com.davils.kore.kheck.record/LogMarker>): com.davils.kheck.core.filter/LogFilter // com.davils.kheck.core.filter/LogFilters.marked|marked(kotlin.collections.Set<com.davils.kore.kheck.record.LogMarker>){}[0]
     final fun outside(kotlin/String): com.davils.kheck.core.filter/LogFilter // com.davils.kheck.core.filter/LogFilters.outside|outside(kotlin.String){}[0]
-    final fun unmarked(kotlin.collections/Set<com.davils.kheck.api.record/LogMarker>): com.davils.kheck.core.filter/LogFilter // com.davils.kheck.core.filter/LogFilters.unmarked|unmarked(kotlin.collections.Set<com.davils.kheck.api.record.LogMarker>){}[0]
+    final fun unmarked(kotlin.collections/Set<com.davils.kore.kheck.record/LogMarker>): com.davils.kheck.core.filter/LogFilter // com.davils.kheck.core.filter/LogFilters.unmarked|unmarked(kotlin.collections.Set<com.davils.kore.kheck.record.LogMarker>){}[0]
     final fun within(kotlin/String): com.davils.kheck.core.filter/LogFilter // com.davils.kheck.core.filter/LogFilters.within|within(kotlin.String){}[0]
 }
 
@@ -1940,12 +1940,12 @@ final fun (com.davils.kheck.core/LoggingBuilder).com.davils.kheck.core.sink.cust
 final fun (com.davils.knot.shutdown/Shutdown).com.davils.kheck.core.lifecycle/adopt(com.davils.kheck.core/Logging, kotlin.time/Duration = ..., kotlin/String = ...): com.davils.knot.shutdown/ShutdownRegistration // com.davils.kheck.core.lifecycle/adopt|adopt@com.davils.knot.shutdown.Shutdown(com.davils.kheck.core.Logging;kotlin.time.Duration;kotlin.String){}[0]
 final fun (com.davils.knot.shutdown/ShutdownPlanBuilder<*>).com.davils.kheck.core.lifecycle/logging(com.davils.kheck.core/Logging, kotlin.time/Duration = ..., kotlin/String = ...) // com.davils.kheck.core.lifecycle/logging|logging@com.davils.knot.shutdown.ShutdownPlanBuilder<*>(com.davils.kheck.core.Logging;kotlin.time.Duration;kotlin.String){}[0]
 final fun (kotlin/Throwable).com.davils.kheck.core.record/toLogCause(): com.davils.kheck.core.record/LogCause // com.davils.kheck.core.record/toLogCause|toLogCause@kotlin.Throwable(){}[0]
-final fun com.davils.kheck.core.context/logContext(kotlin.collections/Map<kotlin/String, com.davils.kheck.api.record/LogValue>): kotlin.coroutines/CoroutineContext // com.davils.kheck.core.context/logContext|logContext(kotlin.collections.Map<kotlin.String,com.davils.kheck.api.record.LogValue>){}[0]
-final fun com.davils.kheck.core.context/logContext(kotlin/Function1<com.davils.kheck.api.record/LogFieldsBuilder, kotlin/Unit>): kotlin.coroutines/CoroutineContext // com.davils.kheck.core.context/logContext|logContext(kotlin.Function1<com.davils.kheck.api.record.LogFieldsBuilder,kotlin.Unit>){}[0]
+final fun com.davils.kheck.core.context/logContext(kotlin.collections/Map<kotlin/String, com.davils.kore.kheck.record/LogValue>): kotlin.coroutines/CoroutineContext // com.davils.kheck.core.context/logContext|logContext(kotlin.collections.Map<kotlin.String,com.davils.kore.kheck.record.LogValue>){}[0]
+final fun com.davils.kheck.core.context/logContext(kotlin/Function1<com.davils.kore.kheck.record/LogFieldsBuilder, kotlin/Unit>): kotlin.coroutines/CoroutineContext // com.davils.kheck.core.context/logContext|logContext(kotlin.Function1<com.davils.kore.kheck.record.LogFieldsBuilder,kotlin.Unit>){}[0]
 final fun com.davils.kheck.core.format.json/json(kotlin/Function1<com.davils.kheck.core.format.json/JsonFormatBuilder, kotlin/Unit> = ...): com.davils.kheck.core.format.json/JsonFormat // com.davils.kheck.core.format.json/json|json(kotlin.Function1<com.davils.kheck.core.format.json.JsonFormatBuilder,kotlin.Unit>){}[0]
 final fun com.davils.kheck.core.format.plain/plain(kotlin/Function1<com.davils.kheck.core.format.plain/PlainFormatBuilder, kotlin/Unit> = ...): com.davils.kheck.core.format.plain/PlainFormat // com.davils.kheck.core.format.plain/plain|plain(kotlin.Function1<com.davils.kheck.core.format.plain.PlainFormatBuilder,kotlin.Unit>){}[0]
 final fun com.davils.kheck.core.style/segmentStyle(kotlin/Function1<com.davils.kheck.core.style/SegmentStyleBuilder, kotlin/Unit>): com.davils.kheck.core.style/SegmentStyle // com.davils.kheck.core.style/segmentStyle|segmentStyle(kotlin.Function1<com.davils.kheck.core.style.SegmentStyleBuilder,kotlin.Unit>){}[0]
 final fun com.davils.kheck.core.style/textStyle(kotlin/Function1<com.davils.kheck.core.style/TextStyleBuilder, kotlin/Unit>): com.davils.kheck.core.style/TextStyle // com.davils.kheck.core.style/textStyle|textStyle(kotlin.Function1<com.davils.kheck.core.style.TextStyleBuilder,kotlin.Unit>){}[0]
 final fun com.davils.kheck.core/logging(kotlinx.coroutines/CoroutineScope, kotlinx.coroutines/CoroutineDispatcher, kotlin/Function1<com.davils.kheck.core/LoggingBuilder, kotlin/Unit> = ...): com.davils.kheck.core/Logging // com.davils.kheck.core/logging|logging(kotlinx.coroutines.CoroutineScope;kotlinx.coroutines.CoroutineDispatcher;kotlin.Function1<com.davils.kheck.core.LoggingBuilder,kotlin.Unit>){}[0]
-final inline fun <#A: reified kotlin/Any> (com.davils.kheck.core/Logging).com.davils.kheck.core/logger(): com.davils.kheck.api/Logger // com.davils.kheck.core/logger|logger@com.davils.kheck.core.Logging(){0§<kotlin.Any>}[0]
-final suspend fun <#A: kotlin/Any?> com.davils.kheck.core.context/withLogContext(kotlin/Function1<com.davils.kheck.api.record/LogFieldsBuilder, kotlin/Unit>, kotlin.coroutines/SuspendFunction1<kotlinx.coroutines/CoroutineScope, #A>): #A // com.davils.kheck.core.context/withLogContext|withLogContext(kotlin.Function1<com.davils.kheck.api.record.LogFieldsBuilder,kotlin.Unit>;kotlin.coroutines.SuspendFunction1<kotlinx.coroutines.CoroutineScope,0:0>){0§<kotlin.Any?>}[0]
+final inline fun <#A: reified kotlin/Any> (com.davils.kheck.core/Logging).com.davils.kheck.core/logger(): com.davils.kore.kheck/Logger // com.davils.kheck.core/logger|logger@com.davils.kheck.core.Logging(){0§<kotlin.Any>}[0]
+final suspend fun <#A: kotlin/Any?> com.davils.kheck.core.context/withLogContext(kotlin/Function1<com.davils.kore.kheck.record/LogFieldsBuilder, kotlin/Unit>, kotlin.coroutines/SuspendFunction1<kotlinx.coroutines/CoroutineScope, #A>): #A // com.davils.kheck.core.context/withLogContext|withLogContext(kotlin.Function1<com.davils.kore.kheck.record.LogFieldsBuilder,kotlin.Unit>;kotlin.coroutines.SuspendFunction1<kotlinx.coroutines.CoroutineScope,0:0>){0§<kotlin.Any?>}[0]

@@ -24,6 +24,8 @@ import kotlin.concurrent.atomics.AtomicBoolean
 import kotlin.concurrent.atomics.AtomicLong
 import kotlin.concurrent.atomics.AtomicReference
 import kotlin.concurrent.atomics.ExperimentalAtomicApi
+import kotlin.concurrent.atomics.minusAssign
+import kotlin.concurrent.atomics.plusAssign
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.nanoseconds
 
@@ -42,15 +44,15 @@ internal class SinkTally {
     val droppedCount: Long get() = dropped.load()
 
     fun enqueued() {
-        queued.addAndFetch(1L)
+        queued += 1L
     }
 
     fun dequeued(count: Int) {
-        queued.addAndFetch(-count.toLong())
+        queued -= count.toLong()
     }
 
     fun dropped() {
-        dropped.addAndFetch(1L)
+        dropped += 1L
     }
 
     fun displaced() {
@@ -60,18 +62,18 @@ internal class SinkTally {
 
     fun written(lines: Int, elapsed: Duration) {
         val nanos = elapsed.inWholeNanoseconds
-        written.addAndFetch(lines.toLong())
-        batches.addAndFetch(1L)
-        writeNanos.addAndFetch(nanos)
+        written += lines.toLong()
+        batches += 1L
+        writeNanos += nanos
         raiseMax(nanos)
     }
 
     fun failed(lines: Int) {
-        failed.addAndFetch(lines.toLong())
+        failed += lines.toLong()
     }
 
     fun rejected(lines: Int) {
-        rejected.addAndFetch(lines.toLong())
+        rejected += lines.toLong()
     }
 
     fun observe(circuit: () -> CircuitState?) {

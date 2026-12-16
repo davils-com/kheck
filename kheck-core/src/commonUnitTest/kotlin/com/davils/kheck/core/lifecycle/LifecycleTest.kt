@@ -16,9 +16,6 @@
 
 package com.davils.kheck.core.lifecycle
 
-import com.davils.kheck.api.LogLevel
-import com.davils.kheck.api.info
-import com.davils.kheck.api.record.LogValue
 import com.davils.kheck.core.fixture.CAPTURE
 import com.davils.kheck.core.fixture.HangingSink
 import com.davils.kheck.core.fixture.testLogging
@@ -29,6 +26,9 @@ import com.davils.knot.failure.failures
 import com.davils.knot.shutdown.ShutdownRegistration
 import com.davils.knot.shutdown.report.TaskOutcome
 import com.davils.knot.shutdown.shutdown
+import com.davils.kore.kheck.LogLevel
+import com.davils.kore.kheck.info
+import com.davils.kore.kheck.record.LogValue
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeInstanceOf

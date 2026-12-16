@@ -16,7 +16,6 @@
 
 package com.davils.kheck.katalog.rotation
 
-import com.davils.kheck.api.info
 import com.davils.kheck.katalog.LogCompression
 import com.davils.kheck.katalog.fixture.ACTIVE
 import com.davils.kheck.katalog.fixture.Disk
@@ -28,6 +27,7 @@ import com.davils.kheck.katalog.fixture.linesOf
 import com.davils.kheck.katalog.fixture.namesIn
 import com.davils.kheck.katalog.fixture.textOf
 import com.davils.kore.core.size.kibibytes
+import com.davils.kore.kheck.info
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.collections.shouldContainExactly
 import io.kotest.matchers.shouldBe

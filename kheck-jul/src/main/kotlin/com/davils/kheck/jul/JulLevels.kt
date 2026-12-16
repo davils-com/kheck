@@ -16,7 +16,7 @@
 
 package com.davils.kheck.jul
 
-import com.davils.kheck.api.LogLevel
+import com.davils.kore.kheck.LogLevel
 import java.util.logging.Level
 
 private val BELOW_SEVERE: List<Pair<Level, LogLevel>> = listOf(

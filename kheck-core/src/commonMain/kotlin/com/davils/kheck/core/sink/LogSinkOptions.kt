@@ -16,9 +16,6 @@
 
 package com.davils.kheck.core.sink
 
-import com.davils.kheck.api.LogLevel
-import com.davils.kheck.api.internal.orderedCopy
-import com.davils.kheck.api.record.LogMarker
 import com.davils.kheck.core.LoggingViolationCodes
 import com.davils.kheck.core.filter.LogFilter
 import com.davils.kheck.core.format.LogFormat
@@ -26,8 +23,11 @@ import com.davils.kheck.core.integrity.IntegrityOptions
 import com.davils.kontinuity.core.Stage
 import com.davils.kore.core.annotation.DavilsInternal
 import com.davils.kore.core.collection.immutableList
+import com.davils.kore.core.collection.orderedCopy
 import com.davils.kore.core.validation.Validatable
 import com.davils.kore.core.validation.ValidationScope
+import com.davils.kore.kheck.LogLevel
+import com.davils.kore.kheck.record.LogMarker
 
 /**
  * The options every sink shares, as [LogSinkBuilder] describes them.

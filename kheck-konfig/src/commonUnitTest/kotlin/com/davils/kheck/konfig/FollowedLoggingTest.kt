@@ -17,8 +17,6 @@
 package com.davils.kheck.konfig
 
 import com.davils.katalog.core.memory.memoryProvider
-import com.davils.kheck.api.LogLevel
-import com.davils.kheck.api.info
 import com.davils.kheck.core.Closure
 import com.davils.kheck.core.sink.custom.sink
 import com.davils.kheck.konfig.fixture.filesOf
@@ -36,6 +34,8 @@ import com.davils.kheck.testing.RecordingDiagnostics
 import com.davils.konfig.store.ConfigOpenException
 import com.davils.konfig.store.ConfigResult
 import com.davils.kore.core.validation.report.ValidationException
+import com.davils.kore.kheck.LogLevel
+import com.davils.kore.kheck.info
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.collections.shouldContain

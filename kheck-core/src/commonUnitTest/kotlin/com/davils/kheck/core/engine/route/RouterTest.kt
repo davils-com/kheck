@@ -16,10 +16,10 @@
 
 package com.davils.kheck.core.engine.route
 
-import com.davils.kheck.api.LoggerName
 import com.davils.kheck.core.fixture.capture
 import com.davils.kheck.core.fixture.loggingConfiguration
 import com.davils.kheck.testing.CapturingSink
+import com.davils.kore.kheck.LoggerName
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
 

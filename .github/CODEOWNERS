@@ -4,7 +4,6 @@
 # The build's own logic and the published API surface change what consumers get.
 /build-logic/                         @davils-com/maintainers
 /gradle/                              @davils-com/maintainers
-/kheck-api/api/                      @davils-com/maintainers
 /kheck-core/api/                     @davils-com/maintainers
 /kheck-testing/api/                  @davils-com/maintainers
 /kheck-slf4j/api/                    @davils-com/maintainers

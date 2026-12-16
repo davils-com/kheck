@@ -18,16 +18,17 @@
 
 package com.davils.kheck.slf4j
 
-import com.davils.kheck.api.LogLevel
-import com.davils.kheck.api.Logger
-import com.davils.kheck.api.LoggerName
-import com.davils.kheck.api.record.LogEvent
 import com.davils.kheck.core.Logging
 import com.davils.kore.core.annotation.DavilsInternal
+import com.davils.kore.kheck.LogLevel
+import com.davils.kore.kheck.Logger
+import com.davils.kore.kheck.LoggerName
+import com.davils.kore.kheck.record.LogEvent
 import java.util.concurrent.locks.ReentrantLock
 import kotlin.concurrent.atomics.AtomicLong
 import kotlin.concurrent.atomics.AtomicReference
 import kotlin.concurrent.atomics.ExperimentalAtomicApi
+import kotlin.concurrent.atomics.plusAssign
 import kotlin.concurrent.withLock
 
 /**
@@ -105,7 +106,7 @@ public object Slf4jBridge {
     private fun pended(event: PendingEvent) {
         if (pending.size >= MAX_PENDING) {
             pending.removeFirst()
-            lostCount.addAndFetch(1L)
+            lostCount += 1L
         }
         pending.addLast(event)
     }

@@ -16,10 +16,10 @@
 
 package com.davils.kheck.core
 
-import com.davils.kheck.api.record.LogValue
 import com.davils.kheck.core.sink.console.ConsoleSinkBuilder
 import com.davils.knot.environment.Environment
 import com.davils.knot.environment.environment
+import com.davils.kore.kheck.record.LogValue
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
 

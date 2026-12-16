@@ -18,12 +18,12 @@
 
 package com.davils.kheck.slf4j
 
-import com.davils.kheck.api.Limits
-import com.davils.kheck.api.record.LogEvent
-import com.davils.kheck.api.record.LogFieldsBuilder
-import com.davils.kheck.api.record.LogMarker
-import com.davils.kheck.api.record.LogValue
 import com.davils.kore.core.annotation.DavilsInternal
+import com.davils.kore.kheck.Limits
+import com.davils.kore.kheck.record.LogEvent
+import com.davils.kore.kheck.record.LogFieldsBuilder
+import com.davils.kore.kheck.record.LogMarker
+import com.davils.kore.kheck.record.LogValue
 import org.slf4j.Marker
 
 internal fun eventOf(

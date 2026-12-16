@@ -16,12 +16,12 @@
 
 package com.davils.kheck.core.engine.route
 
-import com.davils.kheck.api.LoggerName
 import com.davils.kheck.core.LoggingConfiguration
 import com.davils.kheck.core.route.LoggerConfiguration
 import com.davils.kontinuity.cache.Cache
 import com.davils.kontinuity.cache.Eviction
 import com.davils.kontinuity.cache.cache
+import com.davils.kore.kheck.LoggerName
 
 internal class Router(configuration: LoggingConfiguration) {
     private val configured: Map<LoggerName, LoggerConfiguration> =

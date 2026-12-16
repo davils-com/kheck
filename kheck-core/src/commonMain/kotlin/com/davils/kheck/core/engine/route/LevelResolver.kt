@@ -16,10 +16,10 @@
 
 package com.davils.kheck.core.engine.route
 
-import com.davils.kheck.api.LogLevel
-import com.davils.kheck.api.LoggerName
 import com.davils.kheck.core.LoggingConfiguration
 import com.davils.kheck.core.route.LoggerConfiguration
+import com.davils.kore.kheck.LogLevel
+import com.davils.kore.kheck.LoggerName
 
 internal class LevelResolver(
     private val configuration: LoggingConfiguration,

@@ -16,7 +16,7 @@
 
 package com.davils.kheck.core.internal.platform
 
-import com.davils.kheck.api.record.LogValue
+import com.davils.kore.kheck.record.LogValue
 import kotlin.coroutines.CoroutineContext
 
 internal expect fun boundContextFields(): Map<String, LogValue>

@@ -16,10 +16,10 @@
 
 package com.davils.kheck.core.format.json.encoding
 
-import com.davils.kheck.api.record.LogValue
 import com.davils.kheck.core.record.LogCause
 import com.davils.kheck.core.record.LogFrame
 import com.davils.kheck.core.record.LogRecord
+import com.davils.kore.kheck.record.LogValue
 
 internal object OpenTelemetryLayout {
     private const val THREAD: String = "thread.name"

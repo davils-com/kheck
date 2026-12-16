@@ -38,7 +38,7 @@ public final class com/davils/kheck/testing/LogRecordBuilder {
 	public final fun fields (Lkotlin/jvm/functions/Function1;)V
 	public final fun getCaller ()Lcom/davils/kheck/core/record/LogFrame;
 	public final fun getCause ()Ljava/lang/Throwable;
-	public final fun getLevel ()Lcom/davils/kheck/api/LogLevel;
+	public final fun getLevel ()Lcom/davils/kore/kheck/LogLevel;
 	public final fun getLogger ()Ljava/lang/String;
 	public final fun getMarkers ()Ljava/util/Set;
 	public final fun getMessage ()Ljava/lang/String;
@@ -48,7 +48,7 @@ public final class com/davils/kheck/testing/LogRecordBuilder {
 	public final fun getTimestamp ()Lkotlin/time/Instant;
 	public final fun setCaller (Lcom/davils/kheck/core/record/LogFrame;)V
 	public final fun setCause (Ljava/lang/Throwable;)V
-	public final fun setLevel (Lcom/davils/kheck/api/LogLevel;)V
+	public final fun setLevel (Lcom/davils/kore/kheck/LogLevel;)V
 	public final fun setLogger (Ljava/lang/String;)V
 	public final fun setMarkers (Ljava/util/Set;)V
 	public final fun setMessage (Ljava/lang/String;)V
@@ -73,11 +73,11 @@ public final class com/davils/kheck/testing/LogSinkContract {
 }
 
 public final class com/davils/kheck/testing/LoggedEvent {
-	public synthetic fun <init> (Lcom/davils/kheck/api/LogLevel;Lcom/davils/kheck/api/record/LogEvent;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Lcom/davils/kore/kheck/LogLevel;Lcom/davils/kore/kheck/record/LogEvent;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public fun equals (Ljava/lang/Object;)Z
-	public final fun getEvent ()Lcom/davils/kheck/api/record/LogEvent;
-	public final fun getLevel ()Lcom/davils/kheck/api/LogLevel;
-	public final fun getLogger-1ZE8LlY ()Ljava/lang/String;
+	public final fun getEvent ()Lcom/davils/kore/kheck/record/LogEvent;
+	public final fun getLevel ()Lcom/davils/kore/kheck/LogLevel;
+	public final fun getLogger-zmca118 ()Ljava/lang/String;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
@@ -88,18 +88,18 @@ public final class com/davils/kheck/testing/RecordingDiagnostics : com/davils/kh
 	public fun report (Ljava/lang/String;)V
 }
 
-public final class com/davils/kheck/testing/RecordingLogger : com/davils/kheck/api/Logger {
-	public synthetic fun <init> (Ljava/lang/String;Lcom/davils/kheck/api/LogLevel;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public synthetic fun <init> (Ljava/lang/String;Lcom/davils/kheck/api/LogLevel;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public fun child (Ljava/lang/String;)Lcom/davils/kheck/api/Logger;
+public final class com/davils/kheck/testing/RecordingLogger : com/davils/kore/kheck/Logger {
+	public synthetic fun <init> (Ljava/lang/String;Lcom/davils/kore/kheck/LogLevel;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Lcom/davils/kore/kheck/LogLevel;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun child (Ljava/lang/String;)Lcom/davils/kore/kheck/Logger;
 	public final fun clear ()V
-	public fun emit (Lcom/davils/kheck/api/LogLevel;Lcom/davils/kheck/api/record/LogEvent;)V
+	public fun emit (Lcom/davils/kore/kheck/LogLevel;Lcom/davils/kore/kheck/record/LogEvent;)V
 	public final fun getEntries ()Ljava/util/List;
 	public final fun getEvents ()Ljava/util/List;
 	public final fun getLevels ()Ljava/util/List;
 	public final fun getMessages ()Ljava/util/List;
-	public fun getName-1ZE8LlY ()Ljava/lang/String;
-	public fun isEnabled (Lcom/davils/kheck/api/LogLevel;)Z
+	public fun getName-zmca118 ()Ljava/lang/String;
+	public fun isEnabled (Lcom/davils/kore/kheck/LogLevel;)Z
 	public fun toString ()Ljava/lang/String;
 }
 

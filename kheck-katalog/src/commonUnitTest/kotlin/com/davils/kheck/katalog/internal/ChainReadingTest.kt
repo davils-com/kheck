@@ -86,7 +86,9 @@ private fun read(lines: List<String>): StoredChain {
 
 private fun reasonOf(lines: List<String>): String {
     val reading = ChainReading(MAC_SIZE)
-    lines.takeWhile { line -> reading.accepted(FileResult.Success(line)) }
+    for (line in lines) {
+        if (!reading.accepted(FileResult.Success(line))) break
+    }
     val stored = reading.result(size = 0L)
     return stored.shouldBeInstanceOf<StoredChain.Malformed>().reason
 }

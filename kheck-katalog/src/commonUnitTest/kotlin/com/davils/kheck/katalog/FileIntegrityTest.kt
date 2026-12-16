@@ -22,7 +22,6 @@ import com.davils.katalog.core.file.WriteMode
 import com.davils.katalog.core.file.getOrThrow
 import com.davils.katalog.core.path.Path
 import com.davils.katalog.core.writeText
-import com.davils.kheck.api.info
 import com.davils.kheck.core.Logging
 import com.davils.kheck.core.LoggingBuilder
 import com.davils.kheck.core.integrity.ChainLines
@@ -44,6 +43,7 @@ import com.davils.kheck.katalog.fixture.textOf
 import com.davils.kheck.testing.CapturingSink
 import com.davils.kore.core.size.DataSize
 import com.davils.kore.core.size.kibibytes
+import com.davils.kore.kheck.info
 import com.davils.krypt.core.algorithm.MacAlgorithm
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.collections.shouldContain

@@ -18,8 +18,8 @@
 
 package com.davils.kheck.core.context
 
-import com.davils.kheck.api.record.LogValue
 import com.davils.kore.core.annotation.DavilsInternal
+import com.davils.kore.kheck.record.LogValue
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
 

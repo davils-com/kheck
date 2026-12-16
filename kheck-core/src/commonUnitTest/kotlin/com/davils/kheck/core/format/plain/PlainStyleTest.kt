@@ -16,13 +16,13 @@
 
 package com.davils.kheck.core.format.plain
 
-import com.davils.kheck.api.LogLevel
 import com.davils.kheck.core.format.fixture.ESCAPE
 import com.davils.kheck.core.format.fixture.RESET
 import com.davils.kheck.core.format.fixture.rendered
 import com.davils.kheck.core.style.Color
 import com.davils.kheck.core.style.ColorDepth
 import com.davils.kheck.testing.logRecord
+import com.davils.kore.kheck.LogLevel
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
 

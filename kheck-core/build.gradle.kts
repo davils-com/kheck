@@ -27,7 +27,7 @@ kreate {
 }
 
 dependencies {
-    commonMainApi(project(":kheck-api"))
+    commonMainApi(libs.kore.kheck)
     commonMainApi(libs.kotlinx.coroutines.core)
     commonMainApi(libs.kotlinx.datetime)
     commonMainApi(libs.kontinuity.policy)

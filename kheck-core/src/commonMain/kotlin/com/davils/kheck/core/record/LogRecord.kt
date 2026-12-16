@@ -16,12 +16,12 @@
 
 package com.davils.kheck.core.record
 
-import com.davils.kheck.api.LogLevel
-import com.davils.kheck.api.internal.orderedCopy
-import com.davils.kheck.api.record.LogMarker
-import com.davils.kheck.api.record.LogValue
 import com.davils.kore.core.annotation.DavilsInternal
+import com.davils.kore.core.collection.orderedCopy
 import com.davils.kore.core.text.SafeText
+import com.davils.kore.kheck.LogLevel
+import com.davils.kore.kheck.record.LogMarker
+import com.davils.kore.kheck.record.LogValue
 import kotlin.time.Instant
 
 /**

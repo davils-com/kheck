@@ -16,9 +16,9 @@
 
 package com.davils.kheck.core.lifecycle
 
-import com.davils.kheck.api.error
 import com.davils.kheck.core.Logging
 import com.davils.knot.failure.sink.FailureSink
+import com.davils.kore.kheck.error
 
 private const val DEFAULT_LOGGER: String = "failures"
 private const val MESSAGE: String = "Unexpected failure"

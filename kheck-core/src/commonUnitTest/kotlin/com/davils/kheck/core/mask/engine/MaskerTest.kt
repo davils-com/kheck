@@ -16,7 +16,6 @@
 
 package com.davils.kheck.core.mask.engine
 
-import com.davils.kheck.api.record.LogValue
 import com.davils.kheck.core.mask.Mask
 import com.davils.kheck.core.mask.MaskingBuilder
 import com.davils.kheck.core.mask.MaskingConfiguration
@@ -25,6 +24,7 @@ import com.davils.kheck.core.mask.fixture.secretKey
 import com.davils.kheck.core.record.LogCause
 import com.davils.kheck.core.record.LogRecord
 import com.davils.kheck.testing.logRecord
+import com.davils.kore.kheck.record.LogValue
 import com.davils.krypt.primitive.Crypto
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.maps.shouldContainKey

@@ -16,7 +16,7 @@
 
 package com.davils.kheck.core.statistics
 
-import com.davils.kheck.api.LogLevel
+import com.davils.kore.kheck.LogLevel
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.shouldNotBe

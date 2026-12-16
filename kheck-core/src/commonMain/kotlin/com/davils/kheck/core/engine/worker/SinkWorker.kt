@@ -31,7 +31,7 @@ import com.davils.kheck.core.sink.LogSink
 import com.davils.kheck.core.sink.LogSinkDefinition
 import com.davils.kontinuity.core.rejectionOrNull
 import com.davils.kore.core.failure.attempted
-import com.davils.kore.core.failure.contained
+import com.davils.kore.core.failure.isolated
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
@@ -217,7 +217,7 @@ internal class SinkWorker(
 
     private fun line(record: LogRecord): LogLine? {
         buffer.setLength(0)
-        val result = contained { encoder.encode(record, buffer) }
+        val result = isolated { encoder.encode(record, buffer) }
         result.exceptionOrNull()?.let { failure ->
             val type = typeOf(failure)
             context.diagnostics.report("sink '${definition.name}' could not encode a record: $type")
@@ -247,7 +247,7 @@ internal class SinkWorker(
     }
 
     private fun LogFilter.isAccepting(record: LogRecord): Boolean {
-        val result = contained { accept(record) }
+        val result = isolated { accept(record) }
         result.onFailure { failure ->
             context.diagnostics.report("a filter of sink '${definition.name}' failed: ${typeOf(failure)}")
         }

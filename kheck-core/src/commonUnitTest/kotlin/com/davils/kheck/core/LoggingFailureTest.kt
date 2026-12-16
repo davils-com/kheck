@@ -16,7 +16,6 @@
 
 package com.davils.kheck.core
 
-import com.davils.kheck.api.info
 import com.davils.kheck.core.fixture.BrokenFormat
 import com.davils.kheck.core.fixture.CAPTURE
 import com.davils.kheck.core.fixture.FailingLifecycleSink
@@ -28,6 +27,7 @@ import com.davils.kheck.core.fixture.testLogging
 import com.davils.kheck.core.health.HealthStatus
 import com.davils.kheck.core.sink.custom.sink
 import com.davils.kheck.testing.CapturingSink
+import com.davils.kore.kheck.info
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldContain

@@ -16,12 +16,12 @@
 
 package com.davils.kheck.core
 
-import com.davils.kheck.api.record.LogFieldsBuilder
-import com.davils.kheck.api.record.LogValue
 import com.davils.knot.environment.Environment
 import com.davils.knot.platform.Host
 import com.davils.kore.core.annotation.DavilsDsl
 import com.davils.kore.core.annotation.DavilsInternal
+import com.davils.kore.kheck.record.LogFieldsBuilder
+import com.davils.kore.kheck.record.LogValue
 
 /**
  * Adds fields to the context of every record inside `enrich { }`, such as the name of the service or the host.

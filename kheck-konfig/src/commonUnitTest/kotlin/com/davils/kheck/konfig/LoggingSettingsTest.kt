@@ -16,8 +16,6 @@
 
 package com.davils.kheck.konfig
 
-import com.davils.kheck.api.Limits
-import com.davils.kheck.api.LogLevel
 import com.davils.kheck.core.format.json.JsonLayout
 import com.davils.kheck.core.mask.Mask
 import com.davils.kheck.core.sample.RateLimitKey
@@ -43,6 +41,8 @@ import com.davils.konfig.store.Opening
 import com.davils.kore.core.size.gibibytes
 import com.davils.kore.core.size.kibibytes
 import com.davils.kore.core.size.mebibytes
+import com.davils.kore.kheck.Limits
+import com.davils.kore.kheck.LogLevel
 import com.davils.krypt.core.algorithm.MacAlgorithm
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.style.FunSpec

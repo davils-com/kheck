@@ -16,13 +16,13 @@
 
 package com.davils.kheck.konfig.settings
 
-import com.davils.kheck.api.LogLevel
 import com.davils.kheck.konfig.SettingsViolationCodes
 import com.davils.kheck.konfig.internal.nested
 import com.davils.kheck.konfig.internal.serializer.LevelSerializer
 import com.davils.kheck.konfig.internal.shown
 import com.davils.kore.core.validation.Validatable
 import com.davils.kore.core.validation.ValidationScope
+import com.davils.kore.kheck.LogLevel
 import kotlinx.serialization.Serializable
 
 /**

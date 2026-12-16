@@ -17,7 +17,6 @@
 package com.davils.kheck.konfig.settings
 
 import com.davils.katalog.core.path.Path
-import com.davils.kheck.api.LogLevel
 import com.davils.kheck.core.sink.LogOverflow
 import com.davils.kheck.katalog.Durability
 import com.davils.kheck.katalog.LockMode
@@ -35,6 +34,7 @@ import com.davils.kheck.konfig.internal.serializer.OverflowSerializer
 import com.davils.kheck.konfig.internal.shown
 import com.davils.kore.core.size.DataSize
 import com.davils.kore.core.validation.ValidationScope
+import com.davils.kore.kheck.LogLevel
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlin.time.Duration

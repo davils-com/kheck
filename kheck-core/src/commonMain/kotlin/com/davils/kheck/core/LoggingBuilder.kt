@@ -16,8 +16,6 @@
 
 package com.davils.kheck.core
 
-import com.davils.kheck.api.LogLevel
-import com.davils.kheck.api.record.LogValue
 import com.davils.kheck.core.diagnostics.LogDiagnostics
 import com.davils.kheck.core.filter.LogFilter
 import com.davils.kheck.core.health.HealthRule
@@ -38,6 +36,8 @@ import com.davils.knot.environment.Environment
 import com.davils.konfetti.core.EventBus
 import com.davils.kore.core.annotation.DavilsDsl
 import com.davils.kore.core.dsl.ValidatingBuilder
+import com.davils.kore.kheck.LogLevel
+import com.davils.kore.kheck.record.LogValue
 import com.davils.krypt.primitive.Crypto
 import kotlin.time.Clock
 import kotlin.time.TimeSource

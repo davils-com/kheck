@@ -18,13 +18,13 @@ package com.davils.kheck.katalog
 
 import com.davils.katalog.core.exists
 import com.davils.katalog.core.file.FileResult
-import com.davils.kheck.api.info
 import com.davils.kheck.katalog.fixture.ACTIVE
 import com.davils.kheck.katalog.fixture.Disk
 import com.davils.kheck.katalog.fixture.fileLogging
 import com.davils.kheck.katalog.fixture.files
 import com.davils.knot.shutdown.report.TaskOutcome
 import com.davils.knot.shutdown.shutdown
+import com.davils.kore.kheck.info
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.collections.shouldContainExactly
 import io.kotest.matchers.shouldBe

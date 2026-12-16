@@ -16,10 +16,10 @@
 
 package com.davils.kheck.core.context
 
-import com.davils.kheck.api.internal.orderedCopy
-import com.davils.kheck.api.record.LogValue
 import com.davils.kore.core.annotation.DavilsInternal
+import com.davils.kore.core.collection.orderedCopy
 import com.davils.kore.core.text.SafeText
+import com.davils.kore.kheck.record.LogValue
 import kotlin.coroutines.AbstractCoroutineContextElement
 import kotlin.coroutines.CoroutineContext
 
@@ -32,8 +32,8 @@ import kotlin.coroutines.CoroutineContext
  * cannot read the context of its coroutine, so the fields reach no record there; pass them as fields of the event
  * instead.
  *
- * At most [Limits.MAX_FIELDS][com.davils.kheck.api.Limits.MAX_FIELDS] fields are kept; blank names and names longer
- * than [Limits.MAX_NAME_LENGTH][com.davils.kheck.api.Limits.MAX_NAME_LENGTH] are left out.
+ * At most [Limits.MAX_FIELDS][com.davils.kore.kheck.Limits.MAX_FIELDS] fields are kept; blank names and names longer
+ * than [Limits.MAX_NAME_LENGTH][com.davils.kore.kheck.Limits.MAX_NAME_LENGTH] are left out.
  *
  * @since 1.0.0
  */

@@ -16,10 +16,6 @@
 
 package com.davils.kheck.core
 
-import com.davils.kheck.api.LogLevel
-import com.davils.kheck.api.debug
-import com.davils.kheck.api.info
-import com.davils.kheck.api.warn
 import com.davils.kheck.core.fixture.SERVICE
 import com.davils.kheck.core.fixture.SlowSink
 import com.davils.kheck.core.fixture.capture
@@ -30,6 +26,10 @@ import com.davils.kheck.core.health.HealthStatus
 import com.davils.kheck.core.sink.custom.sink
 import com.davils.kheck.testing.CapturingSink
 import com.davils.kheck.testing.SinkCall
+import com.davils.kore.kheck.LogLevel
+import com.davils.kore.kheck.debug
+import com.davils.kore.kheck.info
+import com.davils.kore.kheck.warn
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.collections.shouldContain
 import io.kotest.matchers.shouldBe

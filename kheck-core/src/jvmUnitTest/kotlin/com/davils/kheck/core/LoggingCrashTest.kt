@@ -16,8 +16,6 @@
 
 package com.davils.kheck.core
 
-import com.davils.kheck.api.error
-import com.davils.kheck.api.info
 import com.davils.kheck.core.fixture.BrokenTrace
 import com.davils.kheck.core.fixture.Crashes
 import com.davils.kheck.core.fixture.Fatal
@@ -28,6 +26,8 @@ import com.davils.kheck.core.health.HealthRule
 import com.davils.kheck.core.health.HealthStatus
 import com.davils.kheck.core.mask.MaskingRule
 import com.davils.kheck.testing.CapturingSink
+import com.davils.kore.kheck.error
+import com.davils.kore.kheck.info
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.collections.shouldHaveSize

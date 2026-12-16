@@ -16,7 +16,7 @@
 
 package com.davils.kheck.core.format.json.encoding
 
-import com.davils.kheck.api.LogLevel
+import com.davils.kore.kheck.LogLevel
 
 private const val OTEL_TRACE: Int = 1
 private const val OTEL_DEBUG: Int = 5

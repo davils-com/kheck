@@ -16,12 +16,12 @@
 
 package com.davils.kheck.core.engine
 
-import com.davils.kheck.api.LogLevel
-import com.davils.kheck.api.LoggerName
-import com.davils.kheck.api.record.LogValue
 import com.davils.kheck.core.internal.platform.currentThreadName
 import com.davils.kheck.core.record.LogRecord
 import com.davils.kheck.core.record.LogSource
+import com.davils.kore.kheck.LogLevel
+import com.davils.kore.kheck.LoggerName
+import com.davils.kore.kheck.record.LogValue
 import kotlin.time.Clock
 
 internal class Notices(private val clock: () -> Clock, private val sequence: () -> Long) {

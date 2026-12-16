@@ -16,8 +16,8 @@
 
 package com.davils.kheck.core.style
 
-import com.davils.kheck.api.LogLevel
 import com.davils.kore.core.annotation.DavilsDsl
+import com.davils.kore.kheck.LogLevel
 
 /**
  * Names the style of each level inside [SegmentStyleBuilder.byLevel].

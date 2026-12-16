@@ -16,7 +16,6 @@
 
 package com.davils.kheck.core.sink.console
 
-import com.davils.kheck.api.info
 import com.davils.kheck.core.fixture.SERVICE
 import com.davils.kheck.core.fixture.testLogging
 import com.davils.kheck.core.format.plain.plain
@@ -26,6 +25,7 @@ import com.davils.kheck.testing.FakeTerminal
 import com.davils.kheck.testing.LogSinkContract
 import com.davils.knot.environment.Environment
 import com.davils.knot.environment.environment
+import com.davils.kore.kheck.info
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldContain

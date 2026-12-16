@@ -16,10 +16,10 @@
 
 package com.davils.kheck.benchmark
 
-import com.davils.kheck.api.Logger
-import com.davils.kheck.api.info
 import com.davils.kheck.core.mask.Mask
 import com.davils.kheck.core.sink.custom.sink
+import com.davils.kore.kheck.Logger
+import com.davils.kore.kheck.info
 import kotlinx.benchmark.Benchmark
 import kotlinx.benchmark.Param
 import kotlinx.benchmark.Scope

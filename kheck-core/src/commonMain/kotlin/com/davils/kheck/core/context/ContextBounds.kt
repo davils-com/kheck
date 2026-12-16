@@ -16,8 +16,8 @@
 
 package com.davils.kheck.core.context
 
-import com.davils.kheck.api.Limits
-import com.davils.kheck.api.record.LogValue
+import com.davils.kore.kheck.Limits
+import com.davils.kore.kheck.record.LogValue
 
 internal fun Map<String, LogValue>.bounded(): Map<String, LogValue> {
     val isWithin = size <= Limits.MAX_FIELDS && keys.all { name -> name.isAcceptable() }

@@ -18,7 +18,6 @@
 
 package com.davils.kheck.core.engine.telemetry
 
-import com.davils.kheck.api.LogLevel
 import com.davils.kheck.core.Limits
 import com.davils.kheck.core.LoggingEvent
 import com.davils.kheck.core.LoggingEventListener
@@ -33,10 +32,13 @@ import com.davils.kollect.core.health.ReasonCode
 import com.davils.konfetti.core.EventBus
 import com.davils.konfetti.core.Topic
 import com.davils.konfetti.core.publish.PublishResult
-import com.davils.kore.core.failure.contained
+import com.davils.kore.core.failure.isolated
+import com.davils.kore.kheck.LogLevel
 import kotlin.concurrent.atomics.AtomicLong
 import kotlin.concurrent.atomics.AtomicReference
 import kotlin.concurrent.atomics.ExperimentalAtomicApi
+import kotlin.concurrent.atomics.minusAssign
+import kotlin.concurrent.atomics.plusAssign
 import kotlin.time.Duration
 
 internal class LoggingTelemetry(
@@ -68,15 +70,15 @@ internal class LoggingTelemetry(
     }
 
     fun accepted() {
-        intakeQueued.addAndFetch(1L)
+        intakeQueued += 1L
     }
 
     fun taken() {
-        intakeQueued.addAndFetch(-1L)
+        intakeQueued -= 1L
     }
 
     fun intakeDropped() {
-        intakeDropped.addAndFetch(1L)
+        intakeDropped += 1L
     }
 
     fun displaced() {
@@ -85,28 +87,28 @@ internal class LoggingTelemetry(
     }
 
     fun closedDropped() {
-        closedDropped.addAndFetch(1L)
+        closedDropped += 1L
     }
 
     fun closedDropped(count: Long) {
-        closedDropped.addAndFetch(count)
+        closedDropped += count
     }
 
     fun reentrant() {
-        reentrant.addAndFetch(1L)
+        reentrant += 1L
     }
 
     fun processed(level: LogLevel) {
-        recorded.getValue(level).addAndFetch(1L)
+        recorded.getValue(level) += 1L
     }
 
     fun suppressed(reason: Suppression) {
-        suppressed.getValue(reason).addAndFetch(1L)
+        suppressed.getValue(reason) += 1L
     }
 
     fun masked(rule: String) {
         val counter = registered(masked, countedName(rule)) { AtomicLong(0L) }
-        counter.addAndFetch(1L)
+        counter += 1L
     }
 
     private fun countedName(rule: String): String {
@@ -117,7 +119,7 @@ internal class LoggingTelemetry(
     }
 
     fun written(sink: String, elapsed: Duration) {
-        writeObservers.load().forEach { observer -> contained { observer.written(sink, elapsed) } }
+        writeObservers.load().forEach { observer -> isolated { observer.written(sink, elapsed) } }
     }
 
     fun observe(observer: WriteObserver) {
@@ -130,9 +132,9 @@ internal class LoggingTelemetry(
 
     fun publish(event: LoggingEvent) {
         listeners().forEach { listener ->
-            val result = contained { listener.onEvent(event) }
+            val result = isolated { listener.onEvent(event) }
             result.onFailure { failure ->
-                failedListeners.addAndFetch(1L)
+                failedListeners += 1L
                 diagnostics().report("a listener of events failed: ${typeOf(failure)}")
             }
         }
@@ -141,9 +143,9 @@ internal class LoggingTelemetry(
 
     private fun offered(event: LoggingEvent) {
         val bus = events() ?: return
-        val result = contained { bus.topic()?.offer(event) }
+        val result = isolated { bus.topic()?.offer(event) }
         val isRejected = result.isFailure || result.getOrNull() is PublishResult.Rejected
-        if (isRejected) eventsRejected.addAndFetch(1L)
+        if (isRejected) eventsRejected += 1L
     }
 
     private fun EventBus.topic(): Topic<LoggingEvent>? {
@@ -172,7 +174,7 @@ internal class LoggingTelemetry(
     }
 
     private fun judged(rule: HealthRule, snapshot: LoggingStatistics): LoggingHealth {
-        val result = contained { rule.evaluate(snapshot) }
+        val result = isolated { rule.evaluate(snapshot) }
         return result.getOrElse {
             LoggingHealth(
                 status = HealthStatus.Degraded,

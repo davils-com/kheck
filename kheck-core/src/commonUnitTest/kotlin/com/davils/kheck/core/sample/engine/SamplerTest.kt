@@ -16,12 +16,12 @@
 
 package com.davils.kheck.core.sample.engine
 
-import com.davils.kheck.api.LogLevel
-import com.davils.kheck.api.record.LogValue
 import com.davils.kheck.core.sample.RateLimitKey
 import com.davils.kheck.core.sample.SamplingBuilder
 import com.davils.kheck.core.sample.fixture.samplingConfiguration
 import com.davils.kheck.testing.logRecord
+import com.davils.kore.kheck.LogLevel
+import com.davils.kore.kheck.record.LogValue
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
 import kotlin.time.Duration.Companion.milliseconds

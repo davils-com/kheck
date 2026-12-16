@@ -16,7 +16,7 @@
 
 package com.davils.kheck.slf4j
 
-import com.davils.kheck.api.LogLevel
-import com.davils.kheck.api.record.LogEvent
+import com.davils.kore.kheck.LogLevel
+import com.davils.kore.kheck.record.LogEvent
 
 internal class PendingEvent(val logger: String, val level: LogLevel, val event: LogEvent)

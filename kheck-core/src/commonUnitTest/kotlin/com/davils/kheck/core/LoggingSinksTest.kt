@@ -16,9 +16,6 @@
 
 package com.davils.kheck.core
 
-import com.davils.kheck.api.LogLevel
-import com.davils.kheck.api.info
-import com.davils.kheck.api.record.LogEvent
 import com.davils.kheck.core.fixture.BrokenFormat
 import com.davils.kheck.core.fixture.MinimalSink
 import com.davils.kheck.core.fixture.SERVICE
@@ -32,6 +29,9 @@ import com.davils.kheck.core.sink.custom.sink
 import com.davils.kheck.testing.CapturingSink
 import com.davils.kheck.testing.SinkCall
 import com.davils.kheck.testing.logRecord
+import com.davils.kore.kheck.LogLevel
+import com.davils.kore.kheck.info
+import com.davils.kore.kheck.record.LogEvent
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldContain

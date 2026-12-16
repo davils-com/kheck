@@ -24,7 +24,6 @@ check:
   tasks: [check]
   reproducible:
     clean-tasks:
-      - ":kheck-api:clean"
       - ":kheck-core:clean"
       - ":kheck-testing:clean"
       - ":kheck-slf4j:clean"
@@ -32,7 +31,6 @@ check:
       - ":kheck-katalog:clean"
       - ":kheck-konfig:clean"
     tasks:
-      - ":kheck-api:jvmJar"
       - ":kheck-core:jvmJar"
       - ":kheck-slf4j:jar"
       - ":kheck-jul:jar"
@@ -40,7 +38,6 @@ check:
       - ":kheck-katalog:jvmJar"
       - ":kheck-konfig:jvmJar"
     artifacts:
-      - "kheck-api/build/libs/*.jar"
       - "kheck-core/build/libs/*.jar"
       - "kheck-slf4j/build/libs/*.jar"
       - "kheck-jul/build/libs/*.jar"
@@ -75,7 +72,6 @@ security:
 publish:
   build-tasks: [assemble]
   tasks:
-    - ":kheck-api:publishAllPublicationsToDavilsRepository"
     - ":kheck-core:publishAllPublicationsToDavilsRepository"
     - ":kheck-slf4j:publishAllPublicationsToDavilsRepository"
     - ":kheck-jul:publishAllPublicationsToDavilsRepository"
@@ -93,15 +89,6 @@ release:
     discovery: explicit
     # In upload order: the publication of every target before the multiplatform publication that names them.
     list:
-      - path: com/davils/kheck-api-jvm
-        artifact: kheck-api-jvm
-        task: ":kheck-api:publishJvmPublicationToDavilsRepository"
-      - path: com/davils/kheck-api-wasm-js
-        artifact: kheck-api-wasm-js
-        task: ":kheck-api:publishWasmJsPublicationToDavilsRepository"
-      - path: com/davils/kheck-api
-        artifact: kheck-api
-        task: ":kheck-api:publishKotlinMultiplatformPublicationToDavilsRepository"
       - path: com/davils/kheck-core-jvm
         artifact: kheck-core-jvm
         task: ":kheck-core:publishJvmPublicationToDavilsRepository"
@@ -149,8 +136,6 @@ release:
         task: ":kheck-bom:publishMavenPublicationToDavilsRepository"
   attest:
     subjects:
-      - "kheck-api/build/libs/*.jar"
-      - "kheck-api/build/libs/*.klib"
       - "kheck-core/build/libs/*.jar"
       - "kheck-core/build/libs/*.klib"
       - "kheck-slf4j/build/libs/*.jar"

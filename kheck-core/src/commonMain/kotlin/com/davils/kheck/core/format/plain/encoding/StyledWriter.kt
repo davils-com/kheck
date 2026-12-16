@@ -16,13 +16,13 @@
 
 package com.davils.kheck.core.format.plain.encoding
 
-import com.davils.kheck.api.LogLevel
 import com.davils.kheck.core.format.plain.Alignment
 import com.davils.kheck.core.format.plain.SegmentFrame
 import com.davils.kheck.core.style.ColorDepth
 import com.davils.kheck.core.style.SegmentStyle
 import com.davils.kheck.core.style.TextStyle
 import com.davils.kheck.core.style.ansi.AnsiRenderer
+import com.davils.kore.kheck.LogLevel
 
 internal class StyledWriter(depth: ColorDepth) {
     private val renderer = AnsiRenderer(depth)

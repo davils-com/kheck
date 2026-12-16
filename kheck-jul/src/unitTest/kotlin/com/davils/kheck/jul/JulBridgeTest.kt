@@ -16,14 +16,14 @@
 
 package com.davils.kheck.jul
 
-import com.davils.kheck.api.Limits
-import com.davils.kheck.api.LogLevel
-import com.davils.kheck.api.record.LogValue
 import com.davils.kheck.core.Logging
 import com.davils.kheck.core.LoggingBuilder
 import com.davils.kheck.core.logging
 import com.davils.kheck.core.sink.custom.sink
 import com.davils.kheck.testing.CapturingSink
+import com.davils.kore.kheck.Limits
+import com.davils.kore.kheck.LogLevel
+import com.davils.kore.kheck.record.LogValue
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldContain

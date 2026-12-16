@@ -16,7 +16,6 @@
 
 package com.davils.kheck.konfig.settings
 
-import com.davils.kheck.api.LogLevel
 import com.davils.kheck.core.sink.LogOverflow
 import com.davils.kheck.core.terminal.ConsoleTarget
 import com.davils.kheck.konfig.internal.checkSink
@@ -25,6 +24,7 @@ import com.davils.kheck.konfig.internal.serializer.OverflowSerializer
 import com.davils.kheck.konfig.internal.serializer.TargetSerializer
 import com.davils.kheck.konfig.internal.shown
 import com.davils.kore.core.validation.ValidationScope
+import com.davils.kore.kheck.LogLevel
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 

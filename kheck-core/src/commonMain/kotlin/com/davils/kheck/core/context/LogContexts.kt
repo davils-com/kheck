@@ -16,12 +16,12 @@
 
 package com.davils.kheck.core.context
 
-import com.davils.kheck.api.Limits
-import com.davils.kheck.api.record.LogFieldsBuilder
-import com.davils.kheck.api.record.LogValue
 import com.davils.kheck.core.internal.platform.boundContextFields
 import com.davils.kheck.core.internal.platform.contextBinding
 import com.davils.kore.core.annotation.DavilsInternal
+import com.davils.kore.kheck.Limits
+import com.davils.kore.kheck.record.LogFieldsBuilder
+import com.davils.kore.kheck.record.LogValue
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.withContext
@@ -32,7 +32,7 @@ import kotlin.coroutines.CoroutineContext
  *
  * The new fields are added to the fields of an enclosing context; a field of the same name replaces the outer one
  * inside the block. The fields are limited like the fields of an event, as
- * [LogFieldsBuilder][com.davils.kheck.api.record.LogFieldsBuilder] describes. See [LogContext] for the platforms.
+ * [LogFieldsBuilder][com.davils.kore.kheck.record.LogFieldsBuilder] describes. See [LogContext] for the platforms.
  *
  * @param T the result of [block].
  * @param fields adds the fields of the context.

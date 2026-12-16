@@ -16,12 +16,12 @@
 
 package com.davils.kheck.benchmark
 
-import com.davils.kheck.api.info
 import com.davils.kheck.core.integrity.IntegrityChain
 import com.davils.kheck.core.integrity.IntegrityReport
 import com.davils.kheck.core.integrity.LogSeal
 import com.davils.kheck.core.integrity.SealedText
 import com.davils.kheck.core.sink.custom.sink
+import com.davils.kore.kheck.info
 import com.davils.krypt.core.algorithm.MacAlgorithm
 import com.davils.krypt.primitive.Crypto
 import kotlinx.benchmark.Benchmark

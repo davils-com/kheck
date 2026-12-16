@@ -16,7 +16,7 @@
 
 package com.davils.kheck.core.sample.engine
 
-import com.davils.kheck.api.LogLevel
-import com.davils.kheck.api.LoggerName
+import com.davils.kore.kheck.LogLevel
+import com.davils.kore.kheck.LoggerName
 
 internal data class DuplicateKey(val logger: LoggerName, val level: LogLevel, val message: String)

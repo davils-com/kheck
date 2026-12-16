@@ -16,12 +16,12 @@
 
 package com.davils.kheck.core.sample
 
-import com.davils.kheck.api.LogLevel
 import com.davils.kheck.core.Limits
 import com.davils.kheck.core.LoggingViolationCodes
 import com.davils.kontinuity.ratelimiter.RateLimiterConfig
 import com.davils.kore.core.validation.Validatable
 import com.davils.kore.core.validation.ValidationScope
+import com.davils.kore.kheck.LogLevel
 
 /**
  * The sampling of a logging: deduplication, a rate limit and a rate, applied in that order to every record.

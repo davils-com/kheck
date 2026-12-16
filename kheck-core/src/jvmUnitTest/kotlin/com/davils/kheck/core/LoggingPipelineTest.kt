@@ -18,11 +18,6 @@
 
 package com.davils.kheck.core
 
-import com.davils.kheck.api.LoggerName
-import com.davils.kheck.api.error
-import com.davils.kheck.api.info
-import com.davils.kheck.api.record.LogValue
-import com.davils.kheck.api.warn
 import com.davils.kheck.core.context.LogContext
 import com.davils.kheck.core.context.logContext
 import com.davils.kheck.core.context.withLogContext
@@ -38,6 +33,11 @@ import com.davils.kheck.core.statistics.Suppression
 import com.davils.kheck.testing.CapturingSink
 import com.davils.knot.environment.Environment
 import com.davils.knot.environment.environment
+import com.davils.kore.kheck.LoggerName
+import com.davils.kore.kheck.error
+import com.davils.kore.kheck.info
+import com.davils.kore.kheck.record.LogValue
+import com.davils.kore.kheck.warn
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.collections.shouldHaveSize
 import io.kotest.matchers.nulls.shouldNotBeNull

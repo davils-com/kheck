@@ -18,9 +18,9 @@
 
 package com.davils.kheck.core.format.text
 
-import com.davils.kheck.api.record.LogValue
 import com.davils.kore.core.annotation.DavilsInternal
 import com.davils.kore.core.text.SafeText
+import com.davils.kore.kheck.record.LogValue
 
 private const val QUOTE: Char = '"'
 private const val NULL_TEXT: String = "null"

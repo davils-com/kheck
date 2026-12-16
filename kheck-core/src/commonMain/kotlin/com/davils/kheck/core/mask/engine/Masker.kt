@@ -16,7 +16,6 @@
 
 package com.davils.kheck.core.mask.engine
 
-import com.davils.kheck.api.record.LogValue
 import com.davils.kheck.core.format.text.rendered
 import com.davils.kheck.core.mask.Mask
 import com.davils.kheck.core.mask.MaskingConfiguration
@@ -24,6 +23,7 @@ import com.davils.kheck.core.mask.MaskingRule
 import com.davils.kheck.core.record.LogRecord
 import com.davils.kore.core.annotation.DavilsInternal
 import com.davils.kore.core.text.SafeText
+import com.davils.kore.kheck.record.LogValue
 import com.davils.krypt.primitive.Crypto
 
 @OptIn(DavilsInternal::class)

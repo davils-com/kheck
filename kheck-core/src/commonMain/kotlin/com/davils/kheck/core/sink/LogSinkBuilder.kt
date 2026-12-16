@@ -16,8 +16,6 @@
 
 package com.davils.kheck.core.sink
 
-import com.davils.kheck.api.LogLevel
-import com.davils.kheck.api.record.LogMarker
 import com.davils.kheck.core.filter.LogFilter
 import com.davils.kheck.core.format.LogFormat
 import com.davils.kheck.core.format.plain.plain
@@ -26,6 +24,8 @@ import com.davils.kheck.core.integrity.IntegrityOptions
 import com.davils.kontinuity.core.Stage
 import com.davils.kore.core.annotation.DavilsDsl
 import com.davils.kore.core.dsl.ValidatingBuilder
+import com.davils.kore.kheck.LogLevel
+import com.davils.kore.kheck.record.LogMarker
 
 /**
  * The options every sink shares, set inside the block of a sink such as `console { }`.

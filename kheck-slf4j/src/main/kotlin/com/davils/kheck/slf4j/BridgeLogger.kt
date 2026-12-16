@@ -16,7 +16,7 @@
 
 package com.davils.kheck.slf4j
 
-import com.davils.kheck.api.LogLevel
+import com.davils.kore.kheck.LogLevel
 import org.slf4j.Marker
 import org.slf4j.event.Level
 import org.slf4j.event.LoggingEvent

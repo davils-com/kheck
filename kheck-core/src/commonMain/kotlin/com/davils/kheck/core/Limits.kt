@@ -19,7 +19,7 @@ package com.davils.kheck.core
 /**
  * The upper bounds the engine of kheck enforces on what it captures and writes.
  *
- * Like the [limits of the API][com.davils.kheck.api.Limits], they never make a call of a logger fail: what exceeds a
+ * Like the [limits of the API][com.davils.kore.kheck.Limits], they never make a call of a logger fail: what exceeds a
  * bound is left out or shortened, and that is said where it happens, by a count of omitted frames, a note in the
  * stack trace or a mark at the end of a shortened text.
  *

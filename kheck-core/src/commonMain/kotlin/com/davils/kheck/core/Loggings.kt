@@ -16,8 +16,8 @@
 
 package com.davils.kheck.core
 
-import com.davils.kheck.api.Logger
 import com.davils.kheck.core.engine.LoggingEngine
+import com.davils.kore.kheck.Logger
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 

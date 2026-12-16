@@ -16,7 +16,7 @@
 
 package com.davils.kheck.core.internal.platform
 
-import com.davils.kheck.api.record.LogValue
+import com.davils.kore.kheck.record.LogValue
 import kotlin.coroutines.CoroutineContext
 
 internal val boundFields: ThreadLocal<Map<String, LogValue>> = ThreadLocal.withInitial { emptyMap() }

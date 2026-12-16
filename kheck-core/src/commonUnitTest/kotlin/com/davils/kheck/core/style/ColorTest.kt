@@ -16,7 +16,7 @@
 
 package com.davils.kheck.core.style
 
-import com.davils.kheck.api.LogLevel
+import com.davils.kore.kheck.LogLevel
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe

@@ -16,11 +16,11 @@
 
 package com.davils.kheck.core.engine
 
-import com.davils.kheck.api.LogLevel
-import com.davils.kheck.api.LoggerName
-import com.davils.kheck.api.record.LogEvent
-import com.davils.kheck.api.record.LogValue
 import com.davils.kheck.core.record.LogFrame
+import com.davils.kore.kheck.LogLevel
+import com.davils.kore.kheck.LoggerName
+import com.davils.kore.kheck.record.LogEvent
+import com.davils.kore.kheck.record.LogValue
 import kotlin.time.Instant
 
 internal class PendingRecord(

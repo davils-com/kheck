@@ -16,14 +16,14 @@
 
 package com.davils.kheck.core.format.plain
 
-import com.davils.kheck.api.LogLevel
-import com.davils.kheck.api.record.LogMarker
 import com.davils.kheck.core.format.TimestampFormat
 import com.davils.kheck.core.format.fixture.FAILURE
 import com.davils.kheck.core.format.fixture.rendered
 import com.davils.kheck.core.style.ColorDepth
 import com.davils.kheck.testing.logRecord
 import com.davils.kore.core.validation.report.ValidationReport
+import com.davils.kore.kheck.LogLevel
+import com.davils.kore.kheck.record.LogMarker
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldContain

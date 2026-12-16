@@ -17,7 +17,6 @@
 package com.davils.kheck.katalog
 
 import com.davils.katalog.core.path.Path
-import com.davils.kheck.api.info
 import com.davils.kheck.core.integrity.IntegrityReport
 import com.davils.kheck.katalog.fixture.ACTIVE
 import com.davils.kheck.katalog.fixture.CRYPTO
@@ -34,6 +33,7 @@ import com.davils.kheck.katalog.fixture.textOf
 import com.davils.kheck.katalog.internal.FileSink
 import com.davils.kheck.testing.RecordingDiagnostics
 import com.davils.kore.core.size.kibibytes
+import com.davils.kore.kheck.info
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.collections.shouldContain
 import io.kotest.matchers.collections.shouldContainExactly

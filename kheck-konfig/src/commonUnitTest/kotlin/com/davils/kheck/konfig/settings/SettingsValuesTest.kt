@@ -16,7 +16,6 @@
 
 package com.davils.kheck.konfig.settings
 
-import com.davils.kheck.api.LogLevel
 import com.davils.kheck.core.format.json.JsonLayout
 import com.davils.kheck.core.mask.Mask
 import com.davils.kheck.core.sample.RateLimitKey
@@ -29,6 +28,7 @@ import com.davils.kheck.katalog.LogCompression
 import com.davils.kheck.katalog.rotation.RotationInterval
 import com.davils.konfig.core.secret.Secret
 import com.davils.kore.core.size.mebibytes
+import com.davils.kore.kheck.LogLevel
 import com.davils.krypt.core.algorithm.MacAlgorithm
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe

@@ -16,9 +16,9 @@
 
 package com.davils.kheck.core.engine
 
-import com.davils.kheck.api.LogLevel
-import com.davils.kheck.api.LoggerName
 import com.davils.kheck.core.fixture.loggingConfiguration
+import com.davils.kore.kheck.LogLevel
+import com.davils.kore.kheck.LoggerName
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
 import kotlinx.coroutines.test.StandardTestDispatcher

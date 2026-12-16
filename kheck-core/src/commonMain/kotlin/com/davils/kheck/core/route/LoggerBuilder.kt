@@ -16,9 +16,9 @@
 
 package com.davils.kheck.core.route
 
-import com.davils.kheck.api.LogLevel
 import com.davils.kore.core.annotation.DavilsDsl
 import com.davils.kore.core.dsl.ValidatingBuilder
+import com.davils.kore.kheck.LogLevel
 
 /**
  * Configures one logger and, through the hierarchy, the loggers below it, inside `logger("name") { }`.

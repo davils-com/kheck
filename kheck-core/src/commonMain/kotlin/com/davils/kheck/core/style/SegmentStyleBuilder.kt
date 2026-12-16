@@ -16,8 +16,8 @@
 
 package com.davils.kheck.core.style
 
-import com.davils.kheck.api.LogLevel
 import com.davils.kore.core.annotation.DavilsDsl
+import com.davils.kore.kheck.LogLevel
 
 /**
  * Sets the base style of a segment and, through [byLevel], the styles of single levels, which start from the base.

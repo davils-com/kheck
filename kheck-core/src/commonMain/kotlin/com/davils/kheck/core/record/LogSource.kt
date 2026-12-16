@@ -16,9 +16,9 @@
 
 package com.davils.kheck.core.record
 
-import com.davils.kheck.api.LoggerName
 import com.davils.kore.core.annotation.DavilsInternal
 import com.davils.kore.core.text.SafeText
+import com.davils.kore.kheck.LoggerName
 
 /**
  * Where a record comes from: its logger, its thread and, when a logger asks for it, the frame that logged it.

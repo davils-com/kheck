@@ -16,7 +16,6 @@
 
 package com.davils.kheck.core
 
-import com.davils.kheck.api.LogLevel
 import com.davils.kheck.core.fixture.capture
 import com.davils.kheck.core.fixture.loggingCodes
 import com.davils.kheck.core.fixture.loggingConfiguration
@@ -26,6 +25,7 @@ import com.davils.kheck.core.mask.fixture.secretKey
 import com.davils.kheck.core.sink.LogOverflow
 import com.davils.kheck.testing.CapturingSink
 import com.davils.kore.core.validation.report.ValidationException
+import com.davils.kore.kheck.LogLevel
 import com.davils.krypt.core.algorithm.MacAlgorithm
 import com.davils.krypt.core.environment
 import com.davils.krypt.core.policy.CryptoPolicy

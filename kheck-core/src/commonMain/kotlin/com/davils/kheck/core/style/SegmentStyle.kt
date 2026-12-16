@@ -16,9 +16,9 @@
 
 package com.davils.kheck.core.style
 
-import com.davils.kheck.api.LogLevel
-import com.davils.kheck.api.internal.orderedCopy
 import com.davils.kore.core.annotation.DavilsInternal
+import com.davils.kore.core.collection.orderedCopy
+import com.davils.kore.kheck.LogLevel
 
 /**
  * The style of a segment of a plain layout: a base style and, optionally, a style for each level that replaces it.

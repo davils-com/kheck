@@ -16,10 +16,10 @@
 
 package com.davils.kheck.core.statistics
 
-import com.davils.kheck.api.LogLevel
-import com.davils.kheck.api.internal.orderedCopy
 import com.davils.kontinuity.circuitbreaker.CircuitState
 import com.davils.kore.core.annotation.DavilsInternal
+import com.davils.kore.core.collection.orderedCopy
+import com.davils.kore.kheck.LogLevel
 
 /**
  * What a logging did since it started: a snapshot of its counters, for dashboards, health and tests.

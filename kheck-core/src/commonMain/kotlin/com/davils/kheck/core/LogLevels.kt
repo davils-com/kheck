@@ -16,8 +16,8 @@
 
 package com.davils.kheck.core
 
-import com.davils.kheck.api.LogLevel
-import com.davils.kheck.api.LoggerName
+import com.davils.kore.kheck.LogLevel
+import com.davils.kore.kheck.LoggerName
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow

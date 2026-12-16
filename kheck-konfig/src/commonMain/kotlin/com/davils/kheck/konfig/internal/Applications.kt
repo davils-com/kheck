@@ -18,7 +18,6 @@ package com.davils.kheck.konfig.internal
 
 import com.davils.katalog.core.FileSystem
 import com.davils.katalog.core.path.Path
-import com.davils.kheck.api.record.LogMarker
 import com.davils.kheck.core.EnrichmentBuilder
 import com.davils.kheck.core.LoggingBuilder
 import com.davils.kheck.core.format.LogFormat
@@ -43,6 +42,7 @@ import com.davils.kheck.konfig.settings.LoggingSettings
 import com.davils.kheck.konfig.settings.MaskingSettings
 import com.davils.kheck.konfig.settings.SamplingSettings
 import com.davils.kheck.konfig.settings.SinkSettings
+import com.davils.kore.kheck.record.LogMarker
 
 private const val NO_FILE_SYSTEM: String =
     "The logging settings declare a file sink, but no file system of katalog was given"
@@ -149,10 +149,14 @@ private fun LogSinkBuilder<*>.shared(settings: SinkSettings) {
 }
 
 private fun formatOf(settings: FormatSettings): LogFormat = when (settings.type) {
-    FormatType.Plain -> plain {
-        settings.colors?.let { found -> colorMode = found }
-        zone = Zones.of(settings.zone)
+    FormatType.Plain -> {
+        plain {
+            settings.colors?.let { found -> colorMode = found }
+            zone = Zones.of(settings.zone)
+        }
     }
 
-    FormatType.Json -> json { settings.layout?.let { found -> layout = found } }
+    FormatType.Json -> {
+        json { settings.layout?.let { found -> layout = found } }
+    }
 }

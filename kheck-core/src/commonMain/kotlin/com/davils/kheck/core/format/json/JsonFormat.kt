@@ -34,7 +34,7 @@ import com.davils.kore.core.validation.ValidationScope
  * or control a terminal, such as a bidirectional override or a line separator, is written as a `\u` escape as well,
  * so the text stays exact and safe to show. A text longer than
  * [Limits.MAX_TEXT_LENGTH][com.davils.kheck.core.Limits.MAX_TEXT_LENGTH] is shortened and marked. A number that is
- * not finite is written as a string. A [secret][com.davils.kheck.api.record.LogValue.Secret] is written as the mask.
+ * not finite is written as a string. A [secret][com.davils.kore.kheck.record.LogValue.Secret] is written as the mask.
  * Created by [json]; it never writes colors.
  *
  * @since 1.0.0

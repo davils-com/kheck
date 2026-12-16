@@ -18,7 +18,7 @@ final enum class com.davils.kheck.konfig.settings/FormatType : kotlin/Enum<com.d
 }
 
 final class com.davils.kheck.konfig.settings/ConsoleSinkSettings : com.davils.kheck.konfig.settings/SinkSettings { // com.davils.kheck.konfig.settings/ConsoleSinkSettings|null[0]
-    constructor <init>(com.davils.kheck.core.terminal/ConsoleTarget = ..., com.davils.kheck.api/LogLevel? = ..., com.davils.kheck.konfig.settings/FormatSettings? = ..., com.davils.kheck.core.sink/LogOverflow? = ..., kotlin/Int? = ..., kotlin/Int? = ..., kotlin.collections/List<kotlin/String> = ..., kotlin/Boolean = ..., kotlin/String? = ..., com.davils.kheck.konfig.settings/IntegritySettings? = ...) // com.davils.kheck.konfig.settings/ConsoleSinkSettings.<init>|<init>(com.davils.kheck.core.terminal.ConsoleTarget;com.davils.kheck.api.LogLevel?;com.davils.kheck.konfig.settings.FormatSettings?;com.davils.kheck.core.sink.LogOverflow?;kotlin.Int?;kotlin.Int?;kotlin.collections.List<kotlin.String>;kotlin.Boolean;kotlin.String?;com.davils.kheck.konfig.settings.IntegritySettings?){}[0]
+    constructor <init>(com.davils.kheck.core.terminal/ConsoleTarget = ..., com.davils.kore.kheck/LogLevel? = ..., com.davils.kheck.konfig.settings/FormatSettings? = ..., com.davils.kheck.core.sink/LogOverflow? = ..., kotlin/Int? = ..., kotlin/Int? = ..., kotlin.collections/List<kotlin/String> = ..., kotlin/Boolean = ..., kotlin/String? = ..., com.davils.kheck.konfig.settings/IntegritySettings? = ...) // com.davils.kheck.konfig.settings/ConsoleSinkSettings.<init>|<init>(com.davils.kheck.core.terminal.ConsoleTarget;com.davils.kore.kheck.LogLevel?;com.davils.kheck.konfig.settings.FormatSettings?;com.davils.kheck.core.sink.LogOverflow?;kotlin.Int?;kotlin.Int?;kotlin.collections.List<kotlin.String>;kotlin.Boolean;kotlin.String?;com.davils.kheck.konfig.settings.IntegritySettings?){}[0]
 
     final val capacity // com.davils.kheck.konfig.settings/ConsoleSinkSettings.capacity|{}capacity[0]
         final fun <get-capacity>(): kotlin/Int? // com.davils.kheck.konfig.settings/ConsoleSinkSettings.capacity.<get-capacity>|<get-capacity>(){}[0]
@@ -31,7 +31,7 @@ final class com.davils.kheck.konfig.settings/ConsoleSinkSettings : com.davils.kh
     final val isExclusive // com.davils.kheck.konfig.settings/ConsoleSinkSettings.isExclusive|{}isExclusive[0]
         final fun <get-isExclusive>(): kotlin/Boolean // com.davils.kheck.konfig.settings/ConsoleSinkSettings.isExclusive.<get-isExclusive>|<get-isExclusive>(){}[0]
     final val level // com.davils.kheck.konfig.settings/ConsoleSinkSettings.level|{}level[0]
-        final fun <get-level>(): com.davils.kheck.api/LogLevel? // com.davils.kheck.konfig.settings/ConsoleSinkSettings.level.<get-level>|<get-level>(){}[0]
+        final fun <get-level>(): com.davils.kore.kheck/LogLevel? // com.davils.kheck.konfig.settings/ConsoleSinkSettings.level.<get-level>|<get-level>(){}[0]
     final val markers // com.davils.kheck.konfig.settings/ConsoleSinkSettings.markers|{}markers[0]
         final fun <get-markers>(): kotlin.collections/List<kotlin/String> // com.davils.kheck.konfig.settings/ConsoleSinkSettings.markers.<get-markers>|<get-markers>(){}[0]
     final val maxBatch // com.davils.kheck.konfig.settings/ConsoleSinkSettings.maxBatch|{}maxBatch[0]
@@ -122,7 +122,7 @@ final class com.davils.kheck.konfig.settings/EnrichmentSettings { // com.davils.
 }
 
 final class com.davils.kheck.konfig.settings/FileSinkSettings : com.davils.kheck.konfig.settings/SinkSettings { // com.davils.kheck.konfig.settings/FileSinkSettings|null[0]
-    constructor <init>(kotlin/String = ..., com.davils.kheck.konfig.settings/RotationSettings = ..., com.davils.kheck.konfig.settings/RetentionSettings = ..., com.davils.kheck.katalog/LogCompression? = ..., com.davils.kheck.katalog/Durability? = ..., com.davils.kheck.katalog/LockMode? = ..., kotlin.time/Duration? = ..., com.davils.kore.core.size/DataSize? = ..., com.davils.kheck.api/LogLevel? = ..., com.davils.kheck.konfig.settings/FormatSettings? = ..., com.davils.kheck.core.sink/LogOverflow? = ..., kotlin/Int? = ..., kotlin/Int? = ..., kotlin.collections/List<kotlin/String> = ..., kotlin/Boolean = ..., kotlin/String? = ..., com.davils.kheck.konfig.settings/IntegritySettings? = ...) // com.davils.kheck.konfig.settings/FileSinkSettings.<init>|<init>(kotlin.String;com.davils.kheck.konfig.settings.RotationSettings;com.davils.kheck.konfig.settings.RetentionSettings;com.davils.kheck.katalog.LogCompression?;com.davils.kheck.katalog.Durability?;com.davils.kheck.katalog.LockMode?;kotlin.time.Duration?;com.davils.kore.core.size.DataSize?;com.davils.kheck.api.LogLevel?;com.davils.kheck.konfig.settings.FormatSettings?;com.davils.kheck.core.sink.LogOverflow?;kotlin.Int?;kotlin.Int?;kotlin.collections.List<kotlin.String>;kotlin.Boolean;kotlin.String?;com.davils.kheck.konfig.settings.IntegritySettings?){}[0]
+    constructor <init>(kotlin/String = ..., com.davils.kheck.konfig.settings/RotationSettings = ..., com.davils.kheck.konfig.settings/RetentionSettings = ..., com.davils.kheck.katalog/LogCompression? = ..., com.davils.kheck.katalog/Durability? = ..., com.davils.kheck.katalog/LockMode? = ..., kotlin.time/Duration? = ..., com.davils.kore.core.size/DataSize? = ..., com.davils.kore.kheck/LogLevel? = ..., com.davils.kheck.konfig.settings/FormatSettings? = ..., com.davils.kheck.core.sink/LogOverflow? = ..., kotlin/Int? = ..., kotlin/Int? = ..., kotlin.collections/List<kotlin/String> = ..., kotlin/Boolean = ..., kotlin/String? = ..., com.davils.kheck.konfig.settings/IntegritySettings? = ...) // com.davils.kheck.konfig.settings/FileSinkSettings.<init>|<init>(kotlin.String;com.davils.kheck.konfig.settings.RotationSettings;com.davils.kheck.konfig.settings.RetentionSettings;com.davils.kheck.katalog.LogCompression?;com.davils.kheck.katalog.Durability?;com.davils.kheck.katalog.LockMode?;kotlin.time.Duration?;com.davils.kore.core.size.DataSize?;com.davils.kore.kheck.LogLevel?;com.davils.kheck.konfig.settings.FormatSettings?;com.davils.kheck.core.sink.LogOverflow?;kotlin.Int?;kotlin.Int?;kotlin.collections.List<kotlin.String>;kotlin.Boolean;kotlin.String?;com.davils.kheck.konfig.settings.IntegritySettings?){}[0]
 
     final val capacity // com.davils.kheck.konfig.settings/FileSinkSettings.capacity|{}capacity[0]
         final fun <get-capacity>(): kotlin/Int? // com.davils.kheck.konfig.settings/FileSinkSettings.capacity.<get-capacity>|<get-capacity>(){}[0]
@@ -139,7 +139,7 @@ final class com.davils.kheck.konfig.settings/FileSinkSettings : com.davils.kheck
     final val isExclusive // com.davils.kheck.konfig.settings/FileSinkSettings.isExclusive|{}isExclusive[0]
         final fun <get-isExclusive>(): kotlin/Boolean // com.davils.kheck.konfig.settings/FileSinkSettings.isExclusive.<get-isExclusive>|<get-isExclusive>(){}[0]
     final val level // com.davils.kheck.konfig.settings/FileSinkSettings.level|{}level[0]
-        final fun <get-level>(): com.davils.kheck.api/LogLevel? // com.davils.kheck.konfig.settings/FileSinkSettings.level.<get-level>|<get-level>(){}[0]
+        final fun <get-level>(): com.davils.kore.kheck/LogLevel? // com.davils.kheck.konfig.settings/FileSinkSettings.level.<get-level>|<get-level>(){}[0]
     final val lock // com.davils.kheck.konfig.settings/FileSinkSettings.lock|{}lock[0]
         final fun <get-lock>(): com.davils.kheck.katalog/LockMode? // com.davils.kheck.konfig.settings/FileSinkSettings.lock.<get-lock>|<get-lock>(){}[0]
     final val lockTimeout // com.davils.kheck.konfig.settings/FileSinkSettings.lockTimeout|{}lockTimeout[0]
@@ -265,14 +265,14 @@ final class com.davils.kheck.konfig.settings/IntegritySettings : com.davils.kore
 }
 
 final class com.davils.kheck.konfig.settings/LoggerSettings { // com.davils.kheck.konfig.settings/LoggerSettings|null[0]
-    constructor <init>(com.davils.kheck.api/LogLevel? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin.collections/List<kotlin/String> = ...) // com.davils.kheck.konfig.settings/LoggerSettings.<init>|<init>(com.davils.kheck.api.LogLevel?;kotlin.Boolean?;kotlin.Boolean?;kotlin.collections.List<kotlin.String>){}[0]
+    constructor <init>(com.davils.kore.kheck/LogLevel? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin.collections/List<kotlin/String> = ...) // com.davils.kheck.konfig.settings/LoggerSettings.<init>|<init>(com.davils.kore.kheck.LogLevel?;kotlin.Boolean?;kotlin.Boolean?;kotlin.collections.List<kotlin.String>){}[0]
 
     final val isAdditive // com.davils.kheck.konfig.settings/LoggerSettings.isAdditive|{}isAdditive[0]
         final fun <get-isAdditive>(): kotlin/Boolean? // com.davils.kheck.konfig.settings/LoggerSettings.isAdditive.<get-isAdditive>|<get-isAdditive>(){}[0]
     final val isCallerIncluded // com.davils.kheck.konfig.settings/LoggerSettings.isCallerIncluded|{}isCallerIncluded[0]
         final fun <get-isCallerIncluded>(): kotlin/Boolean? // com.davils.kheck.konfig.settings/LoggerSettings.isCallerIncluded.<get-isCallerIncluded>|<get-isCallerIncluded>(){}[0]
     final val level // com.davils.kheck.konfig.settings/LoggerSettings.level|{}level[0]
-        final fun <get-level>(): com.davils.kheck.api/LogLevel? // com.davils.kheck.konfig.settings/LoggerSettings.level.<get-level>|<get-level>(){}[0]
+        final fun <get-level>(): com.davils.kore.kheck/LogLevel? // com.davils.kheck.konfig.settings/LoggerSettings.level.<get-level>|<get-level>(){}[0]
     final val sinks // com.davils.kheck.konfig.settings/LoggerSettings.sinks|{}sinks[0]
         final fun <get-sinks>(): kotlin.collections/List<kotlin/String> // com.davils.kheck.konfig.settings/LoggerSettings.sinks.<get-sinks>|<get-sinks>(){}[0]
 
@@ -297,14 +297,14 @@ final class com.davils.kheck.konfig.settings/LoggerSettings { // com.davils.khec
 }
 
 final class com.davils.kheck.konfig.settings/LoggingSettings : com.davils.kore.core.validation/Validatable { // com.davils.kheck.konfig.settings/LoggingSettings|null[0]
-    constructor <init>(com.davils.kheck.api/LogLevel? = ..., kotlin.collections/Map<kotlin/String, com.davils.kheck.konfig.settings/LoggerSettings> = ..., com.davils.kheck.konfig.settings/MaskingSettings? = ..., com.davils.kheck.konfig.settings/SamplingSettings? = ..., com.davils.kheck.konfig.settings/IntakeSettings? = ..., com.davils.kheck.konfig.settings/EnrichmentSettings? = ..., kotlin.collections/Map<kotlin/String, com.davils.kheck.konfig.settings/SinkSettings> = ...) // com.davils.kheck.konfig.settings/LoggingSettings.<init>|<init>(com.davils.kheck.api.LogLevel?;kotlin.collections.Map<kotlin.String,com.davils.kheck.konfig.settings.LoggerSettings>;com.davils.kheck.konfig.settings.MaskingSettings?;com.davils.kheck.konfig.settings.SamplingSettings?;com.davils.kheck.konfig.settings.IntakeSettings?;com.davils.kheck.konfig.settings.EnrichmentSettings?;kotlin.collections.Map<kotlin.String,com.davils.kheck.konfig.settings.SinkSettings>){}[0]
+    constructor <init>(com.davils.kore.kheck/LogLevel? = ..., kotlin.collections/Map<kotlin/String, com.davils.kheck.konfig.settings/LoggerSettings> = ..., com.davils.kheck.konfig.settings/MaskingSettings? = ..., com.davils.kheck.konfig.settings/SamplingSettings? = ..., com.davils.kheck.konfig.settings/IntakeSettings? = ..., com.davils.kheck.konfig.settings/EnrichmentSettings? = ..., kotlin.collections/Map<kotlin/String, com.davils.kheck.konfig.settings/SinkSettings> = ...) // com.davils.kheck.konfig.settings/LoggingSettings.<init>|<init>(com.davils.kore.kheck.LogLevel?;kotlin.collections.Map<kotlin.String,com.davils.kheck.konfig.settings.LoggerSettings>;com.davils.kheck.konfig.settings.MaskingSettings?;com.davils.kheck.konfig.settings.SamplingSettings?;com.davils.kheck.konfig.settings.IntakeSettings?;com.davils.kheck.konfig.settings.EnrichmentSettings?;kotlin.collections.Map<kotlin.String,com.davils.kheck.konfig.settings.SinkSettings>){}[0]
 
     final val enrichment // com.davils.kheck.konfig.settings/LoggingSettings.enrichment|{}enrichment[0]
         final fun <get-enrichment>(): com.davils.kheck.konfig.settings/EnrichmentSettings? // com.davils.kheck.konfig.settings/LoggingSettings.enrichment.<get-enrichment>|<get-enrichment>(){}[0]
     final val intake // com.davils.kheck.konfig.settings/LoggingSettings.intake|{}intake[0]
         final fun <get-intake>(): com.davils.kheck.konfig.settings/IntakeSettings? // com.davils.kheck.konfig.settings/LoggingSettings.intake.<get-intake>|<get-intake>(){}[0]
     final val level // com.davils.kheck.konfig.settings/LoggingSettings.level|{}level[0]
-        final fun <get-level>(): com.davils.kheck.api/LogLevel? // com.davils.kheck.konfig.settings/LoggingSettings.level.<get-level>|<get-level>(){}[0]
+        final fun <get-level>(): com.davils.kore.kheck/LogLevel? // com.davils.kheck.konfig.settings/LoggingSettings.level.<get-level>|<get-level>(){}[0]
     final val loggers // com.davils.kheck.konfig.settings/LoggingSettings.loggers|{}loggers[0]
         final fun <get-loggers>(): kotlin.collections/Map<kotlin/String, com.davils.kheck.konfig.settings/LoggerSettings> // com.davils.kheck.konfig.settings/LoggingSettings.loggers.<get-loggers>|<get-loggers>(){}[0]
     final val masking // com.davils.kheck.konfig.settings/LoggingSettings.masking|{}masking[0]
@@ -459,10 +459,10 @@ final class com.davils.kheck.konfig.settings/RotationSettings : com.davils.kore.
 }
 
 final class com.davils.kheck.konfig.settings/SamplingSettings : com.davils.kore.core.validation/Validatable { // com.davils.kheck.konfig.settings/SamplingSettings|null[0]
-    constructor <init>(kotlin/Double? = ..., com.davils.kheck.api/LogLevel? = ..., com.davils.kheck.konfig.settings/DeduplicationSettings? = ..., com.davils.kheck.konfig.settings/RateLimitSettings? = ...) // com.davils.kheck.konfig.settings/SamplingSettings.<init>|<init>(kotlin.Double?;com.davils.kheck.api.LogLevel?;com.davils.kheck.konfig.settings.DeduplicationSettings?;com.davils.kheck.konfig.settings.RateLimitSettings?){}[0]
+    constructor <init>(kotlin/Double? = ..., com.davils.kore.kheck/LogLevel? = ..., com.davils.kheck.konfig.settings/DeduplicationSettings? = ..., com.davils.kheck.konfig.settings/RateLimitSettings? = ...) // com.davils.kheck.konfig.settings/SamplingSettings.<init>|<init>(kotlin.Double?;com.davils.kore.kheck.LogLevel?;com.davils.kheck.konfig.settings.DeduplicationSettings?;com.davils.kheck.konfig.settings.RateLimitSettings?){}[0]
 
     final val alwaysFrom // com.davils.kheck.konfig.settings/SamplingSettings.alwaysFrom|{}alwaysFrom[0]
-        final fun <get-alwaysFrom>(): com.davils.kheck.api/LogLevel? // com.davils.kheck.konfig.settings/SamplingSettings.alwaysFrom.<get-alwaysFrom>|<get-alwaysFrom>(){}[0]
+        final fun <get-alwaysFrom>(): com.davils.kore.kheck/LogLevel? // com.davils.kheck.konfig.settings/SamplingSettings.alwaysFrom.<get-alwaysFrom>|<get-alwaysFrom>(){}[0]
     final val deduplication // com.davils.kheck.konfig.settings/SamplingSettings.deduplication|{}deduplication[0]
         final fun <get-deduplication>(): com.davils.kheck.konfig.settings/DeduplicationSettings? // com.davils.kheck.konfig.settings/SamplingSettings.deduplication.<get-deduplication>|<get-deduplication>(){}[0]
     final val limit // com.davils.kheck.konfig.settings/SamplingSettings.limit|{}limit[0]
@@ -511,7 +511,7 @@ sealed class com.davils.kheck.konfig.settings/SinkSettings : com.davils.kore.cor
     abstract val isExclusive // com.davils.kheck.konfig.settings/SinkSettings.isExclusive|{}isExclusive[0]
         abstract fun <get-isExclusive>(): kotlin/Boolean // com.davils.kheck.konfig.settings/SinkSettings.isExclusive.<get-isExclusive>|<get-isExclusive>(){}[0]
     abstract val level // com.davils.kheck.konfig.settings/SinkSettings.level|{}level[0]
-        abstract fun <get-level>(): com.davils.kheck.api/LogLevel? // com.davils.kheck.konfig.settings/SinkSettings.level.<get-level>|<get-level>(){}[0]
+        abstract fun <get-level>(): com.davils.kore.kheck/LogLevel? // com.davils.kheck.konfig.settings/SinkSettings.level.<get-level>|<get-level>(){}[0]
     abstract val markers // com.davils.kheck.konfig.settings/SinkSettings.markers|{}markers[0]
         abstract fun <get-markers>(): kotlin.collections/List<kotlin/String> // com.davils.kheck.konfig.settings/SinkSettings.markers.<get-markers>|<get-markers>(){}[0]
     abstract val maxBatch // com.davils.kheck.konfig.settings/SinkSettings.maxBatch|{}maxBatch[0]

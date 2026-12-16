@@ -16,10 +16,10 @@
 
 package com.davils.kheck.core.mask
 
-import com.davils.kheck.api.internal.orderedCopy
 import com.davils.kheck.core.LoggingViolationCodes
 import com.davils.kore.core.annotation.DavilsInternal
 import com.davils.kore.core.collection.immutableList
+import com.davils.kore.core.collection.orderedCopy
 import com.davils.kore.core.validation.Validatable
 import com.davils.kore.core.validation.ValidationScope
 import com.davils.krypt.core.algorithm.MacAlgorithm

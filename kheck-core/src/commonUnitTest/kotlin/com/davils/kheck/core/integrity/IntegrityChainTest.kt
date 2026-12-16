@@ -16,7 +16,6 @@
 
 package com.davils.kheck.core.integrity
 
-import com.davils.kheck.api.info
 import com.davils.kheck.core.Logging
 import com.davils.kheck.core.LoggingViolationCodes
 import com.davils.kheck.core.fixture.AnchoredSink
@@ -27,6 +26,7 @@ import com.davils.kheck.core.fixture.recorded
 import com.davils.kheck.core.fixture.testLogging
 import com.davils.kheck.core.mask.fixture.secretKey
 import com.davils.kheck.testing.CapturingSink
+import com.davils.kore.kheck.info
 import com.davils.krypt.core.algorithm.MacAlgorithm
 import com.davils.krypt.core.environment
 import com.davils.krypt.core.policy.CryptoPolicy

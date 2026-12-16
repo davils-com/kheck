@@ -16,9 +16,9 @@
 
 package com.davils.kheck.jul
 
-import com.davils.kheck.api.LogLevel
-import com.davils.kheck.api.LoggerName
 import com.davils.kheck.core.Logging
+import com.davils.kore.kheck.LogLevel
+import com.davils.kore.kheck.LoggerName
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch

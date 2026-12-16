@@ -16,8 +16,6 @@
 
 package com.davils.kheck.core
 
-import com.davils.kheck.api.Logger
-import com.davils.kheck.api.LoggerName
 import com.davils.kheck.core.engine.LoggingEngine
 import com.davils.kheck.core.engine.telemetry.MeterBinding
 import com.davils.kheck.core.health.HealthStatus
@@ -29,6 +27,8 @@ import com.davils.kollect.core.health.HealthIndicator
 import com.davils.kollect.core.health.ReasonCode
 import com.davils.kore.core.validation.report.ValidationReport
 import com.davils.kore.core.validation.validate
+import com.davils.kore.kheck.Logger
+import com.davils.kore.kheck.LoggerName
 import kotlin.reflect.KClass
 import kotlin.time.Duration
 

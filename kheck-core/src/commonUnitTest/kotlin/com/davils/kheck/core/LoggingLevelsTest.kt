@@ -16,18 +16,18 @@
 
 package com.davils.kheck.core
 
-import com.davils.kheck.api.LogLevel
-import com.davils.kheck.api.Logger
-import com.davils.kheck.api.LoggerName
-import com.davils.kheck.api.debug
-import com.davils.kheck.api.error
-import com.davils.kheck.api.info
-import com.davils.kheck.api.trace
-import com.davils.kheck.api.warn
 import com.davils.kheck.core.fixture.SERVICE
 import com.davils.kheck.core.fixture.capture
 import com.davils.kheck.core.fixture.testLogging
 import com.davils.kheck.testing.CapturingSink
+import com.davils.kore.kheck.LogLevel
+import com.davils.kore.kheck.Logger
+import com.davils.kore.kheck.LoggerName
+import com.davils.kore.kheck.debug
+import com.davils.kore.kheck.error
+import com.davils.kore.kheck.info
+import com.davils.kore.kheck.trace
+import com.davils.kore.kheck.warn
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.collections.shouldBeEmpty
 import io.kotest.matchers.shouldBe
@@ -132,7 +132,7 @@ class LoggingLevelsTest : FunSpec({
                 logging.logger<LoggingLevelsTest>().name.value shouldBe
                     "com.davils.kheck.core.LoggingLevelsTest"
                 val companion = logging.logger(LoggerName.Companion::class)
-                companion.name.value shouldBe "com.davils.kheck.api.LoggerName"
+                companion.name.value shouldBe "com.davils.kore.kheck.LoggerName"
                 logging.logger(SERVICE).toString() shouldBe "Logger($SERVICE)"
             }
         }

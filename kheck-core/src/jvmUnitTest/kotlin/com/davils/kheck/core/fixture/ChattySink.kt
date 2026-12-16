@@ -16,10 +16,10 @@
 
 package com.davils.kheck.core.fixture
 
-import com.davils.kheck.api.Logger
-import com.davils.kheck.api.info
 import com.davils.kheck.core.sink.LogLine
 import com.davils.kheck.core.sink.LogSink
+import com.davils.kore.kheck.Logger
+import com.davils.kore.kheck.info
 
 internal class ChattySink : LogSink {
     val written = mutableListOf<String>()

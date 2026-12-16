@@ -16,9 +16,9 @@
 
 package com.davils.kheck.core.sample.engine
 
-import com.davils.kheck.api.record.LogValue
 import com.davils.kheck.core.record.LogRecord
 import com.davils.kheck.core.sample.Deduplication
+import com.davils.kore.kheck.record.LogValue
 import kotlin.time.TimeSource
 
 internal class Deduplicator(

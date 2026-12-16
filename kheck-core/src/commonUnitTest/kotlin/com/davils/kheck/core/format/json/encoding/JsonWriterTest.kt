@@ -16,8 +16,8 @@
 
 package com.davils.kheck.core.format.json.encoding
 
-import com.davils.kheck.api.record.LogValue
 import com.davils.kheck.core.Limits
+import com.davils.kore.kheck.record.LogValue
 import com.davils.kore.testing.HostileFragments
 import com.davils.kore.testing.isSafeToShow
 import io.kotest.core.spec.style.FunSpec

@@ -16,7 +16,6 @@
 
 package com.davils.kheck.core.format.plain.encoding
 
-import com.davils.kheck.api.record.LogValue
 import com.davils.kheck.core.format.LogEncoder
 import com.davils.kheck.core.format.plain.EntriesLayout
 import com.davils.kheck.core.format.plain.PlainFormat
@@ -29,6 +28,7 @@ import com.davils.kheck.core.format.text.appendValue
 import com.davils.kheck.core.record.LogRecord
 import com.davils.kheck.core.style.ColorDepth
 import com.davils.kheck.core.style.SegmentStyle
+import com.davils.kore.kheck.record.LogValue
 
 internal class PlainEncoder(format: PlainFormat, depth: ColorDepth) : LogEncoder {
     private val segments = format.segments
@@ -61,41 +61,65 @@ internal class PlainEncoder(format: PlainFormat, depth: ColorDepth) : LogEncoder
     private inner class Line(private val record: LogRecord, private val out: StringBuilder) {
         fun segment(segment: PlainSegment) {
             when (segment) {
-                is PlainSegment.Text -> styled(segment.value, segment.style)
-
-                is PlainSegment.Timestamp -> framed(segment.frame, segment.style) { text ->
-                    timestamps.write(record.timestamp, segment.format, text)
+                is PlainSegment.Text -> {
+                    styled(segment.value, segment.style)
                 }
 
-                is PlainSegment.Level -> framed(segment.frame, segment.style) { text ->
-                    text.append(record.level.name.uppercase())
+                is PlainSegment.Timestamp -> {
+                    framed(segment.frame, segment.style) { text ->
+                        timestamps.write(record.timestamp, segment.format, text)
+                    }
                 }
 
-                is PlainSegment.Thread -> framed(segment.frame, segment.style) { text ->
-                    text.appendSanitized(record.source.thread)
+                is PlainSegment.Level -> {
+                    framed(segment.frame, segment.style) { text ->
+                        text.append(record.level.name.uppercase())
+                    }
                 }
 
-                is PlainSegment.Logger -> framed(segment.frame, segment.style) { text ->
-                    text.appendSanitized(abbreviated(record, segment.abbreviation))
+                is PlainSegment.Thread -> {
+                    framed(segment.frame, segment.style) { text ->
+                        text.appendSanitized(record.source.thread)
+                    }
                 }
 
-                is PlainSegment.Caller -> caller(segment)
-
-                is PlainSegment.Markers -> markers(segment)
-
-                is PlainSegment.Message -> framed(segment.frame, segment.style) { text ->
-                    text.appendSanitized(record.message)
+                is PlainSegment.Logger -> {
+                    framed(segment.frame, segment.style) { text ->
+                        text.appendSanitized(abbreviated(record, segment.abbreviation))
+                    }
                 }
 
-                is PlainSegment.Sequence -> framed(segment.frame, segment.style) { text ->
-                    text.append(record.sequence)
+                is PlainSegment.Caller -> {
+                    caller(segment)
                 }
 
-                is PlainSegment.Fields -> entries(fieldsOf(record), segment.layout)
+                is PlainSegment.Markers -> {
+                    markers(segment)
+                }
 
-                is PlainSegment.Context -> entries(record.context, segment.layout)
+                is PlainSegment.Message -> {
+                    framed(segment.frame, segment.style) { text ->
+                        text.appendSanitized(record.message)
+                    }
+                }
 
-                is PlainSegment.Cause -> return
+                is PlainSegment.Sequence -> {
+                    framed(segment.frame, segment.style) { text ->
+                        text.append(record.sequence)
+                    }
+                }
+
+                is PlainSegment.Fields -> {
+                    entries(fieldsOf(record), segment.layout)
+                }
+
+                is PlainSegment.Context -> {
+                    entries(record.context, segment.layout)
+                }
+
+                is PlainSegment.Cause -> {
+                    return
+                }
             }
         }
 

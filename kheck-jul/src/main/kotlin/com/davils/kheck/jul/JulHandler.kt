@@ -16,12 +16,12 @@
 
 package com.davils.kheck.jul
 
-import com.davils.kheck.api.LoggerName
-import com.davils.kheck.api.record.LogEvent
-import com.davils.kheck.api.record.LogValue
 import com.davils.kheck.core.Logging
 import com.davils.kore.core.annotation.DavilsInternal
-import com.davils.kore.core.failure.contained
+import com.davils.kore.core.failure.isolated
+import com.davils.kore.kheck.LoggerName
+import com.davils.kore.kheck.record.LogEvent
+import com.davils.kore.kheck.record.LogValue
 import java.util.logging.ErrorManager
 import java.util.logging.Formatter
 import java.util.logging.Handler
@@ -34,7 +34,7 @@ internal class JulHandler(private val logging: Logging) : Handler() {
     }
 
     override fun publish(record: LogRecord) {
-        val result = contained { forwarded(record) }
+        val result = isolated { forwarded(record) }
         val failure = result.exceptionOrNull() ?: return
         reportError(FAILED, IllegalStateException(FAILED, failure), ErrorManager.WRITE_FAILURE)
     }

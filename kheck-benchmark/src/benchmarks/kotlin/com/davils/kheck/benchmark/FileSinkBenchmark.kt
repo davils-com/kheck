@@ -22,10 +22,10 @@ import com.davils.katalog.core.memory.memory
 import com.davils.katalog.core.memory.memoryProvider
 import com.davils.katalog.core.path.Path
 import com.davils.katalog.core.path.Scheme
-import com.davils.kheck.api.Logger
-import com.davils.kheck.api.info
 import com.davils.kheck.katalog.Durability
 import com.davils.kheck.katalog.file
+import com.davils.kore.kheck.Logger
+import com.davils.kore.kheck.info
 import kotlinx.benchmark.Benchmark
 import kotlinx.benchmark.Param
 import kotlinx.benchmark.Scope

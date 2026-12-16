@@ -16,9 +16,6 @@
 
 package com.davils.kheck.konfig
 
-import com.davils.kheck.api.LogLevel
-import com.davils.kheck.api.record.LogMarker
-import com.davils.kheck.api.record.LogValue
 import com.davils.kheck.core.logging
 import com.davils.kheck.core.mask.MaskingRules
 import com.davils.kheck.core.sample.RateLimitKey
@@ -38,6 +35,9 @@ import com.davils.kheck.konfig.settings.LoggingSettings
 import com.davils.kheck.konfig.settings.MaskingSettings
 import com.davils.kheck.konfig.settings.SamplingSettings
 import com.davils.kheck.testing.RecordingDiagnostics
+import com.davils.kore.kheck.LogLevel
+import com.davils.kore.kheck.record.LogMarker
+import com.davils.kore.kheck.record.LogValue
 import com.davils.krypt.core.algorithm.MacAlgorithm
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.style.FunSpec

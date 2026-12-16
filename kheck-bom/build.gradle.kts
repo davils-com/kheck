@@ -26,7 +26,6 @@ kreate {
 
 dependencies {
     constraints {
-        api(project(":kheck-api"))
         api(project(":kheck-core"))
         api(project(":kheck-testing"))
         api(project(":kheck-slf4j"))

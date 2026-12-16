@@ -16,10 +16,6 @@
 
 package com.davils.kheck.core
 
-import com.davils.kheck.api.LogLevel
-import com.davils.kheck.api.info
-import com.davils.kheck.api.record.LogMarker
-import com.davils.kheck.api.warn
 import com.davils.kheck.core.filter.LogFilter
 import com.davils.kheck.core.filter.LogFilters
 import com.davils.kheck.core.fixture.SERVICE
@@ -28,6 +24,10 @@ import com.davils.kheck.core.fixture.recorded
 import com.davils.kheck.core.fixture.testLogging
 import com.davils.kheck.testing.CapturingSink
 import com.davils.kheck.testing.logRecord
+import com.davils.kore.kheck.LogLevel
+import com.davils.kore.kheck.info
+import com.davils.kore.kheck.record.LogMarker
+import com.davils.kore.kheck.warn
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.collections.shouldHaveSize
 import io.kotest.matchers.shouldBe

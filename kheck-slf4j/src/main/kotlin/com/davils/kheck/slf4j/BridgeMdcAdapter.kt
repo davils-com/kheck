@@ -18,10 +18,10 @@
 
 package com.davils.kheck.slf4j
 
-import com.davils.kheck.api.Limits
-import com.davils.kheck.api.record.LogValue
 import com.davils.kheck.core.context.ContextAccess
 import com.davils.kore.core.annotation.DavilsInternal
+import com.davils.kore.kheck.Limits
+import com.davils.kore.kheck.record.LogValue
 import org.slf4j.spi.MDCAdapter
 import java.util.Deque
 import java.util.LinkedList

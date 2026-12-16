@@ -18,10 +18,6 @@
 
 package com.davils.kheck.core.engine
 
-import com.davils.kheck.api.LogLevel
-import com.davils.kheck.api.Logger
-import com.davils.kheck.api.LoggerName
-import com.davils.kheck.api.record.LogEvent
 import com.davils.kheck.core.Closure
 import com.davils.kheck.core.Limits
 import com.davils.kheck.core.LogLevels
@@ -35,6 +31,10 @@ import com.davils.kheck.core.internal.platform.currentThreadName
 import com.davils.kheck.core.internal.platform.isInsideSink
 import com.davils.kheck.core.internal.platform.locateCaller
 import com.davils.kheck.core.record.LogFrame
+import com.davils.kore.kheck.LogLevel
+import com.davils.kore.kheck.Logger
+import com.davils.kore.kheck.LoggerName
+import com.davils.kore.kheck.record.LogEvent
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -46,6 +46,7 @@ import kotlin.concurrent.atomics.AtomicBoolean
 import kotlin.concurrent.atomics.AtomicLong
 import kotlin.concurrent.atomics.AtomicReference
 import kotlin.concurrent.atomics.ExperimentalAtomicApi
+import kotlin.concurrent.atomics.plusAssign
 import kotlin.time.Duration
 
 internal class LoggingEngine(
@@ -184,7 +185,7 @@ internal class LoggingEngine(
     }
 
     private fun refreshed() {
-        generations.addAndFetch(1L)
+        generations += 1L
     }
 
     private fun callerOf(logger: EngineLogger): LogFrame? {

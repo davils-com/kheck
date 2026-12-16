@@ -16,10 +16,10 @@
 
 package com.davils.kheck.core.context
 
-import com.davils.kheck.api.record.LogValue
 import com.davils.kheck.core.internal.platform.boundContextFields
 import com.davils.kheck.core.internal.platform.replaceBoundContextFields
 import com.davils.kore.core.annotation.DavilsInternal
+import com.davils.kore.kheck.record.LogValue
 
 /**
  * Reads and replaces the fields of the log context bound to the current thread, for bridges such as the MDC of SLF4J.

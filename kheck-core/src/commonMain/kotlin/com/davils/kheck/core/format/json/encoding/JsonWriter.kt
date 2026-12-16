@@ -16,13 +16,13 @@
 
 package com.davils.kheck.core.format.json.encoding
 
-import com.davils.kheck.api.record.LogValue
 import com.davils.kheck.core.Limits
 import com.davils.kheck.core.format.text.codePointAt
 import com.davils.kheck.core.format.text.isSafeCodePoint
 import com.davils.kheck.core.format.text.widthOf
 import com.davils.kore.core.annotation.DavilsInternal
 import com.davils.kore.core.text.SafeText
+import com.davils.kore.kheck.record.LogValue
 
 @OptIn(DavilsInternal::class)
 internal class JsonWriter(private val out: StringBuilder) {

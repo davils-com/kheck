@@ -137,7 +137,6 @@ dependencyResolutionManagement {
 
 rootProject.name = "kheck"
 
-include(":kheck-api")
 include(":kheck-core")
 include(":kheck-testing")
 include(":kheck-slf4j")

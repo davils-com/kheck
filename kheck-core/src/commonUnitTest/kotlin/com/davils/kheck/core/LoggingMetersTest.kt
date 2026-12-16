@@ -16,7 +16,6 @@
 
 package com.davils.kheck.core
 
-import com.davils.kheck.api.info
 import com.davils.kheck.core.fixture.CAPTURE
 import com.davils.kheck.core.fixture.SERVICE
 import com.davils.kheck.core.fixture.capture
@@ -34,6 +33,7 @@ import com.davils.kollect.core.snapshot.MetricsSnapshot
 import com.davils.kollect.core.snapshot.SumPoint
 import com.davils.konfetti.core.eventBus
 import com.davils.konfetti.testing.EventRecorder
+import com.davils.kore.kheck.info
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.nulls.shouldNotBeNull
 import io.kotest.matchers.shouldBe

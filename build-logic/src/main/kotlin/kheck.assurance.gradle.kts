@@ -88,7 +88,6 @@ kreate {
             enabled = isRoot
             members = setOf(
                 ":",
-                ":kheck-api",
                 ":kheck-core",
                 ":kheck-testing",
                 ":kheck-slf4j",

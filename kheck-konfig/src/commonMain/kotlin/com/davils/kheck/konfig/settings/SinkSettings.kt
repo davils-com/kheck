@@ -16,9 +16,9 @@
 
 package com.davils.kheck.konfig.settings
 
-import com.davils.kheck.api.LogLevel
 import com.davils.kheck.core.sink.LogOverflow
 import com.davils.kore.core.validation.Validatable
+import com.davils.kore.kheck.LogLevel
 import kotlinx.serialization.Serializable
 
 /**

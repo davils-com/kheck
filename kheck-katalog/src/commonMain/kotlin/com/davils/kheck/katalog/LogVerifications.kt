@@ -80,10 +80,14 @@ public suspend fun FileSystem.verifyLog(
 
 private suspend fun FileSystem.refusalOf(file: Path, maxSize: DataSize): LogVerification? =
     when (val attributes = stat(file)) {
-        is FileResult.Failure -> LogVerification.Unreadable(file, attributes.failure)
+        is FileResult.Failure -> {
+            LogVerification.Unreadable(file, attributes.failure)
+        }
 
-        is FileResult.Success -> LogVerification.Unchecked(file, maxSize.bytes).takeIf {
-            attributes.value.size > maxSize.bytes
+        is FileResult.Success -> {
+            LogVerification.Unchecked(file, maxSize.bytes).takeIf {
+                attributes.value.size > maxSize.bytes
+            }
         }
     }
 

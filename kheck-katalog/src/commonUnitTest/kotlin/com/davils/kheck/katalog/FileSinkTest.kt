@@ -16,7 +16,6 @@
 
 package com.davils.kheck.katalog
 
-import com.davils.kheck.api.info
 import com.davils.kheck.core.sink.custom.sink
 import com.davils.kheck.katalog.fixture.ACTIVE
 import com.davils.kheck.katalog.fixture.CAPTURE
@@ -31,6 +30,7 @@ import com.davils.kheck.katalog.fixture.recorded
 import com.davils.kheck.katalog.fixture.textOf
 import com.davils.kheck.testing.CapturingSink
 import com.davils.kore.core.size.DataSize
+import com.davils.kore.kheck.info
 import com.davils.kore.testing.HostileFragments
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.collections.shouldContain

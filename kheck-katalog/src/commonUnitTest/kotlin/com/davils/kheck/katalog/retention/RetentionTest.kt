@@ -17,7 +17,6 @@
 package com.davils.kheck.katalog.retention
 
 import com.davils.katalog.core.FileSystem
-import com.davils.kheck.api.info
 import com.davils.kheck.core.Logging
 import com.davils.kheck.katalog.FileSinkBuilder
 import com.davils.kheck.katalog.LogCompression
@@ -26,6 +25,7 @@ import com.davils.kheck.katalog.fixture.fileLogging
 import com.davils.kheck.katalog.fixture.files
 import com.davils.kheck.katalog.fixture.namesIn
 import com.davils.kore.core.size.DataSize
+import com.davils.kore.kheck.info
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.collections.shouldContainExactly
 import kotlinx.coroutines.test.TestScope

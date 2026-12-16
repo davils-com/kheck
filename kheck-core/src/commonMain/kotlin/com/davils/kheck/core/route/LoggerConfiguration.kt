@@ -16,11 +16,11 @@
 
 package com.davils.kheck.core.route
 
-import com.davils.kheck.api.LogLevel
-import com.davils.kheck.api.internal.orderedCopy
 import com.davils.kore.core.annotation.DavilsInternal
+import com.davils.kore.core.collection.orderedCopy
 import com.davils.kore.core.validation.Validatable
 import com.davils.kore.core.validation.ValidationScope
+import com.davils.kore.kheck.LogLevel
 
 /**
  * The configuration of one logger: its threshold, its sinks and whether it locates callers.

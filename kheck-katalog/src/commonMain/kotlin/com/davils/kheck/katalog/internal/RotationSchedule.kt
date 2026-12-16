@@ -32,11 +32,15 @@ internal class RotationSchedule(private val interval: RotationInterval, private 
     fun next(now: Instant): Instant {
         val local = now.toLocalDateTime(zone)
         return when (interval) {
-            RotationInterval.Daily -> local.date.plus(DatePeriod(days = 1)).atStartOfDayIn(zone)
+            RotationInterval.Daily -> {
+                local.date.plus(DatePeriod(days = 1)).atStartOfDayIn(zone)
+            }
 
-            RotationInterval.Hourly -> LocalDateTime(local.date, LocalTime(hour = local.hour, minute = 0))
-                .toInstant(zone) +
-                1.hours
+            RotationInterval.Hourly -> {
+                LocalDateTime(local.date, LocalTime(hour = local.hour, minute = 0))
+                    .toInstant(zone) +
+                    1.hours
+            }
         }
     }
 }

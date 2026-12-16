@@ -16,7 +16,7 @@
 
 package com.davils.kheck.core.internal.platform
 
-import com.davils.kheck.api.record.LogValue
+import com.davils.kore.kheck.record.LogValue
 import kotlinx.coroutines.ThreadContextElement
 import kotlin.coroutines.AbstractCoroutineContextElement
 import kotlin.coroutines.CoroutineContext

@@ -16,7 +16,7 @@
 
 package com.davils.kheck.konfig.internal.serializer
 
-import com.davils.kheck.api.LogLevel
+import com.davils.kore.kheck.LogLevel
 
 internal object LevelSerializer : NamedSerializer<LogLevel>(
     serialName = "com.davils.kheck.konfig.LogLevel",

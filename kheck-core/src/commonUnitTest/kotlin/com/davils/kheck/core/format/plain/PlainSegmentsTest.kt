@@ -16,11 +16,11 @@
 
 package com.davils.kheck.core.format.plain
 
-import com.davils.kheck.api.record.LogValue
 import com.davils.kheck.core.format.fixture.rendered
 import com.davils.kheck.core.record.LogFrame
 import com.davils.kheck.core.style.ColorDepth
 import com.davils.kheck.testing.logRecord
+import com.davils.kore.kheck.record.LogValue
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
 import kotlin.time.Duration.Companion.seconds

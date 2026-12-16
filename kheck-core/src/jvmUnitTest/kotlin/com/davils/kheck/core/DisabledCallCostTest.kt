@@ -16,9 +16,9 @@
 
 package com.davils.kheck.core
 
-import com.davils.kheck.api.debug
 import com.davils.kheck.core.sink.custom.sink
 import com.davils.kheck.testing.CapturingSink
+import com.davils.kore.kheck.debug
 import com.sun.management.ThreadMXBean
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.collections.shouldBeEmpty

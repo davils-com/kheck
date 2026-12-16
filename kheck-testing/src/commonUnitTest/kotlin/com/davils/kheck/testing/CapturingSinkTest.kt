@@ -16,12 +16,12 @@
 
 package com.davils.kheck.testing
 
-import com.davils.kheck.api.LogLevel
 import com.davils.kheck.core.record.LogFrame
 import com.davils.kheck.core.sink.LogLine
 import com.davils.kheck.core.style.ColorDepth
 import com.davils.kheck.core.style.ColorMode
 import com.davils.kheck.core.terminal.ConsoleTarget
+import com.davils.kore.kheck.LogLevel
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.collections.shouldBeEmpty

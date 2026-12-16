@@ -16,11 +16,11 @@
 
 package com.davils.kheck.core
 
-import com.davils.kheck.api.info
 import com.davils.kheck.core.format.plain.plain
 import com.davils.kheck.core.sink.LogOverflow
 import com.davils.kheck.core.sink.custom.sink
 import com.davils.kheck.testing.CapturingSink
+import com.davils.kore.kheck.info
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
 import kotlinx.coroutines.CoroutineDispatcher

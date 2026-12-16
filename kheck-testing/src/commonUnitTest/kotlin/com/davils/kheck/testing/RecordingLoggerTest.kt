@@ -16,11 +16,11 @@
 
 package com.davils.kheck.testing
 
-import com.davils.kheck.api.LogLevel
-import com.davils.kheck.api.LoggerName
-import com.davils.kheck.api.info
-import com.davils.kheck.api.record.LogEvent
-import com.davils.kheck.api.warn
+import com.davils.kore.kheck.LogLevel
+import com.davils.kore.kheck.LoggerName
+import com.davils.kore.kheck.info
+import com.davils.kore.kheck.record.LogEvent
+import com.davils.kore.kheck.warn
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.collections.shouldBeEmpty
 import io.kotest.matchers.shouldBe

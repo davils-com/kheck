@@ -20,7 +20,6 @@ import com.davils.katalog.core.FileSystem
 import com.davils.katalog.core.fileSystem
 import com.davils.katalog.directories.toHostPath
 import com.davils.katalog.local.local
-import com.davils.kheck.api.info
 import com.davils.kheck.core.Logging
 import com.davils.kheck.core.LoggingBuilder
 import com.davils.kheck.core.format.plain.plain
@@ -36,6 +35,7 @@ import com.davils.kheck.katalog.fixture.log
 import com.davils.kheck.testing.CapturingSink
 import com.davils.kheck.testing.RecordingDiagnostics
 import com.davils.kore.core.size.kibibytes
+import com.davils.kore.kheck.info
 import com.davils.kore.testing.TestClock
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.collections.shouldContainExactly

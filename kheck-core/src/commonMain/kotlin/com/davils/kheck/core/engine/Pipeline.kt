@@ -28,7 +28,7 @@ import com.davils.kheck.core.sample.engine.Sampler
 import com.davils.kheck.core.sample.engine.SamplingDecision
 import com.davils.kheck.core.statistics.Suppression
 import com.davils.kore.core.failure.attempted
-import com.davils.kore.core.failure.contained
+import com.davils.kore.core.failure.isolated
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -116,7 +116,7 @@ internal class Pipeline(private val configuration: LoggingConfiguration, private
     }
 
     private fun isAccepted(record: LogRecord): Boolean = configuration.filters.all { filter ->
-        val result = contained { filter.accept(record) }
+        val result = isolated { filter.accept(record) }
         result.onFailure { failure ->
             configuration.diagnostics.report("a filter failed: ${typeOf(failure)}")
         }

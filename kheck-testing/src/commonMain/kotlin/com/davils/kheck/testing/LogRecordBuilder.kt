@@ -16,17 +16,17 @@
 
 package com.davils.kheck.testing
 
-import com.davils.kheck.api.LogLevel
-import com.davils.kheck.api.LoggerName
-import com.davils.kheck.api.record.LogFieldsBuilder
-import com.davils.kheck.api.record.LogMarker
-import com.davils.kheck.api.record.LogValue
 import com.davils.kheck.core.record.LogFrame
 import com.davils.kheck.core.record.LogRecord
 import com.davils.kheck.core.record.LogSource
 import com.davils.kheck.core.record.toLogCause
 import com.davils.kore.core.annotation.DavilsDsl
 import com.davils.kore.core.annotation.DavilsInternal
+import com.davils.kore.kheck.LogLevel
+import com.davils.kore.kheck.LoggerName
+import com.davils.kore.kheck.record.LogFieldsBuilder
+import com.davils.kore.kheck.record.LogMarker
+import com.davils.kore.kheck.record.LogValue
 import kotlin.time.Instant
 
 /**

@@ -13,7 +13,7 @@ public final class com/davils/kheck/core/Closure$TimedOut : com/davils/kheck/cor
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class com/davils/kheck/core/EnrichmentBuilder : com/davils/kheck/api/record/LogFieldsBuilder {
+public final class com/davils/kheck/core/EnrichmentBuilder : com/davils/kore/kheck/record/LogFieldsBuilder {
 	public final fun hostname (Ljava/lang/String;)V
 	public static synthetic fun hostname$default (Lcom/davils/kheck/core/EnrichmentBuilder;Ljava/lang/String;ILjava/lang/Object;)V
 	public final fun processId (Ljava/lang/String;)V
@@ -38,7 +38,7 @@ public final class com/davils/kheck/core/LogLevels {
 	public final fun clear (Ljava/lang/String;)V
 	public final fun getOverrides ()Lkotlinx/coroutines/flow/StateFlow;
 	public final fun reset ()V
-	public final fun set (Ljava/lang/String;Lcom/davils/kheck/api/LogLevel;)V
+	public final fun set (Ljava/lang/String;Lcom/davils/kore/kheck/LogLevel;)V
 }
 
 public final class com/davils/kheck/core/Logging {
@@ -53,8 +53,8 @@ public final class com/davils/kheck/core/Logging {
 	public final fun health ()Lcom/davils/kheck/core/health/LoggingHealth;
 	public final fun healthIndicator ()Lcom/davils/kollect/core/health/HealthIndicator;
 	public final fun isClosed ()Z
-	public final fun logger (Ljava/lang/String;)Lcom/davils/kheck/api/Logger;
-	public final fun logger (Lkotlin/reflect/KClass;)Lcom/davils/kheck/api/Logger;
+	public final fun logger (Ljava/lang/String;)Lcom/davils/kore/kheck/Logger;
+	public final fun logger (Lkotlin/reflect/KClass;)Lcom/davils/kore/kheck/Logger;
 	public final fun reconfigure (Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun statistics ()Lcom/davils/kheck/core/statistics/LoggingStatistics;
 	public fun toString ()Ljava/lang/String;
@@ -70,7 +70,7 @@ public final class com/davils/kheck/core/LoggingBuilder : com/davils/kore/core/d
 	public final fun getDiagnostics ()Lcom/davils/kheck/core/diagnostics/LogDiagnostics;
 	public final fun getEnvironment ()Lcom/davils/knot/environment/Environment;
 	public final fun getHealthRules ()Ljava/util/List;
-	public final fun getLevel ()Lcom/davils/kheck/api/LogLevel;
+	public final fun getLevel ()Lcom/davils/kore/kheck/LogLevel;
 	public final fun getTimeSource ()Lkotlin/time/TimeSource$WithComparableMarks;
 	public final fun intake (Lkotlin/jvm/functions/Function1;)V
 	public final fun logger (Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V
@@ -83,7 +83,7 @@ public final class com/davils/kheck/core/LoggingBuilder : com/davils/kore/core/d
 	public final fun setDiagnostics (Lcom/davils/kheck/core/diagnostics/LogDiagnostics;)V
 	public final fun setEnvironment (Lcom/davils/knot/environment/Environment;)V
 	public final fun setHealthRules (Ljava/util/List;)V
-	public final fun setLevel (Lcom/davils/kheck/api/LogLevel;)V
+	public final fun setLevel (Lcom/davils/kore/kheck/LogLevel;)V
 	public final fun setTimeSource (Lkotlin/time/TimeSource$WithComparableMarks;)V
 }
 
@@ -97,7 +97,7 @@ public final class com/davils/kheck/core/LoggingConfiguration : com/davils/kore/
 	public final fun getFilters ()Ljava/util/List;
 	public final fun getHealthRules ()Ljava/util/List;
 	public final fun getIntake ()Lcom/davils/kheck/core/intake/IntakeConfiguration;
-	public final fun getLevel ()Lcom/davils/kheck/api/LogLevel;
+	public final fun getLevel ()Lcom/davils/kore/kheck/LogLevel;
 	public final fun getListeners ()Ljava/util/List;
 	public final fun getLoggers ()Ljava/util/Map;
 	public final fun getMasking ()Lcom/davils/kheck/core/mask/MaskingConfiguration;
@@ -277,7 +277,7 @@ public abstract interface class com/davils/kheck/core/filter/LogFilter {
 
 public final class com/davils/kheck/core/filter/LogFilters {
 	public static final field INSTANCE Lcom/davils/kheck/core/filter/LogFilters;
-	public final fun atLeast (Lcom/davils/kheck/api/LogLevel;)Lcom/davils/kheck/core/filter/LogFilter;
+	public final fun atLeast (Lcom/davils/kore/kheck/LogLevel;)Lcom/davils/kheck/core/filter/LogFilter;
 	public final fun marked (Ljava/util/Set;)Lcom/davils/kheck/core/filter/LogFilter;
 	public final fun outside (Ljava/lang/String;)Lcom/davils/kheck/core/filter/LogFilter;
 	public final fun unmarked (Ljava/util/Set;)Lcom/davils/kheck/core/filter/LogFilter;
@@ -1048,13 +1048,13 @@ public final class com/davils/kheck/core/record/LogFrame$Companion {
 }
 
 public final class com/davils/kheck/core/record/LogRecord {
-	public fun <init> (JLkotlin/time/Instant;Lcom/davils/kheck/api/LogLevel;Lcom/davils/kheck/core/record/LogSource;Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;Ljava/util/Set;Lcom/davils/kheck/core/record/LogCause;I)V
-	public synthetic fun <init> (JLkotlin/time/Instant;Lcom/davils/kheck/api/LogLevel;Lcom/davils/kheck/core/record/LogSource;Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;Ljava/util/Set;Lcom/davils/kheck/core/record/LogCause;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (JLkotlin/time/Instant;Lcom/davils/kore/kheck/LogLevel;Lcom/davils/kheck/core/record/LogSource;Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;Ljava/util/Set;Lcom/davils/kheck/core/record/LogCause;I)V
+	public synthetic fun <init> (JLkotlin/time/Instant;Lcom/davils/kore/kheck/LogLevel;Lcom/davils/kheck/core/record/LogSource;Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;Ljava/util/Set;Lcom/davils/kheck/core/record/LogCause;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getCause ()Lcom/davils/kheck/core/record/LogCause;
 	public final fun getContext ()Ljava/util/Map;
 	public final fun getFields ()Ljava/util/Map;
-	public final fun getLevel ()Lcom/davils/kheck/api/LogLevel;
+	public final fun getLevel ()Lcom/davils/kore/kheck/LogLevel;
 	public final fun getMarkers ()Ljava/util/Set;
 	public final fun getMessage ()Ljava/lang/String;
 	public final fun getOmitted ()I
@@ -1070,7 +1070,7 @@ public final class com/davils/kheck/core/record/LogSource {
 	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lcom/davils/kheck/core/record/LogFrame;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getCaller ()Lcom/davils/kheck/core/record/LogFrame;
-	public final fun getLogger-1ZE8LlY ()Ljava/lang/String;
+	public final fun getLogger-zmca118 ()Ljava/lang/String;
 	public final fun getThread ()Ljava/lang/String;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
@@ -1078,17 +1078,17 @@ public final class com/davils/kheck/core/record/LogSource {
 
 public final class com/davils/kheck/core/route/LoggerBuilder : com/davils/kore/core/dsl/ValidatingBuilder {
 	public synthetic fun assemble ()Lcom/davils/kore/core/validation/Validatable;
-	public final fun getLevel ()Lcom/davils/kheck/api/LogLevel;
+	public final fun getLevel ()Lcom/davils/kore/kheck/LogLevel;
 	public final fun isAdditive ()Z
 	public final fun isCallerIncluded ()Ljava/lang/Boolean;
 	public final fun setAdditive (Z)V
 	public final fun setCallerIncluded (Ljava/lang/Boolean;)V
-	public final fun setLevel (Lcom/davils/kheck/api/LogLevel;)V
+	public final fun setLevel (Lcom/davils/kore/kheck/LogLevel;)V
 	public final fun sinks ([Ljava/lang/String;)V
 }
 
 public final class com/davils/kheck/core/route/LoggerConfiguration : com/davils/kore/core/validation/Validatable {
-	public final fun getLevel ()Lcom/davils/kheck/api/LogLevel;
+	public final fun getLevel ()Lcom/davils/kore/kheck/LogLevel;
 	public final fun getSinks ()Ljava/util/Set;
 	public final fun isAdditive ()Z
 	public final fun isCallerIncluded ()Ljava/lang/Boolean;
@@ -1147,11 +1147,11 @@ public final class com/davils/kheck/core/sample/SamplingBuilder : com/davils/kor
 	public synthetic fun assemble ()Lcom/davils/kore/core/validation/Validatable;
 	public final fun dedupe-VtjQ1oo (JI)V
 	public static synthetic fun dedupe-VtjQ1oo$default (Lcom/davils/kheck/core/sample/SamplingBuilder;JIILjava/lang/Object;)V
-	public final fun getAlwaysFrom ()Lcom/davils/kheck/api/LogLevel;
+	public final fun getAlwaysFrom ()Lcom/davils/kore/kheck/LogLevel;
 	public final fun getRate ()D
 	public final fun limit-8Mi8wO0 (IJLcom/davils/kheck/core/sample/RateLimitKey;)V
 	public static synthetic fun limit-8Mi8wO0$default (Lcom/davils/kheck/core/sample/SamplingBuilder;IJLcom/davils/kheck/core/sample/RateLimitKey;ILjava/lang/Object;)V
-	public final fun setAlwaysFrom (Lcom/davils/kheck/api/LogLevel;)V
+	public final fun setAlwaysFrom (Lcom/davils/kore/kheck/LogLevel;)V
 	public final fun setRate (D)V
 }
 
@@ -1159,7 +1159,7 @@ public final class com/davils/kheck/core/sample/SamplingBuilder$Companion {
 }
 
 public final class com/davils/kheck/core/sample/SamplingConfiguration : com/davils/kore/core/validation/Validatable {
-	public final fun getAlwaysFrom ()Lcom/davils/kheck/api/LogLevel;
+	public final fun getAlwaysFrom ()Lcom/davils/kore/kheck/LogLevel;
 	public final fun getDeduplication ()Lcom/davils/kheck/core/sample/Deduplication;
 	public final fun getLimit ()Lcom/davils/kheck/core/sample/RateLimit;
 	public final fun getRate ()D
@@ -1217,7 +1217,7 @@ public abstract class com/davils/kheck/core/sink/LogSinkBuilder : com/davils/kor
 	public final fun getCapacity ()I
 	public final fun getFallback ()Ljava/lang/String;
 	public final fun getFormat ()Lcom/davils/kheck/core/format/LogFormat;
-	public final fun getLevel ()Lcom/davils/kheck/api/LogLevel;
+	public final fun getLevel ()Lcom/davils/kore/kheck/LogLevel;
 	public final fun getMarkers ()Ljava/util/Set;
 	public final fun getMaxBatch ()I
 	public final fun getOverflow ()Lcom/davils/kheck/core/sink/LogOverflow;
@@ -1228,7 +1228,7 @@ public abstract class com/davils/kheck/core/sink/LogSinkBuilder : com/davils/kor
 	public final fun setExclusive (Z)V
 	public final fun setFallback (Ljava/lang/String;)V
 	public final fun setFormat (Lcom/davils/kheck/core/format/LogFormat;)V
-	public final fun setLevel (Lcom/davils/kheck/api/LogLevel;)V
+	public final fun setLevel (Lcom/davils/kore/kheck/LogLevel;)V
 	public final fun setMarkers (Ljava/util/Set;)V
 	public final fun setMaxBatch (I)V
 	public final fun setOverflow (Lcom/davils/kheck/core/sink/LogOverflow;)V
@@ -1255,7 +1255,7 @@ public final class com/davils/kheck/core/sink/LogSinkOptions : com/davils/kore/c
 	public final fun getFilters ()Ljava/util/List;
 	public final fun getFormat ()Lcom/davils/kheck/core/format/LogFormat;
 	public final fun getIntegrity ()Lcom/davils/kheck/core/integrity/IntegrityOptions;
-	public final fun getLevel ()Lcom/davils/kheck/api/LogLevel;
+	public final fun getLevel ()Lcom/davils/kore/kheck/LogLevel;
 	public final fun getMarkers ()Ljava/util/Set;
 	public final fun getMaxBatch ()I
 	public final fun getOverflow ()Lcom/davils/kheck/core/sink/LogOverflow;
@@ -1431,7 +1431,7 @@ public final class com/davils/kheck/core/style/SegmentStyle {
 	public final fun getBase ()Lcom/davils/kheck/core/style/TextStyle;
 	public final fun getLevels ()Ljava/util/Map;
 	public fun hashCode ()I
-	public final fun styleFor (Lcom/davils/kheck/api/LogLevel;)Lcom/davils/kheck/core/style/TextStyle;
+	public final fun styleFor (Lcom/davils/kore/kheck/LogLevel;)Lcom/davils/kheck/core/style/TextStyle;
 	public fun toString ()Ljava/lang/String;
 }
 

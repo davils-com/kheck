@@ -16,10 +16,10 @@
 
 package com.davils.kheck.konfig.internal
 
-import com.davils.kheck.api.Limits
 import com.davils.kheck.konfig.SettingsViolationCodes
 import com.davils.kheck.konfig.settings.SinkSettings
 import com.davils.kore.core.validation.ValidationScope
+import com.davils.kore.kheck.Limits
 
 internal fun ValidationScope.checkSink(sink: SinkSettings) {
     each(sink::markers, sink.markers) { marker ->

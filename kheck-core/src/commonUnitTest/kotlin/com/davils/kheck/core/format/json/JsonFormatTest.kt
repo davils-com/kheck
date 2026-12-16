@@ -16,9 +16,6 @@
 
 package com.davils.kheck.core.format.json
 
-import com.davils.kheck.api.LogLevel
-import com.davils.kheck.api.record.LogMarker
-import com.davils.kheck.api.record.LogValue
 import com.davils.kheck.core.LoggingViolationCodes
 import com.davils.kheck.core.format.fixture.READER_FRAME
 import com.davils.kheck.core.format.fixture.rendered
@@ -27,6 +24,9 @@ import com.davils.kheck.core.record.LogFrame
 import com.davils.kheck.core.record.LogRecord
 import com.davils.kheck.core.style.ColorMode
 import com.davils.kheck.testing.logRecord
+import com.davils.kore.kheck.LogLevel
+import com.davils.kore.kheck.record.LogMarker
+import com.davils.kore.kheck.record.LogValue
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldContain

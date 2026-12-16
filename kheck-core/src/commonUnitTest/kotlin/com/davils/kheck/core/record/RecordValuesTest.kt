@@ -16,9 +16,9 @@
 
 package com.davils.kheck.core.record
 
-import com.davils.kheck.api.LogLevel
-import com.davils.kheck.api.LoggerName
 import com.davils.kheck.testing.logRecord
+import com.davils.kore.kheck.LogLevel
+import com.davils.kore.kheck.LoggerName
 import com.davils.kore.testing.HostileFragments
 import com.davils.kore.testing.isSafeToShow
 import io.kotest.core.spec.style.FunSpec
