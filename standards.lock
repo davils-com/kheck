@@ -4,14 +4,14 @@
         {
             "id": "document:ecma-48",
             "reviewedOn": "2026-12-16",
-            "note": "The control functions of the plain layout and its colors from 16 to true color. Reviewed again on 2026-12-16: the page still names the 5th edition of June 1991; only its markup changed.",
+            "note": "The control functions of the plain layout and its colors from 16 to true color. Reviewed again on 2026-12-16 against the PDF of the 5th edition of June 1991, which is watched instead of the page: the page embeds a WordPress nonce, so its bytes changed on their own.",
             "snapshot": {
                 "title": "document:ecma-48",
                 "withdrawn": false,
                 "replacedBy": [],
                 "updatedBy": [],
                 "errata": {},
-                "fingerprint": "sha256:0dc9f0c4f6e333086a7e0b3afa326125986da5741cf55bd5380e3b70dd612ec8"
+                "fingerprint": "sha256:9577ad2514c411584b274ef7a4b3238c80aa93defbb349b18b8c78f78873f450"
             }
         },
         {

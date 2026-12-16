@@ -51,7 +51,7 @@ kreate {
             }
             document("ECMA-48") {
                 note = "Control functions for coded character sets: the SGR sequences of the ANSI console styles."
-                url = "https://ecma-international.org/publications-and-standards/standards/ecma-48/"
+                url = "https://ecma-international.org/wp-content/uploads/ECMA-48_5th_edition_june_1991.pdf"
             }
             github("elastic/ecs") {
                 note = "The Elastic Common Schema: the field names and types of the ECS layout."
