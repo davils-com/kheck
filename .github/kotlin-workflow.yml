@@ -47,10 +47,12 @@ check:
 
 policy:
   # Scheduling, timers and line breaks differ on Windows, and kheck's race and stress tests run real threads, so
-  # develop, main and a tag run there too.
+  # develop, main and a tag run there too. develop also runs on macOS, the only host whose tests reach the macosArm64
+  # target. kotlin-workflow makes it an optional runner there, which runs only the tests of its own platform and holds
+  # nothing up.
   push-develop:
     stages: [check, snapshot]
-    os: [ubuntu-latest, windows-latest]
+    os: [ubuntu-latest, windows-latest, macos-latest]
     overrides:
       check:
         reproducible: { enabled: true }
@@ -62,6 +64,13 @@ policy:
   tag:
     os: [ubuntu-latest, windows-latest]
 
+# The native tests link krypt-primitive, which binds libcrypto of OpenSSL 3 dynamically.
+tools:
+  packages:
+    apt: [libssl-dev]
+    brew: [openssl@3]
+    msys2: [mingw-w64-x86_64-openssl]
+
 security:
   gradle:
     tasks:
@@ -69,7 +78,9 @@ security:
   dependency-submission:
     enabled: false
 
+# A macOS host builds the klibs of every target.
 publish:
+  runs-on: macos-latest
   build-tasks: [assemble]
   tasks:
     - ":kheck-core:publishAllPublicationsToDavilsRepository"
@@ -95,6 +106,15 @@ release:
       - path: com/davils/kheck-core-wasm-js
         artifact: kheck-core-wasm-js
         task: ":kheck-core:publishWasmJsPublicationToDavilsRepository"
+      - path: com/davils/kheck-core-linuxx64
+        artifact: kheck-core-linuxx64
+        task: ":kheck-core:publishLinuxX64PublicationToDavilsRepository"
+      - path: com/davils/kheck-core-macosarm64
+        artifact: kheck-core-macosarm64
+        task: ":kheck-core:publishMacosArm64PublicationToDavilsRepository"
+      - path: com/davils/kheck-core-mingwx64
+        artifact: kheck-core-mingwx64
+        task: ":kheck-core:publishMingwX64PublicationToDavilsRepository"
       - path: com/davils/kheck-core
         artifact: kheck-core
         task: ":kheck-core:publishKotlinMultiplatformPublicationToDavilsRepository"
@@ -110,6 +130,15 @@ release:
       - path: com/davils/kheck-testing-wasm-js
         artifact: kheck-testing-wasm-js
         task: ":kheck-testing:publishWasmJsPublicationToDavilsRepository"
+      - path: com/davils/kheck-testing-linuxx64
+        artifact: kheck-testing-linuxx64
+        task: ":kheck-testing:publishLinuxX64PublicationToDavilsRepository"
+      - path: com/davils/kheck-testing-macosarm64
+        artifact: kheck-testing-macosarm64
+        task: ":kheck-testing:publishMacosArm64PublicationToDavilsRepository"
+      - path: com/davils/kheck-testing-mingwx64
+        artifact: kheck-testing-mingwx64
+        task: ":kheck-testing:publishMingwX64PublicationToDavilsRepository"
       - path: com/davils/kheck-testing
         artifact: kheck-testing
         task: ":kheck-testing:publishKotlinMultiplatformPublicationToDavilsRepository"
@@ -119,6 +148,15 @@ release:
       - path: com/davils/kheck-katalog-wasm-js
         artifact: kheck-katalog-wasm-js
         task: ":kheck-katalog:publishWasmJsPublicationToDavilsRepository"
+      - path: com/davils/kheck-katalog-linuxx64
+        artifact: kheck-katalog-linuxx64
+        task: ":kheck-katalog:publishLinuxX64PublicationToDavilsRepository"
+      - path: com/davils/kheck-katalog-macosarm64
+        artifact: kheck-katalog-macosarm64
+        task: ":kheck-katalog:publishMacosArm64PublicationToDavilsRepository"
+      - path: com/davils/kheck-katalog-mingwx64
+        artifact: kheck-katalog-mingwx64
+        task: ":kheck-katalog:publishMingwX64PublicationToDavilsRepository"
       - path: com/davils/kheck-katalog
         artifact: kheck-katalog
         task: ":kheck-katalog:publishKotlinMultiplatformPublicationToDavilsRepository"
@@ -128,6 +166,15 @@ release:
       - path: com/davils/kheck-konfig-wasm-js
         artifact: kheck-konfig-wasm-js
         task: ":kheck-konfig:publishWasmJsPublicationToDavilsRepository"
+      - path: com/davils/kheck-konfig-linuxx64
+        artifact: kheck-konfig-linuxx64
+        task: ":kheck-konfig:publishLinuxX64PublicationToDavilsRepository"
+      - path: com/davils/kheck-konfig-macosarm64
+        artifact: kheck-konfig-macosarm64
+        task: ":kheck-konfig:publishMacosArm64PublicationToDavilsRepository"
+      - path: com/davils/kheck-konfig-mingwx64
+        artifact: kheck-konfig-mingwx64
+        task: ":kheck-konfig:publishMingwX64PublicationToDavilsRepository"
       - path: com/davils/kheck-konfig
         artifact: kheck-konfig
         task: ":kheck-konfig:publishKotlinMultiplatformPublicationToDavilsRepository"
