@@ -34,10 +34,20 @@ class SerializersTest : FunSpec({
         read(RateLimitKeySerializer, "level") shouldBe RateLimitKey.PerLevel
     }
 
+    test("write every mask so that it reads back") {
+        val masks = listOf(Mask.Full, Mask.Hash, Mask.Remove, Mask.Partial(keepStart = 2, keepEnd = 3), Mask.Fixed("#"))
+
+        masks.forEach { mask ->
+            val written = Json.encodeToString(MaskSerializer, mask)
+            Json.decodeFromString(MaskSerializer, written) shouldBe mask
+        }
+    }
+
     test("refuse text that is no value and name what they expect") {
         val refused = listOf(
             MaskSerializer to "partial:1",
             MaskSerializer to "partial:a:b",
+            MaskSerializer to "partial:1:2:x",
             MaskSerializer to "masked",
             RateLimitKeySerializer to "field:",
             RateLimitKeySerializer to "user",

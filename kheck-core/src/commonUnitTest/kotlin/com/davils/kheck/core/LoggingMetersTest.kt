@@ -17,6 +17,7 @@
 package com.davils.kheck.core
 
 import com.davils.kheck.core.fixture.CAPTURE
+import com.davils.kheck.core.fixture.ForeignEvent
 import com.davils.kheck.core.fixture.SERVICE
 import com.davils.kheck.core.fixture.capture
 import com.davils.kheck.core.fixture.testLogging
@@ -31,17 +32,22 @@ import com.davils.kollect.core.snapshot.GaugePoint
 import com.davils.kollect.core.snapshot.HistogramPoint
 import com.davils.kollect.core.snapshot.MetricsSnapshot
 import com.davils.kollect.core.snapshot.SumPoint
+import com.davils.konfetti.core.TopicKey
 import com.davils.konfetti.core.eventBus
 import com.davils.konfetti.testing.EventRecorder
 import com.davils.kore.kheck.info
 import io.kotest.core.spec.style.FunSpec
+import io.kotest.matchers.longs.shouldBeGreaterThan
 import io.kotest.matchers.nulls.shouldNotBeNull
 import io.kotest.matchers.shouldBe
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.test.runTest
 import com.davils.kollect.core.health.HealthStatus as KollectStatus
 
 private const val SERVICE_LABEL: String = "service"
 private const val BILLING: String = "billing"
+
+private const val REFUSED_CHANGES: Int = 4
 
 class LoggingMetersTest : FunSpec({
     context("meters") {
@@ -119,6 +125,35 @@ class LoggingMetersTest : FunSpec({
                 val envelopes = recorder.awaitCount(1)
                 envelopes.single().payload.toString() shouldBe "SinkFailed(sink=$CAPTURE, cause=IllegalStateException)"
                 logging.statistics().eventsRejected shouldBe 0L
+            }
+        }
+
+        test("count the events the bus rejects because the partition is full") {
+            runTest {
+                val bus = eventBus(backgroundScope)
+                bus.declare(LoggingEvent.TOPIC) { bufferCapacity = 1 }
+                bus[LoggingEvent.TOPIC].consume(name = "stuck", owner = backgroundScope) {
+                    handle { awaitCancellation() }
+                }
+                val logging = testLogging { events(bus) }
+
+                repeat(REFUSED_CHANGES) {
+                    logging.reconfigure { logger(SERVICE) { sinks("missing") } }
+                }
+
+                logging.statistics().eventsRejected shouldBeGreaterThan 0L
+            }
+        }
+
+        test("count an event whose topic the bus declares for another type") {
+            runTest {
+                val bus = eventBus(backgroundScope)
+                bus.declare(TopicKey<ForeignEvent>(LoggingEvent.TOPIC.name.value))
+                val logging = testLogging { events(bus) }
+
+                logging.reconfigure { logger(SERVICE) { sinks("missing") } }
+
+                logging.statistics().eventsRejected shouldBe 1L
             }
         }
 
