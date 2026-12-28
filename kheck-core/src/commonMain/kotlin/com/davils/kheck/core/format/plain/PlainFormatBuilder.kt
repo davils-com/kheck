@@ -21,6 +21,7 @@ import com.davils.kheck.core.style.ColorMode
 import com.davils.kore.core.annotation.DavilsDsl
 import com.davils.kore.core.dsl.ValidatingBuilder
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 
 /**
  * Configures a [PlainFormat] inside [plain].
@@ -55,7 +56,7 @@ public class PlainFormatBuilder internal constructor() : ValidatingBuilder<Plain
      *
      * @since 1.0.0
      */
-    public var zone: TimeZone = TimeZone.currentSystemDefault()
+    public var zone: TimeZone = TimeZoneContext.System.currentTimeZone()
 
     private var layoutBlock: PlainLayoutBuilder.() -> Unit = DEFAULT_LAYOUT
 

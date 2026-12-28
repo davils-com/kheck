@@ -80,7 +80,7 @@ public class RotationConfiguration internal constructor(
      * @since 2.0.0
      */
     override fun toString(): String =
-        "RotationConfiguration(maxSize=${maxSize ?: NONE}, interval=${interval ?: NONE}, zone=$zone, " +
+        "RotationConfiguration(maxSize=${maxSize ?: NONE}, interval=${interval ?: NONE}, zone=${zone.id}, " +
             "isRotatedOnStart=$isRotatedOnStart)"
 
     /**

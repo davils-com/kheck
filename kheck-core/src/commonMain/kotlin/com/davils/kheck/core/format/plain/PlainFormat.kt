@@ -117,7 +117,7 @@ public class PlainFormat internal constructor(builder: PlainFormatBuilder) : Log
      * @return the format as text.
      * @since 1.0.0
      */
-    override fun toString(): String = "PlainFormat(colorMode=$colorMode, zone=$zone, segments=${segments.size})"
+    override fun toString(): String = "PlainFormat(colorMode=$colorMode, zone=${zone.id}, segments=${segments.size})"
 
     private fun ValidationScope.checkSegment(segment: PlainSegment) {
         when (segment) {
