@@ -17,9 +17,10 @@
 package com.davils.kheck.konfig.internal
 
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 
 internal object Zones {
-    fun isKnown(name: String): Boolean = runCatching { TimeZone.of(name) }.isSuccess
+    fun isKnown(name: String): Boolean = runCatching { TimeZoneContext.System.get(name) }.isSuccess
 
-    fun of(name: String?): TimeZone = TimeZone.of(name ?: TimeZone.currentSystemDefault().id)
+    fun of(name: String?): TimeZone = TimeZoneContext.System.get(name ?: TimeZoneContext.System.currentTimeZone().id)
 }

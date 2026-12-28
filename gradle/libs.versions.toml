@@ -9,14 +9,14 @@ konfetti = "2.1.1"
 kollect = "3.0.0"
 kontinuity = "3.0.0"
 knot = "4.0.0"
-katalog = "2.0.0"
-konfig = "2.0.0"
+katalog = "2.0.1"
+konfig = "2.1.0"
 krypt = "2.0.0"
 
 # kotlinx
 coroutines = "1.11.0"
 serialization = "1.13.0"
-datetime = "0.8.0"
+datetime = "0.9.0"
 jetbrains-annotations = "23.0.0"
 
 # logging facades bridged by kheck

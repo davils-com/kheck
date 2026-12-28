@@ -21,6 +21,7 @@ import kotlinx.datetime.DatePeriod
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.LocalTime
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TransitionHandler
 import kotlinx.datetime.atStartOfDayIn
 import kotlinx.datetime.plus
 import kotlinx.datetime.toInstant
@@ -38,7 +39,7 @@ internal class RotationSchedule(private val interval: RotationInterval, private 
 
             RotationInterval.Hourly -> {
                 LocalDateTime(local.date, LocalTime(hour = local.hour, minute = 0))
-                    .toInstant(zone) +
+                    .toInstant(zone, TransitionHandler.USE_OFFSET_BEFORE) +
                     1.hours
             }
         }
