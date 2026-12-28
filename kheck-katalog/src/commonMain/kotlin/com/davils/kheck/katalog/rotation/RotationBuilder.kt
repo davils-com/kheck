@@ -21,6 +21,7 @@ import com.davils.kore.core.dsl.ValidatingBuilder
 import com.davils.kore.core.size.DataSize
 import com.davils.kore.core.size.mebibytes
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 
 /**
  * Configures when a file sink rotates its log inside `rotation { }`.
@@ -61,7 +62,7 @@ public class RotationBuilder internal constructor() : ValidatingBuilder<Rotation
      *
      * @since 2.0.0
      */
-    public var zone: TimeZone = TimeZone.currentSystemDefault()
+    public var zone: TimeZone = TimeZoneContext.System.currentTimeZone()
 
     /**
      * Whether a log that is not empty is archived when the sink opens, so every start of the application begins a

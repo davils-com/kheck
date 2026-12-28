@@ -19,7 +19,7 @@ package com.davils.kheck.core.format.text
 import com.davils.kheck.core.format.TimestampFormat
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
-import kotlinx.datetime.offsetAt
+import kotlinx.datetime.offsetIn
 import kotlinx.datetime.toLocalDateTime
 import kotlin.math.absoluteValue
 import kotlin.time.Instant
@@ -37,7 +37,7 @@ internal class TimestampWriter(private val zone: TimeZone) {
 
     private fun iso(instant: Instant, out: StringBuilder) {
         dateTime(instant.toLocalDateTime(zone), separator = 'T', out = out)
-        val seconds = zone.offsetAt(instant).totalSeconds
+        val seconds = instant.offsetIn(zone).totalSeconds
         if (seconds == 0) {
             out.append('Z')
             return

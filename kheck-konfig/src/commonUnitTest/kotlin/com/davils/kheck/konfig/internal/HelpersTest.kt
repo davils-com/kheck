@@ -21,6 +21,7 @@ import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.collections.shouldContainExactlyInAnyOrder
 import io.kotest.matchers.shouldBe
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 
 class HelpersTest : FunSpec({
     test("finds masking rules by name and by group and skips unknown names") {
@@ -34,7 +35,7 @@ class HelpersTest : FunSpec({
     test("knows time zones and falls back to that of the system") {
         Zones.isKnown("UTC") shouldBe true
         Zones.isKnown("Mars/Base") shouldBe false
-        Zones.of(null) shouldBe TimeZone.currentSystemDefault()
+        Zones.of(null) shouldBe TimeZoneContext.System.currentTimeZone()
         Zones.of("UTC") shouldBe TimeZone.UTC
     }
 })
