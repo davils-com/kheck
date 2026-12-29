@@ -50,12 +50,45 @@ dependencyResolutionManagement {
 ```kotlin
 // build.gradle.kts
 dependencies {
-    implementation(platform("com.davils:kheck-bom:3.0.0"))
+    implementation(platform("com.davils:kheck-bom:3.0.1"))
     implementation("com.davils:kheck-core")
     runtimeOnly("com.davils:kheck-slf4j")
     testImplementation("com.davils:kheck-testing")
 }
 ```
+
+The BOM pins every module to one version. A Maven build imports it, which manages the JVM artifact of every module:
+
+```xml
+<!-- pom.xml -->
+<repositories>
+    <repository>
+        <id>davils</id>
+        <url>https://repo.davils.com/releases</url>
+    </repository>
+</repositories>
+
+<dependencyManagement>
+    <dependencies>
+        <dependency>
+            <groupId>com.davils</groupId>
+            <artifactId>kheck-bom</artifactId>
+            <version>3.0.1</version>
+            <type>pom</type>
+            <scope>import</scope>
+        </dependency>
+    </dependencies>
+</dependencyManagement>
+
+<dependencies>
+    <dependency>
+        <groupId>com.davils</groupId>
+        <artifactId>kheck-core-jvm</artifactId>
+    </dependency>
+</dependencies>
+```
+
+`kheck-slf4j` and `kheck-jul` exist for the JVM alone and keep their name without `-jvm`.
 
 A library that only logs depends on `com.davils:kore-kheck` of Kore alone and takes a `Logger` from its caller; the
 `Logger` of `kheck-core` implements it.

@@ -5,6 +5,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 3.0.1 - 2026-12-29
+
+### Changed
+
+- **kheck builds on Kore 3.5.0, konfetti 2.1.2, kollect 3.1.0, kontinuity 3.1.0, Knot 4.0.1, katalog 2.0.2, konfig
+  2.2.0, krypt 2.1.1, kotlinx-datetime 0.9.1, Kreate 5.12.2 and the pipeline of kotlin-workflow 2.2.0.**
+- A build of main and a release no longer wait for a macOS runner, and every target is published from Linux. develop
+  still tests on macOS when a runner is free.
+- The build no longer reviews the three ISO standards kheck names. ISO closed the public catalog the audit of the
+  standards reads, so it could not finish. How kheck checks account and card numbers and writes timestamps is unchanged.
+
+### Fixed
+
+- **`kheck-bom` manages the `-jvm` artifact of every multiplatform module**, such as `com.davils:kheck-core-jvm`, so a
+  Maven build that imports it needs no version of its own for them.
+- The tests of WebAssembly name what fails. Kotest did not wait for the promise of `runTest` there, so every common test
+  counted as passed, and a failed assertion only showed up as an unhandled rejection without the name of its test
+  ([#1](https://github.com/davils-com/kheck/issues/1)).
+
 ## 3.0.0 - 2026-12-16
 
 kheck implements the logging API of Kore and runs on Kotlin/Native: `kheck-api` is gone in favour of `kore-kheck`

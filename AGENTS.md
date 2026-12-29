@@ -17,9 +17,9 @@ built to the standard it is used for, with security first.
 | `kheck-katalog` | `com.davils:kheck-katalog` | The file sink on a file system of katalog: rotation, retention, gzip, the lock, crash recovery and integrity chains across files |
 | `kheck-konfig` | `com.davils:kheck-konfig` | The logging with its sinks from the configuration `logging` of konfig, followed when it changes |
 | `kheck-testing` | `com.davils:kheck-testing` | Test support; never on a production class path |
-| `kheck-bom` | `com.davils:kheck-bom` | The bill of materials |
+| `kheck-bom` | `com.davils:kheck-bom` | The bill of materials of every published module and of the `-jvm` artifact of the multiplatform ones for Maven; `kheckBomCheck` compares the POM with the modules |
 | `kheck-benchmark` | - | JMH benchmarks of the hot paths; never published |
-| `build-logic` | - | One convention plugin per Kreate concern; they hold nothing but `plugins { }` and `kreate { }` |
+| `build-logic` | - | One convention plugin per Kreate concern; they hold nothing but `plugins { }` and `kreate { }`, except `kheck.bom` with the task `BomCheck` |
 
 The root package of a module is `com.davils.kheck.<module without kheck- and without hyphens>`, such as
 `com.davils.kheck.core`, and its Java module, named as `Automatic-Module-Name`, has the same name. The code is ported
@@ -126,9 +126,12 @@ The rules of Kore apply unchanged; the most important ones:
   `fixture` folder holds at least two files.
 - The native tests run on a host of their operating system only; the build compiles the tests of the other native
   targets, so they fail to compile on every machine.
-- Virtual time through `runTest` and the `TestClock` of `kore-testing`. Tests of the real disk run in real time in
-  `src/jvmUnitTest/kotlin`, because katalog bounds every operation with a timeout that virtual time would trip; on
-  Wasm, work the runtime does asynchronously, such as `CompressionStream`, runs outside every operation of katalog.
+- Virtual time through the test scope of Kotest (`coroutineTestScope = true`), its `testScheduler` and
+  `backgroundScope`, and the `TestClock` of `kore-testing`. `runTest` never stands in a test: on WebAssembly it returns
+  a promise that Kotest does not wait for, so the test counts as passed whatever it asserts. Tests of the real disk run
+  in real time in `src/jvmUnitTest/kotlin`, because katalog bounds every operation with a timeout that virtual time
+  would trip; on Wasm, work the runtime does asynchronously, such as `CompressionStream`, runs outside every operation
+  of katalog.
 
 ## Build
 
