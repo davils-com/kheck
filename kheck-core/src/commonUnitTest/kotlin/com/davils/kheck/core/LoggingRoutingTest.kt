@@ -31,7 +31,6 @@ import com.davils.kore.kheck.warn
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.collections.shouldHaveSize
 import io.kotest.matchers.shouldBe
-import kotlinx.coroutines.test.runTest
 
 private const val AUDIT_SINK: String = "audit"
 
@@ -40,148 +39,136 @@ private const val LOGIN: String = "login"
 private const val AUDIT_LOGGER: String = "audit.Login"
 
 class LoggingRoutingTest : FunSpec({
+    coroutineTestScope = true
+
     context("sinks") {
         test("routes every logger to every sink that is not exclusive") {
-            runTest {
-                val first = CapturingSink()
-                val second = CapturingSink()
-                val logging = testLogging {
-                    capture(first, name = "first")
-                    capture(second, name = "second")
-                }
-
-                logging.logger(SERVICE).info { "both" }
-                logging.flush()
-
-                first.messages shouldBe listOf("both")
-                second.messages shouldBe listOf("both")
+            val first = CapturingSink()
+            val second = CapturingSink()
+            val logging = testLogging {
+                capture(first, name = "first")
+                capture(second, name = "second")
             }
+
+            logging.logger(SERVICE).info { "both" }
+            logging.flush()
+
+            first.messages shouldBe listOf("both")
+            second.messages shouldBe listOf("both")
         }
 
         test("routes to an exclusive sink only from the loggers that name it") {
-            runTest {
-                val main = CapturingSink()
-                val audit = CapturingSink()
-                val logging = testLogging {
-                    capture(main)
-                    capture(audit, name = AUDIT_SINK) { isExclusive = true }
-                    logger(AUDIT_SINK) { sinks(AUDIT_SINK) }
-                }
-
-                logging.logger(AUDIT_LOGGER).info { LOGIN }
-                logging.logger(SERVICE).info { "service" }
-                logging.flush()
-
-                audit.messages shouldBe listOf(LOGIN)
-                main.messages shouldBe listOf(LOGIN, "service")
+            val main = CapturingSink()
+            val audit = CapturingSink()
+            val logging = testLogging {
+                capture(main)
+                capture(audit, name = AUDIT_SINK) { isExclusive = true }
+                logger(AUDIT_SINK) { sinks(AUDIT_SINK) }
             }
+
+            logging.logger(AUDIT_LOGGER).info { LOGIN }
+            logging.logger(SERVICE).info { "service" }
+            logging.flush()
+
+            audit.messages shouldBe listOf(LOGIN)
+            main.messages shouldBe listOf(LOGIN, "service")
         }
 
         test("stops at a logger that is not additive") {
-            runTest {
-                val main = CapturingSink()
-                val audit = CapturingSink()
-                val logging = testLogging {
-                    capture(main)
-                    capture(audit, name = AUDIT_SINK) { isExclusive = true }
-                    logger(AUDIT_SINK) {
-                        isAdditive = false
-                        sinks(AUDIT_SINK)
-                    }
+            val main = CapturingSink()
+            val audit = CapturingSink()
+            val logging = testLogging {
+                capture(main)
+                capture(audit, name = AUDIT_SINK) { isExclusive = true }
+                logger(AUDIT_SINK) {
+                    isAdditive = false
+                    sinks(AUDIT_SINK)
                 }
-
-                logging.logger(AUDIT_LOGGER).info { LOGIN }
-                logging.flush()
-
-                audit.messages shouldBe listOf(LOGIN)
-                main.messages shouldBe emptyList()
             }
+
+            logging.logger(AUDIT_LOGGER).info { LOGIN }
+            logging.flush()
+
+            audit.messages shouldBe listOf(LOGIN)
+            main.messages shouldBe emptyList()
         }
     }
 
     context("sink filters") {
         test("applies the level, the markers and the filters of a sink") {
-            runTest {
-                val sink = CapturingSink()
-                val logging = testLogging {
-                    capture(sink) {
-                        level = LogLevel.Warn
-                        markers = setOf(LogMarker.AUDIT)
-                        filter(LogFilters.outside("com.example.noisy"))
-                    }
+            val sink = CapturingSink()
+            val logging = testLogging {
+                capture(sink) {
+                    level = LogLevel.Warn
+                    markers = setOf(LogMarker.AUDIT)
+                    filter(LogFilters.outside("com.example.noisy"))
                 }
-                val logger = logging.logger(SERVICE)
-
-                logger.warn { "unmarked" }
-                logger.info {
-                    marker(LogMarker.AUDIT)
-                    "too low"
-                }
-                logger.warn {
-                    marker(LogMarker.AUDIT)
-                    "kept"
-                }
-                logging.logger("com.example.noisy.Poller").warn {
-                    marker(LogMarker.AUDIT)
-                    "filtered"
-                }
-                logging.flush()
-
-                sink.messages shouldBe listOf("kept")
             }
+            val logger = logging.logger(SERVICE)
+
+            logger.warn { "unmarked" }
+            logger.info {
+                marker(LogMarker.AUDIT)
+                "too low"
+            }
+            logger.warn {
+                marker(LogMarker.AUDIT)
+                "kept"
+            }
+            logging.logger("com.example.noisy.Poller").warn {
+                marker(LogMarker.AUDIT)
+                "filtered"
+            }
+            logging.flush()
+
+            sink.messages shouldBe listOf("kept")
         }
 
         test("lets a record pass a sink filter that fails") {
-            runTest {
-                val sink = CapturingSink()
-                val logging = testLogging { capture(sink) { filter { error("broken filter") } } }
+            val sink = CapturingSink()
+            val logging = testLogging { capture(sink) { filter { error("broken filter") } } }
 
-                logging.logger(SERVICE).info { PASSED }
-                logging.flush()
+            logging.logger(SERVICE).info { PASSED }
+            logging.flush()
 
-                sink.messages shouldBe listOf(PASSED)
-                logging.recorded.messages shouldHaveSize 1
-            }
+            sink.messages shouldBe listOf(PASSED)
+            logging.recorded.messages shouldHaveSize 1
         }
     }
 
     context("global filters") {
         test("drops records a global filter refuses") {
-            runTest {
-                val sink = CapturingSink()
-                val logging = testLogging {
-                    capture(sink)
-                    filter(LogFilters.unmarked(setOf(LogMarker.SECURITY)))
-                    filter(LogFilters.atLeast(LogLevel.Info))
-                }
-                val logger = logging.logger(SERVICE)
-
-                logger.info {
-                    marker(LogMarker.SECURITY)
-                    "secret"
-                }
-                logger.info { "open" }
-                logging.flush()
-
-                sink.messages shouldBe listOf("open")
+            val sink = CapturingSink()
+            val logging = testLogging {
+                capture(sink)
+                filter(LogFilters.unmarked(setOf(LogMarker.SECURITY)))
+                filter(LogFilters.atLeast(LogLevel.Info))
             }
+            val logger = logging.logger(SERVICE)
+
+            logger.info {
+                marker(LogMarker.SECURITY)
+                "secret"
+            }
+            logger.info { "open" }
+            logging.flush()
+
+            sink.messages shouldBe listOf("open")
         }
 
         test("lets a record pass a global filter that fails") {
-            runTest {
-                val sink = CapturingSink()
-                val failing = LogFilter { error("broken filter") }
-                val logging = testLogging {
-                    capture(sink)
-                    filter(failing)
-                }
-
-                logging.logger(SERVICE).info { PASSED }
-                logging.flush()
-
-                sink.messages shouldBe listOf(PASSED)
-                logging.recorded.messages shouldHaveSize 1
+            val sink = CapturingSink()
+            val failing = LogFilter { error("broken filter") }
+            val logging = testLogging {
+                capture(sink)
+                filter(failing)
             }
+
+            logging.logger(SERVICE).info { PASSED }
+            logging.flush()
+
+            sink.messages shouldBe listOf(PASSED)
+            logging.recorded.messages shouldHaveSize 1
         }
 
         test("selects records by markers and loggers") {

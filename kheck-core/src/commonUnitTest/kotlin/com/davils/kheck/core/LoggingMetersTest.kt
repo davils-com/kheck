@@ -37,11 +37,11 @@ import com.davils.konfetti.core.eventBus
 import com.davils.konfetti.testing.EventRecorder
 import com.davils.kore.kheck.info
 import io.kotest.core.spec.style.FunSpec
+import io.kotest.engine.coroutines.backgroundScope
 import io.kotest.matchers.longs.shouldBeGreaterThan
 import io.kotest.matchers.nulls.shouldNotBeNull
 import io.kotest.matchers.shouldBe
 import kotlinx.coroutines.awaitCancellation
-import kotlinx.coroutines.test.runTest
 import com.davils.kollect.core.health.HealthStatus as KollectStatus
 
 private const val SERVICE_LABEL: String = "service"
@@ -50,149 +50,137 @@ private const val BILLING: String = "billing"
 private const val REFUSED_CHANGES: Int = 4
 
 class LoggingMetersTest : FunSpec({
+    coroutineTestScope = true
+
     context("meters") {
         test("declare the statistics with the labels of the application and time every write") {
-            runTest {
-                val logging = testLogging { capture(CapturingSink()) }
-                val registry = meterRegistry()
-                val labels = mapOf(SERVICE_LABEL to BILLING)
+            val logging = testLogging { capture(CapturingSink()) }
+            val registry = meterRegistry()
+            val labels = mapOf(SERVICE_LABEL to BILLING)
 
-                val snapshot = logging.bindTo(registry, labels).use { meters ->
-                    logging.logger(SERVICE).info { "first" }
-                    logging.flush()
-                    meters.toString() shouldBe "LoggingMeters"
-                    registry.snapshot()
-                }
-
-                snapshot.values(LoggingMetricNames.SINK_WRITTEN) shouldBe listOf(1.0)
-                snapshot.values(LoggingMetricNames.SINK_BATCHES) shouldBe listOf(1.0)
-                snapshot.values(LoggingMetricNames.SINKS_FAILING) shouldBe listOf(0.0)
-                snapshot.values(LoggingMetricNames.CIRCUITS_OPEN) shouldBe listOf(0.0)
-                snapshot.values(LoggingMetricNames.EVENTS_REJECTED) shouldBe listOf(0.0)
-                snapshot.values(LoggingMetricNames.SINK_REJECTED) shouldBe listOf(0.0)
-                snapshot.values(LoggingMetricNames.SINK_MAX_WRITE_TIME).size shouldBe 1
-                val write = snapshot.family(MetricName.of(LoggingMetricNames.SINK_WRITE)).shouldNotBeNull()
-                val point = write.points.single() as HistogramPoint
-                point.count shouldBe 1L
-                point.labels.values shouldBe listOf(BILLING, CAPTURE)
-                registry.snapshot().family(MetricName.of(LoggingMetricNames.SINK_WRITE)) shouldBe null
-                registry.snapshot().values(LoggingMetricNames.RECORDS) shouldBe emptyList()
+            val snapshot = logging.bindTo(registry, labels).use { meters ->
+                logging.logger(SERVICE).info { "first" }
+                logging.flush()
+                meters.toString() shouldBe "LoggingMeters"
+                registry.snapshot()
             }
+
+            snapshot.values(LoggingMetricNames.SINK_WRITTEN) shouldBe listOf(1.0)
+            snapshot.values(LoggingMetricNames.SINK_BATCHES) shouldBe listOf(1.0)
+            snapshot.values(LoggingMetricNames.SINKS_FAILING) shouldBe listOf(0.0)
+            snapshot.values(LoggingMetricNames.CIRCUITS_OPEN) shouldBe listOf(0.0)
+            snapshot.values(LoggingMetricNames.EVENTS_REJECTED) shouldBe listOf(0.0)
+            snapshot.values(LoggingMetricNames.SINK_REJECTED) shouldBe listOf(0.0)
+            snapshot.values(LoggingMetricNames.SINK_MAX_WRITE_TIME).size shouldBe 1
+            val write = snapshot.family(MetricName.of(LoggingMetricNames.SINK_WRITE)).shouldNotBeNull()
+            val point = write.points.single() as HistogramPoint
+            point.count shouldBe 1L
+            point.labels.values shouldBe listOf(BILLING, CAPTURE)
+            registry.snapshot().family(MetricName.of(LoggingMetricNames.SINK_WRITE)) shouldBe null
+            registry.snapshot().values(LoggingMetricNames.RECORDS) shouldBe emptyList()
         }
     }
 
     context("health indicator") {
         test("passes the codes of the reasons on") {
-            runTest {
-                val up = testLogging { healthRules = emptyList() }
-                val degraded = testLogging { healthRules = listOf(HealthRule { error("broken") }) }
-                val down = testLogging {
-                    healthRules = listOf(
-                        HealthRule {
-                            LoggingHealth(HealthStatus.Down, listOf("gone"), listOf(ReasonCode.StateMatched))
-                        },
-                    )
-                }
-
-                up.healthIndicator().check().status shouldBe KollectStatus.Up
-                degraded.healthIndicator().check().reasons shouldBe listOf(ReasonCode.CheckFailed)
-                down.healthIndicator().check().status shouldBe KollectStatus.Down
-                down.healthIndicator().check().reasons shouldBe listOf(ReasonCode.StateMatched)
-                LoggingHealth(HealthStatus.Degraded, listOf("old")).codes shouldBe listOf(ReasonCode.Reported)
+            val up = testLogging { healthRules = emptyList() }
+            val degraded = testLogging { healthRules = listOf(HealthRule { error("broken") }) }
+            val down = testLogging {
+                healthRules = listOf(
+                    HealthRule {
+                        LoggingHealth(HealthStatus.Down, listOf("gone"), listOf(ReasonCode.StateMatched))
+                    },
+                )
             }
+
+            up.healthIndicator().check().status shouldBe KollectStatus.Up
+            degraded.healthIndicator().check().reasons shouldBe listOf(ReasonCode.CheckFailed)
+            down.healthIndicator().check().status shouldBe KollectStatus.Down
+            down.healthIndicator().check().reasons shouldBe listOf(ReasonCode.StateMatched)
+            LoggingHealth(HealthStatus.Degraded, listOf("old")).codes shouldBe listOf(ReasonCode.Reported)
         }
     }
 
     context("events") {
         test("publish the events of the logging on the topic of the bus") {
-            runTest {
-                val bus = eventBus(backgroundScope)
-                bus.declare(LoggingEvent.TOPIC)
-                val recorder = EventRecorder<LoggingEvent>()
-                bus[LoggingEvent.TOPIC].consume(name = "test", owner = backgroundScope) {
-                    handle { envelope -> recorder.record(envelope) }
-                }
-                val sink = CapturingSink()
-                val logging = testLogging {
-                    capture(sink)
-                    events(bus)
-                }
-                sink.fail(IllegalStateException("down"))
-
-                logging.logger(SERVICE).info { "lost" }
-                logging.flush()
-
-                val envelopes = recorder.awaitCount(1)
-                envelopes.single().payload.toString() shouldBe "SinkFailed(sink=$CAPTURE, cause=IllegalStateException)"
-                logging.statistics().eventsRejected shouldBe 0L
+            val bus = eventBus(backgroundScope)
+            bus.declare(LoggingEvent.TOPIC)
+            val recorder = EventRecorder<LoggingEvent>()
+            bus[LoggingEvent.TOPIC].consume(name = "test", owner = backgroundScope) {
+                handle { envelope -> recorder.record(envelope) }
             }
+            val sink = CapturingSink()
+            val logging = testLogging {
+                capture(sink)
+                events(bus)
+            }
+            sink.fail(IllegalStateException("down"))
+
+            logging.logger(SERVICE).info { "lost" }
+            logging.flush()
+
+            val envelopes = recorder.awaitCount(1)
+            envelopes.single().payload.toString() shouldBe "SinkFailed(sink=$CAPTURE, cause=IllegalStateException)"
+            logging.statistics().eventsRejected shouldBe 0L
         }
 
         test("count the events the bus rejects because the partition is full") {
-            runTest {
-                val bus = eventBus(backgroundScope)
-                bus.declare(LoggingEvent.TOPIC) { bufferCapacity = 1 }
-                bus[LoggingEvent.TOPIC].consume(name = "stuck", owner = backgroundScope) {
-                    handle { awaitCancellation() }
-                }
-                val logging = testLogging { events(bus) }
-
-                repeat(REFUSED_CHANGES) {
-                    logging.reconfigure { logger(SERVICE) { sinks("missing") } }
-                }
-
-                logging.statistics().eventsRejected shouldBeGreaterThan 0L
+            val bus = eventBus(backgroundScope)
+            bus.declare(LoggingEvent.TOPIC) { bufferCapacity = 1 }
+            bus[LoggingEvent.TOPIC].consume(name = "stuck", owner = backgroundScope) {
+                handle { awaitCancellation() }
             }
+            val logging = testLogging { events(bus) }
+
+            repeat(REFUSED_CHANGES) {
+                logging.reconfigure { logger(SERVICE) { sinks("missing") } }
+            }
+
+            logging.statistics().eventsRejected shouldBeGreaterThan 0L
         }
 
         test("count an event whose topic the bus declares for another type") {
-            runTest {
-                val bus = eventBus(backgroundScope)
-                bus.declare(TopicKey<ForeignEvent>(LoggingEvent.TOPIC.name.value))
-                val logging = testLogging { events(bus) }
+            val bus = eventBus(backgroundScope)
+            bus.declare(TopicKey<ForeignEvent>(LoggingEvent.TOPIC.name.value))
+            val logging = testLogging { events(bus) }
 
-                logging.reconfigure { logger(SERVICE) { sinks("missing") } }
+            logging.reconfigure { logger(SERVICE) { sinks("missing") } }
 
-                logging.statistics().eventsRejected shouldBe 1L
-            }
+            logging.statistics().eventsRejected shouldBe 1L
         }
 
         test("declare the topic and skip events while nobody consumes") {
-            runTest {
-                val bus = eventBus(backgroundScope)
-                val sink = CapturingSink()
-                val logging = testLogging {
-                    capture(sink)
-                    events(bus)
-                }
-                sink.fail(IllegalStateException("down"))
-
-                logging.logger(SERVICE).info { "lost" }
-                logging.flush()
-
-                (LoggingEvent.TOPIC in bus) shouldBe true
-                logging.statistics().eventsRejected shouldBe 0L
+            val bus = eventBus(backgroundScope)
+            val sink = CapturingSink()
+            val logging = testLogging {
+                capture(sink)
+                events(bus)
             }
+            sink.fail(IllegalStateException("down"))
+
+            logging.logger(SERVICE).info { "lost" }
+            logging.flush()
+
+            (LoggingEvent.TOPIC in bus) shouldBe true
+            logging.statistics().eventsRejected shouldBe 0L
         }
     }
 
     context("meters without labels") {
         test("report a failing sink and share the families of a second binding") {
-            runTest {
-                val sink = CapturingSink()
-                val logging = testLogging { capture(sink) }
-                val registry = meterRegistry()
-                sink.fail(IllegalStateException("down"))
-                logging.logger(SERVICE).info { "lost" }
-                logging.flush()
+            val sink = CapturingSink()
+            val logging = testLogging { capture(sink) }
+            val registry = meterRegistry()
+            sink.fail(IllegalStateException("down"))
+            logging.logger(SERVICE).info { "lost" }
+            logging.flush()
 
-                val snapshot = logging.bindTo(registry).use {
-                    logging.bindTo(registry).use { registry.snapshot() }
-                }
-
-                snapshot.values(LoggingMetricNames.SINK_FAILING) shouldBe listOf(1.0)
-                snapshot.values(LoggingMetricNames.SINKS_FAILING) shouldBe listOf(1.0)
+            val snapshot = logging.bindTo(registry).use {
+                logging.bindTo(registry).use { registry.snapshot() }
             }
+
+            snapshot.values(LoggingMetricNames.SINK_FAILING) shouldBe listOf(1.0)
+            snapshot.values(LoggingMetricNames.SINKS_FAILING) shouldBe listOf(1.0)
         }
     }
 })

@@ -46,12 +46,11 @@ import com.davils.kore.core.size.kibibytes
 import com.davils.kore.kheck.info
 import com.davils.krypt.core.algorithm.MacAlgorithm
 import io.kotest.core.spec.style.FunSpec
+import io.kotest.core.test.TestScope
 import io.kotest.matchers.collections.shouldContain
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldContain
 import io.kotest.matchers.types.shouldBeInstanceOf
-import kotlinx.coroutines.test.TestScope
-import kotlinx.coroutines.test.runTest
 import kotlinx.datetime.TimeZone
 import kotlin.time.Duration.Companion.days
 
@@ -63,247 +62,223 @@ private val FIRST_ARCHIVE: Path = log("app/app.2026-11-10.1.log.gz")
 private val CHAIN: Path = log("app/app.log.chain")
 
 class FileIntegrityTest : FunSpec({
+    coroutineTestScope = true
+
     context("chains") {
         test("stores a chain that verifies the log") {
-            runTest {
-                val disk = Disk()
-                val files = files(this, disk)
-                val logging = sealed(files, disk)
+            val disk = Disk()
+            val files = files(this, disk)
+            val logging = sealed(files, disk)
 
-                listOf(ONE, TWO, THREE).forEach { message -> logging.logger(APP).info { message } }
-                logging.close()
+            listOf(ONE, TWO, THREE).forEach { message -> logging.logger(APP).info { message } }
+            logging.close()
 
-                files.verified(ACTIVE).shouldBeIntact(records = 3L, from = 0L)
-                val chain = files.textOf(CHAIN).lines()
-                chain.first() shouldBe ChainLines.anchor(LogSeal.origin(MacAlgorithm.HmacSha256))
-            }
+            files.verified(ACTIVE).shouldBeIntact(records = 3L, from = 0L)
+            val chain = files.textOf(CHAIN).lines()
+            chain.first() shouldBe ChainLines.anchor(LogSeal.origin(MacAlgorithm.HmacSha256))
         }
 
         test("goes on from the last seal after a restart") {
-            runTest {
-                val disk = Disk()
-                val files = files(this, disk)
-                val first = sealed(files, disk)
-                first.logger(APP).info { "before" }
-                first.close()
+            val disk = Disk()
+            val files = files(this, disk)
+            val first = sealed(files, disk)
+            first.logger(APP).info { "before" }
+            first.close()
 
-                val second = sealed(files, disk)
-                second.logger(APP).info { "after" }
-                second.close()
+            val second = sealed(files, disk)
+            second.logger(APP).info { "after" }
+            second.close()
 
-                files.verified(ACTIVE).shouldBeIntact(records = 2L, from = 0L)
-            }
+            files.verified(ACTIVE).shouldBeIntact(records = 2L, from = 0L)
         }
 
         test("carries the chain across a rotation into the next log") {
-            runTest {
-                val disk = Disk()
-                val files = files(this, disk)
-                val logging = sealed(files, disk)
+            val disk = Disk()
+            val files = files(this, disk)
+            val logging = sealed(files, disk)
 
-                logging.logger(APP).info { "monday" }
-                logging.flush()
-                disk.clock.advanceBy(1.days)
-                logging.logger(APP).info { "tuesday" }
-                logging.close()
+            logging.logger(APP).info { "monday" }
+            logging.flush()
+            disk.clock.advanceBy(1.days)
+            logging.logger(APP).info { "tuesday" }
+            logging.close()
 
-                files.verified(FIRST_ARCHIVE).shouldBeIntact(records = 1L, from = 0L)
-                files.verified(ACTIVE).shouldBeIntact(records = 1L, from = 1L)
-                files.namesIn() shouldContain "app.2026-11-10.1.log.chain"
-            }
+            files.verified(FIRST_ARCHIVE).shouldBeIntact(records = 1L, from = 0L)
+            files.verified(ACTIVE).shouldBeIntact(records = 1L, from = 1L)
+            files.namesIn() shouldContain "app.2026-11-10.1.log.chain"
         }
 
         test("anchors a new log at the newest archived chain") {
-            runTest {
-                val disk = Disk()
-                val files = files(this, disk)
-                val first = sealed(files, disk)
-                first.logger(APP).info { "archived" }
-                first.flush()
-                disk.clock.advanceBy(1.days)
-                first.logger(APP).info { "active" }
-                first.close()
-                files.delete(ACTIVE).getOrThrow()
-                files.delete(CHAIN).getOrThrow()
+            val disk = Disk()
+            val files = files(this, disk)
+            val first = sealed(files, disk)
+            first.logger(APP).info { "archived" }
+            first.flush()
+            disk.clock.advanceBy(1.days)
+            first.logger(APP).info { "active" }
+            first.close()
+            files.delete(ACTIVE).getOrThrow()
+            files.delete(CHAIN).getOrThrow()
 
-                val second = sealed(files, disk)
-                second.logger(APP).info { "fresh" }
-                second.close()
+            val second = sealed(files, disk)
+            second.logger(APP).info { "fresh" }
+            second.close()
 
-                files.verified(ACTIVE).shouldBeIntact(records = 1L, from = 1L)
-            }
+            files.verified(ACTIVE).shouldBeIntact(records = 1L, from = 1L)
         }
 
         test("starts at the anchor of the application in an empty directory") {
-            runTest {
-                val disk = Disk()
-                val files = files(this, disk)
-                val anchor = firstSealOf(this, files, disk)
-                val logging = sealed(files, disk, path = log("other/app.log")) {
-                    integrity {
-                        key = chainKey()
-                        anchor { anchor }
-                    }
+            val disk = Disk()
+            val files = files(this, disk)
+            val anchor = firstSealOf(this, files, disk)
+            val logging = sealed(files, disk, path = log("other/app.log")) {
+                integrity {
+                    key = chainKey()
+                    anchor { anchor }
                 }
-
-                logging.logger(APP).info { "next" }
-                logging.close()
-
-                files.verified(log("other/app.log")).shouldBeIntact(records = 1L, from = anchor.sequence)
             }
+
+            logging.logger(APP).info { "next" }
+            logging.close()
+
+            files.verified(log("other/app.log")).shouldBeIntact(records = 1L, from = anchor.sequence)
         }
     }
 
     context("tampering") {
         test("shows a changed line") {
-            runTest {
-                val disk = Disk()
-                val files = files(this, disk)
-                val logging = sealed(files, disk)
-                listOf(ONE, TWO).forEach { message -> logging.logger(APP).info { message } }
-                logging.close()
+            val disk = Disk()
+            val files = files(this, disk)
+            val logging = sealed(files, disk)
+            listOf(ONE, TWO).forEach { message -> logging.logger(APP).info { message } }
+            logging.close()
 
-                files.writeText(path = ACTIVE, text = linesOf(ONE, "twO"), mode = WriteMode.Replace).getOrThrow()
+            files.writeText(path = ACTIVE, text = linesOf(ONE, "twO"), mode = WriteMode.Replace).getOrThrow()
 
-                files.verified(ACTIVE) shouldBe LogVerification.Verified(IntegrityReport.Tampered(2L))
-            }
+            files.verified(ACTIVE) shouldBe LogVerification.Verified(IntegrityReport.Tampered(2L))
         }
 
         test("sets a log aside whose chain does not match it") {
-            runTest {
-                val disk = Disk()
-                val files = files(this, disk)
-                val first = sealed(files, disk)
-                first.logger(APP).info { ONE }
-                first.close()
-                files.writeText(path = ACTIVE, text = linesOf(ONE, "forged"), mode = WriteMode.Replace).getOrThrow()
+            val disk = Disk()
+            val files = files(this, disk)
+            val first = sealed(files, disk)
+            first.logger(APP).info { ONE }
+            first.close()
+            files.writeText(path = ACTIVE, text = linesOf(ONE, "forged"), mode = WriteMode.Replace).getOrThrow()
 
-                val second = sealed(files, disk)
-                second.logger(APP).info { TWO }
-                second.close()
+            val second = sealed(files, disk)
+            second.logger(APP).info { TWO }
+            second.close()
 
-                files.verified(FIRST_ARCHIVE) shouldBe LogVerification.Verified(IntegrityReport.Incomplete(1L))
-                files.verified(ACTIVE).shouldBeIntact(records = 1L, from = 1L)
-                second.recorded.messages.joinToString() shouldContain "its chain covers 4 of its 11 bytes"
-            }
+            files.verified(FIRST_ARCHIVE) shouldBe LogVerification.Verified(IntegrityReport.Incomplete(1L))
+            files.verified(ACTIVE).shouldBeIntact(records = 1L, from = 1L)
+            second.recorded.messages.joinToString() shouldContain "its chain covers 4 of its 11 bytes"
         }
 
         test("sets a log aside whose chain is malformed") {
-            runTest {
-                val disk = Disk()
-                val files = files(this, disk)
-                val first = sealed(files, disk)
-                first.logger(APP).info { ONE }
-                first.close()
-                files.writeText(path = CHAIN, text = "garbage\n", mode = WriteMode.Append).getOrThrow()
+            val disk = Disk()
+            val files = files(this, disk)
+            val first = sealed(files, disk)
+            first.logger(APP).info { ONE }
+            first.close()
+            files.writeText(path = CHAIN, text = "garbage\n", mode = WriteMode.Append).getOrThrow()
 
-                val second = sealed(files, disk)
-                second.logger(APP).info { TWO }
-                second.close()
+            val second = sealed(files, disk)
+            second.logger(APP).info { TWO }
+            second.close()
 
-                files.verified(ACTIVE).shouldBeIntact(records = 1L, from = 0L)
-                second.recorded.messages.joinToString() shouldContain "its chain line 3 is malformed"
-            }
+            files.verified(ACTIVE).shouldBeIntact(records = 1L, from = 0L)
+            second.recorded.messages.joinToString() shouldContain "its chain line 3 is malformed"
         }
 
         test("starts a new log when the chain could not follow the log") {
-            runTest {
-                val disk = Disk()
-                val files = files(this, disk)
-                val fallback = CapturingSink()
-                val logging = sealed(files, disk, extra = { sink(CAPTURE, fallback) { isExclusive = true } }) {
-                    this.fallback = CAPTURE
-                }
-                logging.logger(APP).info { ONE }
-                logging.flush()
-
-                disk.faults.failingAppendsOf = ".chain"
-                logging.logger(APP).info { TWO }
-                logging.flush()
-                disk.faults.failingAppendsOf = null
-                logging.logger(APP).info { THREE }
-                logging.close()
-
-                fallback.messages shouldBe listOf(TWO)
-                files.verified(FIRST_ARCHIVE) shouldBe LogVerification.Verified(IntegrityReport.Incomplete(1L))
-                files.verified(ACTIVE).shouldBeIntact(records = 1L, from = 1L)
+            val disk = Disk()
+            val files = files(this, disk)
+            val fallback = CapturingSink()
+            val logging = sealed(files, disk, extra = { sink(CAPTURE, fallback) { isExclusive = true } }) {
+                this.fallback = CAPTURE
             }
+            logging.logger(APP).info { ONE }
+            logging.flush()
+
+            disk.faults.failingAppendsOf = ".chain"
+            logging.logger(APP).info { TWO }
+            logging.flush()
+            disk.faults.failingAppendsOf = null
+            logging.logger(APP).info { THREE }
+            logging.close()
+
+            fallback.messages shouldBe listOf(TWO)
+            files.verified(FIRST_ARCHIVE) shouldBe LogVerification.Verified(IntegrityReport.Incomplete(1L))
+            files.verified(ACTIVE).shouldBeIntact(records = 1L, from = 1L)
         }
 
         test("starts a new log when a flush failed after the chain was written") {
-            runTest {
-                val disk = Disk()
-                val files = files(this, disk)
-                val logging = sealed(files, disk)
-                logging.logger(APP).info { ONE }
-                logging.flush()
+            val disk = Disk()
+            val files = files(this, disk)
+            val logging = sealed(files, disk)
+            logging.logger(APP).info { ONE }
+            logging.flush()
 
-                disk.faults.isFlushFailing = true
-                logging.logger(APP).info { TWO }
-                logging.flush()
-                disk.faults.isFlushFailing = false
-                logging.logger(APP).info { THREE }
-                logging.close()
+            disk.faults.isFlushFailing = true
+            logging.logger(APP).info { TWO }
+            logging.flush()
+            disk.faults.isFlushFailing = false
+            logging.logger(APP).info { THREE }
+            logging.close()
 
-                files.verified(ACTIVE).shouldBeIntact(records = 1L, from = 1L)
-                logging.recorded.messages.joinToString() shouldContain "does not end where the logging goes on"
-            }
+            files.verified(ACTIVE).shouldBeIntact(records = 1L, from = 1L)
+            logging.recorded.messages.joinToString() shouldContain "does not end where the logging goes on"
         }
     }
 
     context("verification") {
         test("reports a missing chain as unreadable") {
-            runTest {
-                val disk = Disk()
-                val files = files(this, disk)
-                disk.memory.put(path = "app/plain.log", text = "one\n")
+            val disk = Disk()
+            val files = files(this, disk)
+            disk.memory.put(path = "app/plain.log", text = "one\n")
 
-                val verification = files.verifyLog(path = log("app/plain.log"), crypto = CRYPTO, key = chainKey())
+            val verification = files.verifyLog(path = log("app/plain.log"), crypto = CRYPTO, key = chainKey())
 
-                verification shouldBe LogVerification.Unreadable(log("app/plain.log.chain"), FileFailure.NotFound)
-            }
+            verification shouldBe LogVerification.Unreadable(log("app/plain.log.chain"), FileFailure.NotFound)
         }
 
         test("leaves a log larger than the limit unchecked") {
-            runTest {
-                val disk = Disk()
-                val files = files(this, disk)
-                val logging = sealed(files, disk)
-                logging.logger(APP).info { "x".repeat(DataSize.KIBIBYTE.toInt()) }
-                logging.close()
+            val disk = Disk()
+            val files = files(this, disk)
+            val logging = sealed(files, disk)
+            logging.logger(APP).info { "x".repeat(DataSize.KIBIBYTE.toInt()) }
+            logging.close()
 
-                val verification = files.verifyLog(
-                    path = ACTIVE,
-                    crypto = CRYPTO,
-                    key = chainKey(),
-                    maxSize = 1.kibibytes,
-                )
+            val verification = files.verifyLog(
+                path = ACTIVE,
+                crypto = CRYPTO,
+                key = chainKey(),
+                maxSize = 1.kibibytes,
+            )
 
-                verification shouldBe LogVerification.Unchecked(ACTIVE, DataSize.KIBIBYTE)
-                verification.toString() shouldBe "Unchecked(logs://app/app.log, maxSize=1024)"
-            }
+            verification shouldBe LogVerification.Unchecked(ACTIVE, DataSize.KIBIBYTE)
+            verification.toString() shouldBe "Unchecked(logs://app/app.log, maxSize=1024)"
         }
 
         test("leaves an archive that inflates beyond the limit unchecked") {
-            runTest {
-                val disk = Disk()
-                val files = files(this, disk)
-                val logging = sealed(files, disk)
-                logging.logger(APP).info { "y".repeat(DataSize.KIBIBYTE.toInt() * 2) }
-                logging.flush()
-                disk.clock.advanceBy(1.days)
-                logging.logger(APP).info { "z" }
-                logging.close()
+            val disk = Disk()
+            val files = files(this, disk)
+            val logging = sealed(files, disk)
+            logging.logger(APP).info { "y".repeat(DataSize.KIBIBYTE.toInt() * 2) }
+            logging.flush()
+            disk.clock.advanceBy(1.days)
+            logging.logger(APP).info { "z" }
+            logging.close()
 
-                val verification = files.verifyLog(
-                    path = FIRST_ARCHIVE,
-                    crypto = CRYPTO,
-                    key = chainKey(),
-                    maxSize = 1.kibibytes,
-                )
+            val verification = files.verifyLog(
+                path = FIRST_ARCHIVE,
+                crypto = CRYPTO,
+                key = chainKey(),
+                maxSize = 1.kibibytes,
+            )
 
-                verification.shouldBeInstanceOf<LogVerification.Unchecked>()
-            }
+            verification.shouldBeInstanceOf<LogVerification.Unchecked>()
         }
     }
 })

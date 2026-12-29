@@ -27,37 +27,36 @@ import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.collections.shouldBeEmpty
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.shouldNotBe
-import kotlinx.coroutines.test.runTest
 
 private const val TEXT: String = "line\n"
 
 class CapturingSinkTest : FunSpec({
+    coroutineTestScope = true
+
     context("the capturing sink") {
         test("keeps lines and calls and fails on demand") {
-            runTest {
-                val sink = CapturingSink(ColorDepth.Ansi256)
-                val line = LogLine(logRecord { message = "m" }, TEXT)
-                sink.open()
-                sink.write(listOf(line))
-                sink.fail(IllegalStateException("down"))
-                shouldThrow<IllegalStateException> { sink.write(listOf(line)) }
-                sink.recover()
-                sink.flush()
-                sink.close()
+            val sink = CapturingSink(ColorDepth.Ansi256)
+            val line = LogLine(logRecord { message = "m" }, TEXT)
+            sink.open()
+            sink.write(listOf(line))
+            sink.fail(IllegalStateException("down"))
+            shouldThrow<IllegalStateException> { sink.write(listOf(line)) }
+            sink.recover()
+            sink.flush()
+            sink.close()
 
-                sink.colorDepth(ColorMode.Auto) shouldBe ColorDepth.Ansi256
-                sink.texts shouldBe listOf(TEXT)
-                sink.messages shouldBe listOf("m")
-                sink.history shouldBe listOf(
-                    SinkCall.Open,
-                    SinkCall.Write(1),
-                    SinkCall.Write(1),
-                    SinkCall.Flush,
-                    SinkCall.Close,
-                )
-                sink.clear()
-                sink.lines.shouldBeEmpty()
-            }
+            sink.colorDepth(ColorMode.Auto) shouldBe ColorDepth.Ansi256
+            sink.texts shouldBe listOf(TEXT)
+            sink.messages shouldBe listOf("m")
+            sink.history shouldBe listOf(
+                SinkCall.Open,
+                SinkCall.Write(1),
+                SinkCall.Write(1),
+                SinkCall.Flush,
+                SinkCall.Close,
+            )
+            sink.clear()
+            sink.lines.shouldBeEmpty()
         }
 
         test("names its calls") {

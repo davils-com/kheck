@@ -31,8 +31,10 @@ import com.davils.kheck.katalog.FileSinkBuilder
 import com.davils.kheck.katalog.file
 import com.davils.kheck.katalog.internal.platform.gunzipped
 import com.davils.kheck.testing.RecordingDiagnostics
+import io.kotest.core.test.TestScope
+import io.kotest.engine.coroutines.backgroundScope
+import io.kotest.engine.coroutines.testScheduler
 import kotlinx.coroutines.test.StandardTestDispatcher
-import kotlinx.coroutines.test.TestScope
 import kotlinx.datetime.TimeZone
 import kotlin.time.Instant
 

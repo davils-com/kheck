@@ -29,7 +29,9 @@ import com.davils.konfig.store.configStore
 import com.davils.konfig.store.storage.ConfigStorage
 import com.davils.konfig.testing.storage.seededMemoryStorage
 import com.davils.kore.testing.TestClock
-import kotlinx.coroutines.test.TestScope
+import io.kotest.core.test.TestScope
+import io.kotest.engine.coroutines.backgroundScope
+import io.kotest.engine.coroutines.testScheduler
 
 const val CHAIN_KEY: String = "chain-key-0123456789"
 const val HASH_KEY: String = "hash-key-0123456789"

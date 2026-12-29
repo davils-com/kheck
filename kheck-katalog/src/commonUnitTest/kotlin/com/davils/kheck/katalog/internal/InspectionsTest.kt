@@ -32,7 +32,6 @@ import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.nulls.shouldBeNull
 import io.kotest.matchers.nulls.shouldNotBeNull
 import io.kotest.matchers.shouldBe
-import kotlinx.coroutines.test.runTest
 import kotlin.time.Duration.Companion.seconds
 
 private val ORIGIN: LogSeal = LogSeal.origin(MacAlgorithm.HmacSha256)
@@ -40,6 +39,8 @@ private val NEXT: LogSeal = LogSeal(sequence = 1L, mac = ORIGIN.mac)
 private const val SIZE: Long = 4L
 
 class InspectionsTest : FunSpec({
+    coroutineTestScope = true
+
     context("problems of a log") {
         test("names every way a chain fails its log") {
             problemOf(stored = StoredChain.Missing, size = 0L, expected = null).shouldBeNull()
@@ -57,30 +58,26 @@ class InspectionsTest : FunSpec({
         }
 
         test("finds a cut line at the end of a log") {
-            runTest {
-                val disk = Disk()
-                val files = files(this, disk)
-                disk.memory.put(path = "app/whole.log", text = "whole\n")
-                disk.memory.put(path = "app/cut.log", text = "cu")
+            val disk = Disk()
+            val files = files(this, disk)
+            disk.memory.put(path = "app/whole.log", text = "whole\n")
+            disk.memory.put(path = "app/cut.log", text = "cu")
 
-                files.cutOf(path = Path.parse("logs://app/whole.log"), size = 6L).shouldBeNull()
-                files.cutOf(path = Path.parse("logs://app/cut.log"), size = 2L) shouldBe "it ends in a cut line"
-                files.cutOf(path = ACTIVE, size = 0L).shouldBeNull()
-            }
+            files.cutOf(path = Path.parse("logs://app/whole.log"), size = 6L).shouldBeNull()
+            files.cutOf(path = Path.parse("logs://app/cut.log"), size = 2L) shouldBe "it ends in a cut line"
+            files.cutOf(path = ACTIVE, size = 0L).shouldBeNull()
         }
     }
 
     context("results") {
         test("reads attributes, a missing file and a failure") {
-            runTest {
-                val disk = Disk()
-                val files = files(this, disk)
-                disk.memory.put(path = "app/app.log", text = "x")
+            val disk = Disk()
+            val files = files(this, disk)
+            disk.memory.put(path = "app/app.log", text = "x")
 
-                files.attributesOrNull(ACTIVE).shouldNotBeNull()
-                files.attributesOrNull(Path.parse("logs://app/none.log")).shouldBeNull()
-                shouldThrow<FileException> { files.attributesOrNull(Path.parse("elsewhere://app.log")) }
-            }
+            files.attributesOrNull(ACTIVE).shouldNotBeNull()
+            files.attributesOrNull(Path.parse("logs://app/none.log")).shouldBeNull()
+            shouldThrow<FileException> { files.attributesOrNull(Path.parse("elsewhere://app.log")) }
         }
 
         test("accepts what exists already and throws other failures") {

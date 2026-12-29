@@ -23,22 +23,21 @@ import com.davils.kheck.core.sink.custom.sink
 import com.davils.kore.kheck.info
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
-import kotlinx.coroutines.test.runTest
 
 class SinkReentranceTest : FunSpec({
+    coroutineTestScope = true
+
     context("reentrance") {
         test("drops records a sink logs while it writes") {
-            runTest {
-                val chatty = ChattySink()
-                val logging = testLogging { sink("chatty", chatty) }
-                chatty.logger = logging.logger(SERVICE)
+            val chatty = ChattySink()
+            val logging = testLogging { sink("chatty", chatty) }
+            chatty.logger = logging.logger(SERVICE)
 
-                logging.logger(SERVICE).info { "outer" }
-                logging.flush()
+            logging.logger(SERVICE).info { "outer" }
+            logging.flush()
 
-                chatty.written shouldBe listOf("outer")
-                logging.statistics().reentrant shouldBe 1L
-            }
+            chatty.written shouldBe listOf("outer")
+            logging.statistics().reentrant shouldBe 1L
         }
     }
 })

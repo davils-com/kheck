@@ -34,12 +34,13 @@ import com.davils.kore.core.validation.report.ValidationException
 import com.davils.kore.core.validation.violation.ViolationCode
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.style.FunSpec
+import io.kotest.core.test.TestScope
+import io.kotest.engine.coroutines.backgroundScope
+import io.kotest.engine.coroutines.testScheduler
 import io.kotest.matchers.collections.shouldContainExactly
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldContain
 import io.kotest.matchers.string.shouldNotContain
-import kotlinx.coroutines.test.TestScope
-import kotlinx.coroutines.test.runTest
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.seconds
@@ -47,160 +48,138 @@ import kotlin.time.Duration.Companion.seconds
 private val BELOW_MIN: DataSize = DataSize(RotationConfiguration.MIN_SIZE.bytes - 1)
 
 class FileSinkConfigurationTest : FunSpec({
+    coroutineTestScope = true
+
     context("the path") {
         test("must name a file") {
-            runTest {
-                val disk = Disk()
-                val files = files(this, disk)
+            val disk = Disk()
+            val files = files(this, disk)
 
-                codesOf(files, disk, path = Path.root(LOGS)) shouldContainExactly listOf(FileSinkViolationCodes.NO_FILE)
-            }
+            codesOf(files, disk, path = Path.root(LOGS)) shouldContainExactly listOf(FileSinkViolationCodes.NO_FILE)
         }
 
         test("must lie in a mounted scheme") {
-            runTest {
-                val disk = Disk()
-                val files = files(this, disk)
+            val disk = Disk()
+            val files = files(this, disk)
 
-                codesOf(files, disk, path = Path.parse("elsewhere://app.log")) shouldContainExactly
-                    listOf(FileSinkViolationCodes.NOT_MOUNTED)
-            }
+            codesOf(files, disk, path = Path.parse("elsewhere://app.log")) shouldContainExactly
+                listOf(FileSinkViolationCodes.NOT_MOUNTED)
         }
 
         test("must lie in a mount that can append, move and lock") {
-            runTest {
-                val disk = Disk()
-                val files = fileSystem(backgroundScope) {
-                    timeSource = testScheduler.timeSource
-                    mount(LOGS) { provider = PlainDisk(disk.memory) }
-                }
-
-                val failure = shouldThrow<ValidationException> { fileLogging(files, disk) }
-
-                failure.report.errors
-                    .single()
-                    .code shouldBe FileSinkViolationCodes.UNSUPPORTED_MOUNT
-                failure.message shouldContain "does not allow appending, moving, locking"
+            val disk = Disk()
+            val files = fileSystem(backgroundScope) {
+                timeSource = testScheduler.timeSource
+                mount(LOGS) { provider = PlainDisk(disk.memory) }
             }
+
+            val failure = shouldThrow<ValidationException> { fileLogging(files, disk) }
+
+            failure.report.errors
+                .single()
+                .code shouldBe FileSinkViolationCodes.UNSUPPORTED_MOUNT
+            failure.message shouldContain "does not allow appending, moving, locking"
         }
 
         test("must lie in a writable mount") {
-            runTest {
-                val disk = Disk()
-                val files = files(this, disk) { isReadOnly = true }
+            val disk = Disk()
+            val files = files(this, disk) { isReadOnly = true }
 
-                val failure = shouldThrow<ValidationException> { fileLogging(files, disk) }
+            val failure = shouldThrow<ValidationException> { fileLogging(files, disk) }
 
-                failure.message shouldContain "does not allow writing"
-            }
+            failure.message shouldContain "does not allow writing"
         }
 
         test("must leave room for a rotation in the files of the mount") {
-            runTest {
-                val disk = Disk()
-                val files = files(this, disk) { limits { maxFileSize = 8L * DataSize.MEBIBYTE } }
+            val disk = Disk()
+            val files = files(this, disk) { limits { maxFileSize = 8L * DataSize.MEBIBYTE } }
 
-                codesOf(files, disk) shouldContainExactly listOf(FileSinkViolationCodes.FILE_SIZE_LIMIT)
-            }
+            codesOf(files, disk) shouldContainExactly listOf(FileSinkViolationCodes.FILE_SIZE_LIMIT)
         }
     }
 
     context("the values") {
         test("refuse a level of gzip out of range") {
-            runTest {
-                val disk = Disk()
-                val files = files(this, disk)
+            val disk = Disk()
+            val files = files(this, disk)
 
-                codesOf(files, disk) { compression = LogCompression.Gzip(level = 0) } shouldContainExactly
-                    listOf(FileSinkViolationCodes.INVALID_COMPRESSION)
-                codesOf(files, disk) { compression = LogCompression.Gzip(level = 10) } shouldContainExactly
-                    listOf(FileSinkViolationCodes.INVALID_COMPRESSION)
-            }
+            codesOf(files, disk) { compression = LogCompression.Gzip(level = 0) } shouldContainExactly
+                listOf(FileSinkViolationCodes.INVALID_COMPRESSION)
+            codesOf(files, disk) { compression = LogCompression.Gzip(level = 10) } shouldContainExactly
+                listOf(FileSinkViolationCodes.INVALID_COMPRESSION)
         }
 
         test("refuse a lock timeout out of range") {
-            runTest {
-                val disk = Disk()
-                val files = files(this, disk)
+            val disk = Disk()
+            val files = files(this, disk)
 
-                codesOf(files, disk) { lockTimeout = Duration.ZERO } shouldContainExactly
-                    listOf(FileSinkViolationCodes.INVALID_TIMEOUT)
-                codesOf(files, disk) { lockTimeout = 2.hours } shouldContainExactly
-                    listOf(FileSinkViolationCodes.INVALID_TIMEOUT)
-            }
+            codesOf(files, disk) { lockTimeout = Duration.ZERO } shouldContainExactly
+                listOf(FileSinkViolationCodes.INVALID_TIMEOUT)
+            codesOf(files, disk) { lockTimeout = 2.hours } shouldContainExactly
+                listOf(FileSinkViolationCodes.INVALID_TIMEOUT)
         }
 
         test("refuse an interval of durability out of range") {
-            runTest {
-                val disk = Disk()
-                val files = files(this, disk)
+            val disk = Disk()
+            val files = files(this, disk)
 
-                codesOf(files, disk) { durability = Durability.Interval(Duration.ZERO) } shouldContainExactly
-                    listOf(FileSinkViolationCodes.INVALID_DURABILITY)
-                codesOf(files, disk) { durability = Durability.Interval(2.hours) } shouldContainExactly
-                    listOf(FileSinkViolationCodes.INVALID_DURABILITY)
-            }
+            codesOf(files, disk) { durability = Durability.Interval(Duration.ZERO) } shouldContainExactly
+                listOf(FileSinkViolationCodes.INVALID_DURABILITY)
+            codesOf(files, disk) { durability = Durability.Interval(2.hours) } shouldContainExactly
+                listOf(FileSinkViolationCodes.INVALID_DURABILITY)
         }
 
         test("refuse sizes out of range") {
-            runTest {
-                val disk = Disk()
-                val files = files(this, disk)
+            val disk = Disk()
+            val files = files(this, disk)
 
-                codesOf(files, disk) { maxWrite = DataSize.ZERO } shouldContainExactly
-                    listOf(FileSinkViolationCodes.INVALID_SIZE)
-                codesOf(files, disk) { maxWrite = 65.mebibytes } shouldContainExactly
-                    listOf(FileSinkViolationCodes.FILE_SIZE_LIMIT, FileSinkViolationCodes.INVALID_SIZE)
-                codesOf(files, disk) { rotation { maxSize = BELOW_MIN } } shouldContainExactly
-                    listOf(FileSinkViolationCodes.INVALID_SIZE)
-            }
+            codesOf(files, disk) { maxWrite = DataSize.ZERO } shouldContainExactly
+                listOf(FileSinkViolationCodes.INVALID_SIZE)
+            codesOf(files, disk) { maxWrite = 65.mebibytes } shouldContainExactly
+                listOf(FileSinkViolationCodes.FILE_SIZE_LIMIT, FileSinkViolationCodes.INVALID_SIZE)
+            codesOf(files, disk) { rotation { maxSize = BELOW_MIN } } shouldContainExactly
+                listOf(FileSinkViolationCodes.INVALID_SIZE)
         }
 
         test("refuse a retention out of range") {
-            runTest {
-                val disk = Disk()
-                val files = files(this, disk)
+            val disk = Disk()
+            val files = files(this, disk)
 
-                codesOf(files, disk) {
-                    retention {
-                        maxFiles = -1
-                        maxAge = Duration.ZERO
-                    }
-                } shouldContainExactly List(size = 2) { FileSinkViolationCodes.INVALID_RETENTION }
-            }
+            codesOf(files, disk) {
+                retention {
+                    maxFiles = -1
+                    maxAge = Duration.ZERO
+                }
+            } shouldContainExactly List(size = 2) { FileSinkViolationCodes.INVALID_RETENTION }
         }
 
         test("warn about a log that never rotates by size") {
-            runTest {
-                val disk = Disk()
-                val files = files(this, disk)
-                val builder = builderOf(files, disk)
-                builder.rotation { maxSize = null }
+            val disk = Disk()
+            val files = files(this, disk)
+            val builder = builderOf(files, disk)
+            builder.rotation { maxSize = null }
 
-                val report = builder.validate()
+            val report = builder.validate()
 
-                report.warnings.map { violation -> violation.code } shouldContainExactly
-                    listOf(FileSinkViolationCodes.UNBOUNDED_FILE)
-            }
+            report.warnings.map { violation -> violation.code } shouldContainExactly
+                listOf(FileSinkViolationCodes.UNBOUNDED_FILE)
         }
     }
 
     context("the text") {
         test("shows the path and the settings and never the key") {
-            runTest {
-                val disk = Disk()
-                val files = files(this, disk)
-                val builder = builderOf(files, disk)
-                builder.integrity { key = chainKey() }
-                builder.lockTimeout = 3.seconds
+            val disk = Disk()
+            val files = files(this, disk)
+            val builder = builderOf(files, disk)
+            builder.integrity { key = chainKey() }
+            builder.lockTimeout = 3.seconds
 
-                val text = builder.build().toString()
+            val text = builder.build().toString()
 
-                text shouldContain "path=logs://app/app.log"
-                text shouldContain "lockTimeout=3s"
-                text shouldContain "durability=EachBatch"
-                text shouldNotContain "file-chain-key"
-            }
+            text shouldContain "path=logs://app/app.log"
+            text shouldContain "lockTimeout=3s"
+            text shouldContain "durability=EachBatch"
+            text shouldNotContain "file-chain-key"
         }
     }
 })

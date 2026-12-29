@@ -20,49 +20,48 @@ import com.davils.kheck.core.fixture.loggingConfiguration
 import com.davils.kore.kheck.LogLevel
 import com.davils.kore.kheck.LoggerName
 import io.kotest.core.spec.style.FunSpec
+import io.kotest.engine.coroutines.backgroundScope
+import io.kotest.engine.coroutines.testScheduler
 import io.kotest.matchers.shouldBe
 import kotlinx.coroutines.test.StandardTestDispatcher
-import kotlinx.coroutines.test.runTest
 
 private const val REMEMBERED: String = "com.example.Remembered"
 private const val FORGOTTEN: String = "com.example.Forgotten"
 
 class LoggingEngineTest : FunSpec({
+    coroutineTestScope = true
+
     context("loggers beyond the limit") {
         test("follow runtime levels although they are not remembered") {
-            runTest {
-                val engine = LoggingEngine(
-                    scope = backgroundScope,
-                    dispatcher = StandardTestDispatcher(testScheduler),
-                    initial = loggingConfiguration { },
-                    maxLoggers = 1,
-                )
-                val remembered = engine.logger(LoggerName(REMEMBERED))
-                val forgotten = engine.logger(LoggerName(FORGOTTEN))
+            val engine = LoggingEngine(
+                scope = backgroundScope,
+                dispatcher = StandardTestDispatcher(testScheduler),
+                initial = loggingConfiguration { },
+                maxLoggers = 1,
+            )
+            val remembered = engine.logger(LoggerName(REMEMBERED))
+            val forgotten = engine.logger(LoggerName(FORGOTTEN))
 
-                engine.levels.set(FORGOTTEN, LogLevel.Trace)
-                engine.levels.set(REMEMBERED, LogLevel.Error)
+            engine.levels.set(FORGOTTEN, LogLevel.Trace)
+            engine.levels.set(REMEMBERED, LogLevel.Error)
 
-                forgotten.isEnabled(LogLevel.Trace) shouldBe true
-                remembered.isEnabled(LogLevel.Warn) shouldBe false
-            }
+            forgotten.isEnabled(LogLevel.Trace) shouldBe true
+            remembered.isEnabled(LogLevel.Warn) shouldBe false
         }
 
         test("follow a reconfiguration although they are not remembered") {
-            runTest {
-                val engine = LoggingEngine(
-                    scope = backgroundScope,
-                    dispatcher = StandardTestDispatcher(testScheduler),
-                    initial = loggingConfiguration { },
-                    maxLoggers = 0,
-                )
-                val forgotten = engine.logger(LoggerName(FORGOTTEN))
-                forgotten.isEnabled(LogLevel.Debug) shouldBe false
+            val engine = LoggingEngine(
+                scope = backgroundScope,
+                dispatcher = StandardTestDispatcher(testScheduler),
+                initial = loggingConfiguration { },
+                maxLoggers = 0,
+            )
+            val forgotten = engine.logger(LoggerName(FORGOTTEN))
+            forgotten.isEnabled(LogLevel.Debug) shouldBe false
 
-                engine.reconfigure(loggingConfiguration { level = LogLevel.Debug })
+            engine.reconfigure(loggingConfiguration { level = LogLevel.Debug })
 
-                forgotten.isEnabled(LogLevel.Debug) shouldBe true
-            }
+            forgotten.isEnabled(LogLevel.Debug) shouldBe true
         }
     }
 })

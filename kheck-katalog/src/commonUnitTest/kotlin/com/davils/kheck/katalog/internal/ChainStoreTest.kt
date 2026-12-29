@@ -27,43 +27,40 @@ import com.davils.kheck.testing.RecordingDiagnostics
 import com.davils.krypt.core.algorithm.MacAlgorithm
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.style.FunSpec
+import io.kotest.core.test.TestScope
 import io.kotest.matchers.nulls.shouldBeNull
 import io.kotest.matchers.shouldBe
-import kotlinx.coroutines.test.TestScope
-import kotlinx.coroutines.test.runTest
 
 private val ORIGIN: LogSeal = LogSeal.origin(MacAlgorithm.HmacSha256)
 
 class ChainStoreTest : FunSpec({
-    test("refuses a seal without an anchor or out of step") {
-        runTest {
-            val disk = Disk()
-            val store = storeOf(this, disk)
+    coroutineTestScope = true
 
-            shouldThrow<IllegalStateException> { store.sealed(seal = ORIGIN, text = "x\n") }
-            store.start(ORIGIN)
-            shouldThrow<IllegalStateException> {
-                store.sealed(
-                    seal = LogSeal(sequence = 2L, mac = ORIGIN.mac),
-                    text = "x\n",
-                )
-            }
+    test("refuses a seal without an anchor or out of step") {
+        val disk = Disk()
+        val store = storeOf(this, disk)
+
+        shouldThrow<IllegalStateException> { store.sealed(seal = ORIGIN, text = "x\n") }
+        store.start(ORIGIN)
+        shouldThrow<IllegalStateException> {
+            store.sealed(
+                seal = LogSeal(sequence = 2L, mac = ORIGIN.mac),
+                text = "x\n",
+            )
         }
     }
 
     test("writes, flushes and closes nothing it was not given") {
-        runTest {
-            val disk = Disk()
-            val store = storeOf(this, disk)
+        val disk = Disk()
+        val store = storeOf(this, disk)
 
-            disk.memory.directory("app")
-            store.appended()
-            store.flush()
-            store.close()
+        disk.memory.directory("app")
+        store.appended()
+        store.flush()
+        store.close()
 
-            disk.memory.exists("app/app.log.chain") shouldBe false
-            store.newestArchived().shouldBeNull()
-        }
+        disk.memory.exists("app/app.log.chain") shouldBe false
+        store.newestArchived().shouldBeNull()
     }
 })
 

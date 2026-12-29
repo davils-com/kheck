@@ -33,128 +33,113 @@ import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.collections.shouldHaveSize
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeInstanceOf
-import kotlinx.coroutines.test.runTest
 import kotlin.coroutines.cancellation.CancellationException
 
 private const val CANCELLED: String = "cancelled"
 
 class LoggingCrashTest : FunSpec({
+    coroutineTestScope = true
+
     context("errors of the virtual machine") {
         test("stop the pipeline when a global filter throws one") {
-            runTest {
-                val crashes = Crashes()
-                val sink = CapturingSink()
-                val logging = crashingLogging(crashes) {
-                    capture(sink)
-                    filter { throw Fatal() }
-                }
-
-                logging.logger(SERVICE).info { "lost" }
-                logging.flush()
-
-                sink.messages shouldBe emptyList()
-                crashes.failures.single().shouldBeInstanceOf<Fatal>()
+            val crashes = Crashes()
+            val sink = CapturingSink()
+            val logging = crashingLogging(crashes) {
+                capture(sink)
+                filter { throw Fatal() }
             }
+
+            logging.logger(SERVICE).info { "lost" }
+            logging.flush()
+
+            sink.messages shouldBe emptyList()
+            crashes.failures.single().shouldBeInstanceOf<Fatal>()
         }
 
         test("stop the pipeline when masking throws one") {
-            runTest {
-                val crashes = Crashes()
-                val logging = crashingLogging(crashes) {
-                    capture(CapturingSink())
-                    mask { rule(MaskingRule(name = "fatal", pattern = Regex("x"), validator = { throw Fatal() })) }
-                }
-
-                logging.logger(SERVICE).info { "x" }
-                logging.flush()
-
-                crashes.failures.single().shouldBeInstanceOf<Fatal>()
+            val crashes = Crashes()
+            val logging = crashingLogging(crashes) {
+                capture(CapturingSink())
+                mask { rule(MaskingRule(name = "fatal", pattern = Regex("x"), validator = { throw Fatal() })) }
             }
+
+            logging.logger(SERVICE).info { "x" }
+            logging.flush()
+
+            crashes.failures.single().shouldBeInstanceOf<Fatal>()
         }
 
         test("stop the pipeline when reading a cause throws one") {
-            runTest {
-                val crashes = Crashes()
-                val logging = crashingLogging(crashes) { capture(CapturingSink()) }
+            val crashes = Crashes()
+            val logging = crashingLogging(crashes) { capture(CapturingSink()) }
 
-                logging.logger(SERVICE).error {
-                    cause(BrokenTrace(Fatal()))
-                    "broken"
-                }
-                logging.flush()
-
-                crashes.failures.single().shouldBeInstanceOf<Fatal>()
+            logging.logger(SERVICE).error {
+                cause(BrokenTrace(Fatal()))
+                "broken"
             }
+            logging.flush()
+
+            crashes.failures.single().shouldBeInstanceOf<Fatal>()
         }
 
         test("end the pipeline quietly when reading a cause cancels") {
-            runTest {
-                val crashes = Crashes()
-                val logging = crashingLogging(crashes) { capture(CapturingSink()) }
+            val crashes = Crashes()
+            val logging = crashingLogging(crashes) { capture(CapturingSink()) }
 
-                logging.logger(SERVICE).error {
-                    cause(BrokenTrace(CancellationException(CANCELLED)))
-                    "cancelled"
-                }
-                logging.flush()
-                logging.close()
-
-                crashes.failures shouldBe emptyList()
+            logging.logger(SERVICE).error {
+                cause(BrokenTrace(CancellationException(CANCELLED)))
+                "cancelled"
             }
+            logging.flush()
+            logging.close()
+
+            crashes.failures shouldBe emptyList()
         }
 
         test("stop a sink when its filter throws one") {
-            runTest {
-                val crashes = Crashes()
-                val logging = crashingLogging(crashes) { capture(CapturingSink()) { filter { throw Fatal() } } }
+            val crashes = Crashes()
+            val logging = crashingLogging(crashes) { capture(CapturingSink()) { filter { throw Fatal() } } }
 
-                logging.logger(SERVICE).info { "lost" }
-                logging.flush()
+            logging.logger(SERVICE).info { "lost" }
+            logging.flush()
 
-                crashes.failures.single().shouldBeInstanceOf<Fatal>()
-            }
+            crashes.failures.single().shouldBeInstanceOf<Fatal>()
         }
 
         test("stop a sink when it throws one while writing") {
-            runTest {
-                val crashes = Crashes()
-                val sink = CapturingSink()
-                val logging = crashingLogging(crashes) { capture(sink) }
-                sink.fail(Fatal())
+            val crashes = Crashes()
+            val sink = CapturingSink()
+            val logging = crashingLogging(crashes) { capture(sink) }
+            sink.fail(Fatal())
 
-                logging.logger(SERVICE).info { "lost" }
-                logging.flush()
+            logging.logger(SERVICE).info { "lost" }
+            logging.flush()
 
-                crashes.failures shouldHaveSize 1
-            }
+            crashes.failures shouldHaveSize 1
         }
 
         test("stop a sink quietly when its write is cancelled") {
-            runTest {
-                val crashes = Crashes()
-                val sink = CapturingSink()
-                val logging = crashingLogging(crashes) { capture(sink) }
-                sink.fail(CancellationException(CANCELLED))
+            val crashes = Crashes()
+            val sink = CapturingSink()
+            val logging = crashingLogging(crashes) { capture(sink) }
+            sink.fail(CancellationException(CANCELLED))
 
-                logging.logger(SERVICE).info { "lost" }
-                logging.flush()
-                logging.close()
+            logging.logger(SERVICE).info { "lost" }
+            logging.flush()
+            logging.close()
 
-                crashes.failures shouldBe emptyList()
-            }
+            crashes.failures shouldBe emptyList()
         }
     }
 
     context("health") {
         test("passes errors of the virtual machine on and degrades on other failures") {
-            runTest {
-                val crashes = Crashes()
-                val fatal = crashingLogging(crashes) { healthRules = listOf(HealthRule { throw Fatal() }) }
-                val failing = crashingLogging(crashes) { healthRules = listOf(HealthRule { error(CANCELLED) }) }
+            val crashes = Crashes()
+            val fatal = crashingLogging(crashes) { healthRules = listOf(HealthRule { throw Fatal() }) }
+            val failing = crashingLogging(crashes) { healthRules = listOf(HealthRule { error(CANCELLED) }) }
 
-                shouldThrow<Fatal> { fatal.health() }
-                failing.health().status shouldBe HealthStatus.Degraded
-            }
+            shouldThrow<Fatal> { fatal.health() }
+            failing.health().status shouldBe HealthStatus.Degraded
         }
     }
 })

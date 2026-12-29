@@ -20,10 +20,11 @@ import com.davils.kheck.core.Logging
 import com.davils.kheck.core.LoggingBuilder
 import com.davils.kheck.core.logging
 import com.davils.kheck.testing.RecordingDiagnostics
+import io.kotest.core.test.TestScope
+import io.kotest.engine.coroutines.testScheduler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.test.StandardTestDispatcher
-import kotlinx.coroutines.test.TestScope
 
 internal fun TestScope.crashingLogging(crashes: Crashes, block: LoggingBuilder.() -> Unit): Logging {
     val dispatcher = StandardTestDispatcher(testScheduler)

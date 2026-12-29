@@ -42,13 +42,11 @@ import com.davils.kontinuity.testing.RefusingStage
 import com.davils.kontinuity.timelimiter.timeLimiter
 import com.davils.kore.kheck.info
 import io.kotest.core.spec.style.FunSpec
+import io.kotest.core.test.TestScope
+import io.kotest.engine.coroutines.testScheduler
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldContain
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.test.TestScope
-import kotlinx.coroutines.test.advanceTimeBy
-import kotlinx.coroutines.test.runCurrent
-import kotlinx.coroutines.test.runTest
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
 
@@ -64,165 +62,153 @@ private val MAX_BACKOFF: Duration = 4.seconds
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class LoggingResilienceTest : FunSpec({
+    coroutineTestScope = true
+
     context("retries") {
         test("retry a failed batch with a growing backoff before the sink gives up") {
-            runTest {
-                val sink = CapturingSink()
-                val retry = retry(name = RETRY, environment = virtual()) {
-                    maxAttempts = ATTEMPTS
-                    backoff = exponential(initial = 1.seconds, maximum = MAX_BACKOFF)
-                }
-                val logging = testLogging { capture(sink) { stages(retry) } }
-                sink.fail(IllegalStateException(BUSY))
-
-                logging.logger(SERVICE).info { RETRIED }
-                logging.flush()
-
-                sink.history.count { call -> call is SinkCall.Write } shouldBe ATTEMPTS
-                logging.sinkStatistics(CAPTURE).failed shouldBe 1L
-                testScheduler.currentTime shouldBe WAITED_MILLIS
+            val sink = CapturingSink()
+            val retry = retry(name = RETRY, environment = virtual()) {
+                maxAttempts = ATTEMPTS
+                backoff = exponential(initial = 1.seconds, maximum = MAX_BACKOFF)
             }
+            val logging = testLogging { capture(sink) { stages(retry) } }
+            sink.fail(IllegalStateException(BUSY))
+
+            logging.logger(SERVICE).info { RETRIED }
+            logging.flush()
+
+            sink.history.count { call -> call is SinkCall.Write } shouldBe ATTEMPTS
+            logging.sinkStatistics(CAPTURE).failed shouldBe 1L
+            testScheduler.currentTime shouldBe WAITED_MILLIS
         }
 
         test("write a batch that succeeds on a later attempt") {
-            runTest {
-                val sink = CapturingSink()
-                val retry = retry(name = RETRY, environment = virtual()) {
-                    maxAttempts = 2
-                    backoff = fixed(1.seconds)
-                }
-                val logging = testLogging { capture(sink) { stages(retry) } }
-                sink.fail(IllegalStateException(BUSY))
-                logging.logger(SERVICE).info { RETRIED }
-                runCurrent()
-                sink.recover()
-
-                logging.flush()
-
-                sink.messages shouldBe listOf(RETRIED)
-                logging.health().status shouldBe HealthStatus.Up
+            val sink = CapturingSink()
+            val retry = retry(name = RETRY, environment = virtual()) {
+                maxAttempts = 2
+                backoff = fixed(1.seconds)
             }
+            val logging = testLogging { capture(sink) { stages(retry) } }
+            sink.fail(IllegalStateException(BUSY))
+            logging.logger(SERVICE).info { RETRIED }
+            testScheduler.runCurrent()
+            sink.recover()
+
+            logging.flush()
+
+            sink.messages shouldBe listOf(RETRIED)
+            logging.health().status shouldBe HealthStatus.Up
         }
     }
 
     context("circuit breakers") {
         test("refuse batches of a failing sink, hand them to the fallback and recover through a probe") {
-            runTest {
-                val primary = CapturingSink()
-                val fallback = CapturingSink()
-                val events = mutableListOf<LoggingEvent>()
-                val breaker = circuitBreaker(name = "kheck.test.breaker", environment = virtual()) {
-                    slidingWindow = countBased(2)
-                    minimumNumberOfCalls = 2
-                    permittedCallsInHalfOpenState = 1
-                    waitInOpenState = fixed(10.seconds)
-                }
-                val logging = testLogging {
-                    capture(primary) {
-                        this.fallback = FALLBACK
-                        stages(breaker)
-                    }
-                    capture(fallback, name = FALLBACK) { isExclusive = true }
-                    onEvent { event -> events += event }
-                }
-                val logger = logging.logger(SERVICE)
-                primary.fail(IllegalStateException("down"))
-
-                logger.info { "first" }
-                logging.flush()
-                logger.info { "second" }
-                logging.flush()
-                logger.info { REFUSED }
-                logging.flush()
-
-                fallback.messages shouldBe listOf("first", "second", REFUSED)
-                logging.sinkStatistics(CAPTURE).rejected shouldBe 1L
-                logging.sinkStatistics(CAPTURE).failed shouldBe 2L
-                logging.sinkStatistics(CAPTURE).circuit shouldBe CircuitState.Open
-                logging.statistics().circuitsOpen shouldBe 1
-                logging.health().status shouldBe HealthStatus.Degraded
-                val rejections = events.filterIsInstance<LoggingEvent.SinkRejected>()
-                rejections.single().toString() shouldBe "SinkRejected(sink=$CAPTURE, count=1)"
-
-                primary.recover()
-                advanceTimeBy(11.seconds)
-                logger.info { "probe" }
-                logging.flush()
-
-                primary.messages shouldBe listOf("probe")
-                logging.sinkStatistics(CAPTURE).circuit shouldBe CircuitState.Closed
+            val primary = CapturingSink()
+            val fallback = CapturingSink()
+            val events = mutableListOf<LoggingEvent>()
+            val breaker = circuitBreaker(name = "kheck.test.breaker", environment = virtual()) {
+                slidingWindow = countBased(2)
+                minimumNumberOfCalls = 2
+                permittedCallsInHalfOpenState = 1
+                waitInOpenState = fixed(10.seconds)
             }
+            val logging = testLogging {
+                capture(primary) {
+                    this.fallback = FALLBACK
+                    stages(breaker)
+                }
+                capture(fallback, name = FALLBACK) { isExclusive = true }
+                onEvent { event -> events += event }
+            }
+            val logger = logging.logger(SERVICE)
+            primary.fail(IllegalStateException("down"))
+
+            logger.info { "first" }
+            logging.flush()
+            logger.info { "second" }
+            logging.flush()
+            logger.info { REFUSED }
+            logging.flush()
+
+            fallback.messages shouldBe listOf("first", "second", REFUSED)
+            logging.sinkStatistics(CAPTURE).rejected shouldBe 1L
+            logging.sinkStatistics(CAPTURE).failed shouldBe 2L
+            logging.sinkStatistics(CAPTURE).circuit shouldBe CircuitState.Open
+            logging.statistics().circuitsOpen shouldBe 1
+            logging.health().status shouldBe HealthStatus.Degraded
+            val rejections = events.filterIsInstance<LoggingEvent.SinkRejected>()
+            rejections.single().toString() shouldBe "SinkRejected(sink=$CAPTURE, count=1)"
+
+            primary.recover()
+            testScheduler.advanceTimeBy(11.seconds)
+            logger.info { "probe" }
+            logging.flush()
+
+            primary.messages shouldBe listOf("probe")
+            logging.sinkStatistics(CAPTURE).circuit shouldBe CircuitState.Closed
         }
 
         test("are found inside a policy") {
-            runTest {
-                val environment = virtual()
-                val breaker = circuitBreaker(name = "kheck.test.breaker", environment = environment)
-                val policy = resilience(name = "kheck.test.policy", environment = environment) {
-                    retry(retry(name = RETRY, environment = environment) { maxAttempts = 2 })
-                    circuitBreaker(breaker)
-                }
-                val sink = CapturingSink()
-                val logging = testLogging { capture(sink) { stages(policy) } }
-
-                logging.logger(SERVICE).info { "through" }
-                logging.flush()
-
-                sink.messages shouldBe listOf("through")
-                logging.sinkStatistics(CAPTURE).circuit shouldBe CircuitState.Closed
-                logging.sinkStatistics(CAPTURE).toString() shouldContain "circuit=Closed"
+            val environment = virtual()
+            val breaker = circuitBreaker(name = "kheck.test.breaker", environment = environment)
+            val policy = resilience(name = "kheck.test.policy", environment = environment) {
+                retry(retry(name = RETRY, environment = environment) { maxAttempts = 2 })
+                circuitBreaker(breaker)
             }
+            val sink = CapturingSink()
+            val logging = testLogging { capture(sink) { stages(policy) } }
+
+            logging.logger(SERVICE).info { "through" }
+            logging.flush()
+
+            sink.messages shouldBe listOf("through")
+            logging.sinkStatistics(CAPTURE).circuit shouldBe CircuitState.Closed
+            logging.sinkStatistics(CAPTURE).toString() shouldContain "circuit=Closed"
         }
 
         test("count a refusal of any stage as rejected without a fallback") {
-            runTest {
-                val sink = CapturingSink()
-                val logging = testLogging { capture(sink) { stages(RefusingStage()) } }
+            val sink = CapturingSink()
+            val logging = testLogging { capture(sink) { stages(RefusingStage()) } }
 
-                logging.logger(SERVICE).info { REFUSED }
-                logging.flush()
+            logging.logger(SERVICE).info { REFUSED }
+            logging.flush()
 
-                sink.messages shouldBe emptyList()
-                logging.sinkStatistics(CAPTURE).rejected shouldBe 1L
-                logging.sinkStatistics(CAPTURE).isFailing shouldBe false
-            }
+            sink.messages shouldBe emptyList()
+            logging.sinkStatistics(CAPTURE).rejected shouldBe 1L
+            logging.sinkStatistics(CAPTURE).isFailing shouldBe false
         }
     }
 
     context("time limiters") {
         test("end a write that hangs and hand the batch to the fallback") {
-            runTest {
-                val fallback = CapturingSink()
-                val limiter = timeLimiter(name = "kheck.test.limiter", environment = virtual()) { timeout = 1.seconds }
-                val logging = testLogging {
-                    sink(SLOW, SlowSink()) {
-                        this.fallback = FALLBACK
-                        stages(limiter)
-                    }
-                    capture(fallback, name = FALLBACK) { isExclusive = true }
+            val fallback = CapturingSink()
+            val limiter = timeLimiter(name = "kheck.test.limiter", environment = virtual()) { timeout = 1.seconds }
+            val logging = testLogging {
+                sink(SLOW, SlowSink()) {
+                    this.fallback = FALLBACK
+                    stages(limiter)
                 }
-
-                logging.logger(SERVICE).info { "late" }
-                logging.flush()
-
-                fallback.messages shouldBe listOf("late")
-                logging.sinkStatistics(SLOW).failed shouldBe 1L
-                logging.recorded.messages.single() shouldContain "CallTimeoutException"
+                capture(fallback, name = FALLBACK) { isExclusive = true }
             }
+
+            logging.logger(SERVICE).info { "late" }
+            logging.flush()
+
+            fallback.messages shouldBe listOf("late")
+            logging.sinkStatistics(SLOW).failed shouldBe 1L
+            logging.recorded.messages.single() shouldContain "CallTimeoutException"
         }
 
         test("end an opening that hangs and still write afterwards") {
-            runTest {
-                val sink = HangingOpenSink()
-                val limiter = timeLimiter(name = "kheck.test.limiter", environment = virtual()) { timeout = 1.seconds }
-                val logging = testLogging { sink(SLOW, sink) { stages(limiter) } }
+            val sink = HangingOpenSink()
+            val limiter = timeLimiter(name = "kheck.test.limiter", environment = virtual()) { timeout = 1.seconds }
+            val logging = testLogging { sink(SLOW, sink) { stages(limiter) } }
 
-                logging.logger(SERVICE).info { "written" }
-                logging.flush()
+            logging.logger(SERVICE).info { "written" }
+            logging.flush()
 
-                sink.written shouldBe listOf("written")
-                logging.recorded.messages.first() shouldContain "CallTimeoutException"
-            }
+            sink.written shouldBe listOf("written")
+            logging.recorded.messages.first() shouldContain "CallTimeoutException"
         }
     }
 

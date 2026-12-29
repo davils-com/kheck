@@ -24,55 +24,52 @@ import com.davils.kheck.testing.CapturingSink
 import com.davils.kore.kheck.info
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
-import kotlinx.coroutines.test.runTest
 
 private const val BURST: Int = 3
 
 class LoggingEventsTest : FunSpec({
+    coroutineTestScope = true
+
     context("sink events") {
         test("announces failures, recoveries and losses of a sink") {
-            runTest {
-                val events = mutableListOf<LoggingEvent>()
-                val sink = CapturingSink()
-                val logging = testLogging {
-                    onEvent { event -> events += event }
-                    capture(sink) {
-                        capacity = 1
-                        maxBatch = 1
-                        overflow = LogOverflow.DropNewest
-                    }
+            val events = mutableListOf<LoggingEvent>()
+            val sink = CapturingSink()
+            val logging = testLogging {
+                onEvent { event -> events += event }
+                capture(sink) {
+                    capacity = 1
+                    maxBatch = 1
+                    overflow = LogOverflow.DropNewest
                 }
-
-                sink.fail(IllegalStateException("disk full"))
-                logging.logger(SERVICE).info { "failed" }
-                logging.flush()
-                sink.recover()
-                repeat(BURST) { logging.logger(SERVICE).info { "burst" } }
-                logging.flush()
-
-                events.map { event -> event::class.simpleName } shouldBe
-                    listOf("SinkFailed", "RecordsDropped", "SinkRecovered")
             }
+
+            sink.fail(IllegalStateException("disk full"))
+            logging.logger(SERVICE).info { "failed" }
+            logging.flush()
+            sink.recover()
+            repeat(BURST) { logging.logger(SERVICE).info { "burst" } }
+            logging.flush()
+
+            events.map { event -> event::class.simpleName } shouldBe
+                listOf("SinkFailed", "RecordsDropped", "SinkRecovered")
         }
     }
 
     context("listeners") {
         test("count a listener that throws and go on") {
-            runTest {
-                val events = mutableListOf<LoggingEvent>()
-                val logging = testLogging {
-                    onEvent { error("broken listener") }
-                    onEvent { event -> events += event }
-                }
-
-                logging.reconfigure {
-                    onEvent { error("broken listener") }
-                    onEvent { event -> events += event }
-                }
-
-                logging.statistics().failedListeners shouldBe 1L
-                events shouldBe listOf(LoggingEvent.ConfigurationApplied)
+            val events = mutableListOf<LoggingEvent>()
+            val logging = testLogging {
+                onEvent { error("broken listener") }
+                onEvent { event -> events += event }
             }
+
+            logging.reconfigure {
+                onEvent { error("broken listener") }
+                onEvent { event -> events += event }
+            }
+
+            logging.statistics().failedListeners shouldBe 1L
+            events shouldBe listOf(LoggingEvent.ConfigurationApplied)
         }
 
         test("show the events without their foreign text") {

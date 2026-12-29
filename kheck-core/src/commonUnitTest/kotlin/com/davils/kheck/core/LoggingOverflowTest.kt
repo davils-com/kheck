@@ -27,7 +27,6 @@ import com.davils.kore.kheck.info
 import com.davils.kore.kheck.record.LogValue
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
-import kotlinx.coroutines.test.runTest
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 
@@ -36,118 +35,108 @@ private const val RECORDS: Int = 4
 private const val LOST: Long = 3L
 
 class LoggingOverflowTest : FunSpec({
+    coroutineTestScope = true
+
     context("sink queue") {
         test("drops the newest records and announces the loss") {
-            runTest {
-                val sink = CapturingSink()
-                val logging = testLogging {
-                    capture(sink) {
-                        capacity = 1
-                        maxBatch = 1
-                        overflow = LogOverflow.DropNewest
-                    }
+            val sink = CapturingSink()
+            val logging = testLogging {
+                capture(sink) {
+                    capacity = 1
+                    maxBatch = 1
+                    overflow = LogOverflow.DropNewest
                 }
-
-                logAll(logging)
-                logging.flush()
-                logging.logger(SERVICE).info { "after" }
-                logging.flush()
-
-                sink.records.first().fields shouldBe mapOf(Notices.DROPPED to LogValue.Integer(LOST))
-                sink.messages.drop(1) shouldBe listOf("record 0", "after")
-                logging.sinkStatistics("capture").dropped shouldBe LOST
             }
+
+            logAll(logging)
+            logging.flush()
+            logging.logger(SERVICE).info { "after" }
+            logging.flush()
+
+            sink.records.first().fields shouldBe mapOf(Notices.DROPPED to LogValue.Integer(LOST))
+            sink.messages.drop(1) shouldBe listOf("record 0", "after")
+            logging.sinkStatistics("capture").dropped shouldBe LOST
         }
 
         test("drops the oldest records") {
-            runTest {
-                val sink = CapturingSink()
-                val logging = testLogging {
-                    capture(sink) {
-                        capacity = 1
-                        maxBatch = 1
-                        overflow = LogOverflow.DropOldest
-                    }
+            val sink = CapturingSink()
+            val logging = testLogging {
+                capture(sink) {
+                    capacity = 1
+                    maxBatch = 1
+                    overflow = LogOverflow.DropOldest
                 }
-
-                logAll(logging)
-                logging.flush()
-
-                sink.messages.last() shouldBe "record 3"
             }
+
+            logAll(logging)
+            logging.flush()
+
+            sink.messages.last() shouldBe "record 3"
         }
 
         test("waits for room before it gives up") {
-            runTest {
-                val sink = CapturingSink()
-                val logging = testLogging {
-                    capture(sink) {
-                        capacity = 1
-                        maxBatch = 1
-                        overflow = LogOverflow.Block(1.seconds)
-                    }
+            val sink = CapturingSink()
+            val logging = testLogging {
+                capture(sink) {
+                    capacity = 1
+                    maxBatch = 1
+                    overflow = LogOverflow.Block(1.seconds)
                 }
-
-                logAll(logging)
-                logging.flush()
-
-                sink.messages shouldBe List(RECORDS) { index -> "record $index" }
             }
+
+            logAll(logging)
+            logging.flush()
+
+            sink.messages shouldBe List(RECORDS) { index -> "record $index" }
         }
     }
 
     context("intake") {
         test("drops the newest records when the intake is full") {
-            runTest {
-                val sink = CapturingSink()
-                val logging = testLogging {
-                    capture(sink)
-                    intake {
-                        capacity = 1
-                        overflow = LogOverflow.DropNewest
-                    }
+            val sink = CapturingSink()
+            val logging = testLogging {
+                capture(sink)
+                intake {
+                    capacity = 1
+                    overflow = LogOverflow.DropNewest
                 }
-
-                logAll(logging)
-                logging.flush()
-
-                sink.messages shouldBe listOf("record 0")
-                logging.statistics().intakeDropped shouldBe LOST
             }
+
+            logAll(logging)
+            logging.flush()
+
+            sink.messages shouldBe listOf("record 0")
+            logging.statistics().intakeDropped shouldBe LOST
         }
 
         test("keeps the newest records when the intake drops the oldest") {
-            runTest {
-                val sink = CapturingSink()
-                val logging = testLogging {
-                    capture(sink)
-                    intake { capacity = 1 }
-                }
-
-                logAll(logging)
-                logging.flush()
-
-                sink.messages shouldBe listOf("record 3")
+            val sink = CapturingSink()
+            val logging = testLogging {
+                capture(sink)
+                intake { capacity = 1 }
             }
+
+            logAll(logging)
+            logging.flush()
+
+            sink.messages shouldBe listOf("record 3")
         }
 
         test("blocks a caller for a bounded time when the intake is full") {
-            runTest {
-                val sink = CapturingSink()
-                val logging = testLogging {
-                    capture(sink)
-                    intake {
-                        capacity = 1
-                        overflow = LogOverflow.Block(10.milliseconds)
-                    }
+            val sink = CapturingSink()
+            val logging = testLogging {
+                capture(sink)
+                intake {
+                    capacity = 1
+                    overflow = LogOverflow.Block(10.milliseconds)
                 }
-
-                logging.logger(SERVICE).info { "first" }
-                logging.logger(SERVICE).info { "second" }
-                logging.flush()
-
-                sink.messages shouldBe listOf("first")
             }
+
+            logging.logger(SERVICE).info { "first" }
+            logging.logger(SERVICE).info { "second" }
+            logging.flush()
+
+            sink.messages shouldBe listOf("first")
         }
     }
 })

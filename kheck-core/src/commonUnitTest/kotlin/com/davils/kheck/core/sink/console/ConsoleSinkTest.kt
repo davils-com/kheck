@@ -29,47 +29,44 @@ import com.davils.kore.kheck.info
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldContain
-import kotlinx.coroutines.test.runTest
 
 class ConsoleSinkTest : FunSpec({
+    coroutineTestScope = true
+
     context("terminal") {
         test("writes plain lines to a terminal that is not interactive") {
-            runTest {
-                val terminal = FakeTerminal()
-                val logging = testLogging {
-                    console {
-                        this.terminal = terminal
-                        format = plain { layout { message() } }
-                    }
+            val terminal = FakeTerminal()
+            val logging = testLogging {
+                console {
+                    this.terminal = terminal
+                    format = plain { layout { message() } }
                 }
-
-                logging.logger(SERVICE).info { "first" }
-                logging.flush()
-                logging.logger(SERVICE).info { "second" }
-                logging.flush()
-
-                terminal.lines() shouldBe listOf("first", "second")
-                terminal.lines(ConsoleTarget.StandardError) shouldBe emptyList()
             }
+
+            logging.logger(SERVICE).info { "first" }
+            logging.flush()
+            logging.logger(SERVICE).info { "second" }
+            logging.flush()
+
+            terminal.lines() shouldBe listOf("first", "second")
+            terminal.lines(ConsoleTarget.StandardError) shouldBe emptyList()
         }
 
         test("colors lines for an interactive terminal") {
-            runTest {
-                val terminal = FakeTerminal(setOf(ConsoleTarget.StandardError))
-                val logging = testLogging {
-                    console("errors") {
-                        this.terminal = terminal
-                        target = ConsoleTarget.StandardError
-                        environment = environment { variables(mapOf("COLORTERM" to "truecolor")) }
-                        format = plain { layout { message { style { foreground = Color.hex("#00FF00") } } } }
-                    }
+            val terminal = FakeTerminal(setOf(ConsoleTarget.StandardError))
+            val logging = testLogging {
+                console("errors") {
+                    this.terminal = terminal
+                    target = ConsoleTarget.StandardError
+                    environment = environment { variables(mapOf("COLORTERM" to "truecolor")) }
+                    format = plain { layout { message { style { foreground = Color.hex("#00FF00") } } } }
                 }
-
-                logging.logger(SERVICE).info { "green" }
-                logging.flush()
-
-                terminal.text(ConsoleTarget.StandardError) shouldContain "\u001B[38;2;0;255;0mgreen"
             }
+
+            logging.logger(SERVICE).info { "green" }
+            logging.flush()
+
+            terminal.text(ConsoleTarget.StandardError) shouldContain "\u001B[38;2;0;255;0mgreen"
         }
 
         test("keeps the contract of a sink") {

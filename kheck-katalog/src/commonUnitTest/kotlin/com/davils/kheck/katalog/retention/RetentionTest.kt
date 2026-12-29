@@ -27,9 +27,8 @@ import com.davils.kheck.katalog.fixture.namesIn
 import com.davils.kore.core.size.DataSize
 import com.davils.kore.kheck.info
 import io.kotest.core.spec.style.FunSpec
+import io.kotest.core.test.TestScope
 import io.kotest.matchers.collections.shouldContainExactly
-import kotlinx.coroutines.test.TestScope
-import kotlinx.coroutines.test.runTest
 import kotlinx.datetime.TimeZone
 import kotlin.time.Duration.Companion.days
 
@@ -44,73 +43,67 @@ private const val LOCK: String = "app.log.lock"
 private const val NOTES: String = "notes.txt"
 
 class RetentionTest : FunSpec({
+    coroutineTestScope = true
+
     test("keeps the newest archives up to their count") {
-        runTest {
-            val disk = Disk()
-            val files = files(this, disk)
+        val disk = Disk()
+        val files = files(this, disk)
 
-            rotatedDaily(this, files, disk) { retention { maxFiles = 2 } }
+        rotatedDaily(this, files, disk) { retention { maxFiles = 2 } }
 
-            files.namesIn() shouldContainExactly listOf(
-                TWELFTH,
-                THIRTEENTH,
-                ACTIVE_NAME,
-                LOCK,
-                NOTES,
-            )
-        }
+        files.namesIn() shouldContainExactly listOf(
+            TWELFTH,
+            THIRTEENTH,
+            ACTIVE_NAME,
+            LOCK,
+            NOTES,
+        )
     }
 
     test("deletes archives older than their age") {
-        runTest {
-            val disk = Disk()
-            val files = files(this, disk)
+        val disk = Disk()
+        val files = files(this, disk)
 
-            rotatedDaily(this, files, disk) { retention { maxAge = 2.days } }
+        rotatedDaily(this, files, disk) { retention { maxAge = 2.days } }
 
-            files.namesIn() shouldContainExactly listOf(
-                TWELFTH,
-                THIRTEENTH,
-                ACTIVE_NAME,
-                LOCK,
-                NOTES,
-            )
-        }
+        files.namesIn() shouldContainExactly listOf(
+            TWELFTH,
+            THIRTEENTH,
+            ACTIVE_NAME,
+            LOCK,
+            NOTES,
+        )
     }
 
     test("keeps archives up to their total size") {
-        runTest {
-            val disk = Disk()
-            val files = files(this, disk)
+        val disk = Disk()
+        val files = files(this, disk)
 
-            rotatedDaily(this, files, disk) { retention { maxTotalSize = DataSize(TOTAL_BYTES) } }
+        rotatedDaily(this, files, disk) { retention { maxTotalSize = DataSize(TOTAL_BYTES) } }
 
-            files.namesIn() shouldContainExactly listOf(THIRTEENTH, ACTIVE_NAME, LOCK, NOTES)
-        }
+        files.namesIn() shouldContainExactly listOf(THIRTEENTH, ACTIVE_NAME, LOCK, NOTES)
     }
 
     test("keeps every archive without limits") {
-        runTest {
-            val disk = Disk()
-            val files = files(this, disk)
+        val disk = Disk()
+        val files = files(this, disk)
 
-            rotatedDaily(this, files, disk) {
-                retention {
-                    maxFiles = null
-                    maxAge = null
-                }
+        rotatedDaily(this, files, disk) {
+            retention {
+                maxFiles = null
+                maxAge = null
             }
-
-            files.namesIn() shouldContainExactly listOf(
-                TENTH,
-                ELEVENTH,
-                TWELFTH,
-                THIRTEENTH,
-                ACTIVE_NAME,
-                LOCK,
-                NOTES,
-            )
         }
+
+        files.namesIn() shouldContainExactly listOf(
+            TENTH,
+            ELEVENTH,
+            TWELFTH,
+            THIRTEENTH,
+            ACTIVE_NAME,
+            LOCK,
+            NOTES,
+        )
     }
 })
 

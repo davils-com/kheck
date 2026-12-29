@@ -25,13 +25,13 @@ import com.davils.kore.kheck.Limits
 import com.davils.kore.kheck.LogLevel
 import com.davils.kore.kheck.record.LogValue
 import io.kotest.core.spec.style.FunSpec
+import io.kotest.core.test.TestScope
+import io.kotest.engine.coroutines.backgroundScope
+import io.kotest.engine.coroutines.testScheduler
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldContain
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
-import kotlinx.coroutines.test.TestScope
-import kotlinx.coroutines.test.runCurrent
-import kotlinx.coroutines.test.runTest
 import java.util.logging.ErrorManager
 import java.util.logging.Level
 import java.util.logging.LogManager
@@ -43,95 +43,89 @@ private const val NAME: String = "com.example.Legacy"
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class JulBridgeTest : FunSpec({
+    coroutineTestScope = true
+
     context("records") {
         test("forwards formatted records with source and cause") {
-            runTest {
-                val sink = CapturingSink()
-                val logging = bridged(sink)
-                val record = LogRecord(Level.WARNING, "disk {0} is full")
-                record.loggerName = NAME
-                record.parameters = arrayOf("sda")
-                record.sourceClassName = "Disk"
-                record.sourceMethodName = "check"
-                record.thrown = IllegalStateException("full")
+            val sink = CapturingSink()
+            val logging = bridged(sink)
+            val record = LogRecord(Level.WARNING, "disk {0} is full")
+            record.loggerName = NAME
+            record.parameters = arrayOf("sda")
+            record.sourceClassName = "Disk"
+            record.sourceMethodName = "check"
+            record.thrown = IllegalStateException("full")
 
-                logging.bridgeJul(backgroundScope).use {
-                    Logger.getLogger(NAME).log(record)
-                    logging.flush()
-                }
-
-                val written = sink.records.single()
-                written.message shouldBe "disk sda is full"
-                written.level shouldBe LogLevel.Warn
-                written.fields shouldBe mapOf(
-                    "jul.class" to LogValue.Text("Disk"),
-                    "jul.method" to LogValue.Text("check"),
-                )
-                written.cause?.message shouldBe "full"
+            logging.bridgeJul(backgroundScope).use {
+                Logger.getLogger(NAME).log(record)
+                logging.flush()
             }
+
+            val written = sink.records.single()
+            written.message shouldBe "disk sda is full"
+            written.level shouldBe LogLevel.Warn
+            written.fields shouldBe mapOf(
+                "jul.class" to LogValue.Text("Disk"),
+                "jul.method" to LogValue.Text("check"),
+            )
+            written.cause?.message shouldBe "full"
         }
 
         test("skips records below the level of kheck and forwards records without source") {
-            runTest {
-                val sink = CapturingSink()
-                val logging = bridged(sink)
-                logging.bridgeJul(backgroundScope).use {
-                    val root = LogManager.getLogManager().getLogger("")
-                    val handler = root.handlers.single()
-                    handler.publish(LogRecord(Level.FINE, "hidden"))
-                    handler.publish(LogRecord(Level.SEVERE, "anonymous"))
-                    handler.flush()
-                    handler.close()
-                    logging.flush()
-                }
-
-                sink.records.map { record -> record.message } shouldBe listOf("anonymous")
-                sink.records.single().fields shouldBe emptyMap()
+            val sink = CapturingSink()
+            val logging = bridged(sink)
+            logging.bridgeJul(backgroundScope).use {
+                val root = LogManager.getLogManager().getLogger("")
+                val handler = root.handlers.single()
+                handler.publish(LogRecord(Level.FINE, "hidden"))
+                handler.publish(LogRecord(Level.SEVERE, "anonymous"))
+                handler.flush()
+                handler.close()
+                logging.flush()
             }
+
+            sink.records.map { record -> record.message } shouldBe listOf("anonymous")
+            sink.records.single().fields shouldBe emptyMap()
         }
     }
 
     context("failures") {
         test("reports a record it cannot hand over instead of throwing") {
-            runTest {
-                val logging = bridged(CapturingSink())
-                val errors = mutableListOf<String>()
-                logging.bridgeJul(backgroundScope).use {
-                    val root = LogManager.getLogManager().getLogger("")
-                    val handler = root.handlers.single()
-                    handler.errorManager = object : ErrorManager() {
-                        override fun error(msg: String?, ex: Exception?, code: Int) {
-                            errors += msg.orEmpty()
-                        }
+            val logging = bridged(CapturingSink())
+            val errors = mutableListOf<String>()
+            logging.bridgeJul(backgroundScope).use {
+                val root = LogManager.getLogManager().getLogger("")
+                val handler = root.handlers.single()
+                handler.errorManager = object : ErrorManager() {
+                    override fun error(msg: String?, ex: Exception?, code: Int) {
+                        errors += msg.orEmpty()
                     }
-                    val record = object : LogRecord(Level.SEVERE, "broken") {
-                        override fun getLoggerName(): String = error("broken")
-                    }
-                    handler.publish(record)
                 }
-
-                errors.single() shouldContain "could not be handed"
+                val record = object : LogRecord(Level.SEVERE, "broken") {
+                    override fun getLoggerName(): String = error("broken")
+                }
+                handler.publish(record)
             }
+
+            errors.single() shouldContain "could not be handed"
         }
     }
 
     context("names") {
         test("shortens a name of JUL that is longer than a name of kheck") {
-            runTest {
-                val sink = CapturingSink()
-                val logging = bridged(sink)
-                val record = LogRecord(Level.SEVERE, "long")
-                record.loggerName = "n".repeat(LONG_NAME)
+            val sink = CapturingSink()
+            val logging = bridged(sink)
+            val record = LogRecord(Level.SEVERE, "long")
+            record.loggerName = "n".repeat(LONG_NAME)
 
-                logging.bridgeJul(backgroundScope).use {
-                    Logger.getLogger(NAME).log(record)
-                    logging.flush()
-                }
-
-                val written = sink.records.single()
-                val source = written.source
-                source.logger.value shouldBe "n".repeat(Limits.MAX_NAME_LENGTH)
+            logging.bridgeJul(backgroundScope).use {
+                Logger.getLogger(NAME).log(record)
+                logging.flush()
             }
+
+            val written = sink.records.single()
+            val source = written.source
+            source.logger.value shouldBe "n".repeat(Limits.MAX_NAME_LENGTH)
         }
     }
 
@@ -172,28 +166,26 @@ class JulBridgeTest : FunSpec({
         }
 
         test("mirrors the configured and overridden levels into JUL and restores JUL on close") {
-            runTest {
-                val logging = bridged(CapturingSink()) {
-                    logger(NAME) { level = LogLevel.Debug }
-                    logger("com.example.Inherited") { isAdditive = true }
-                }
-                val root = LogManager.getLogManager().getLogger("")
-                val before = root.level
-                logging.bridgeJul(backgroundScope).use {
-                    runCurrent()
-                    val configured = Logger.getLogger(NAME).level
-
-                    logging.levels.set("", LogLevel.Warn)
-                    logging.levels.set("com.example.Other", LogLevel.Trace)
-                    runCurrent()
-
-                    root.level shouldBe Level.WARNING
-                    configured shouldBe Level.FINE
-                    Logger.getLogger("com.example.Other").level shouldBe Level.FINEST
-                }
-                root.level shouldBe before
-                Logger.getLogger(NAME).level shouldBe null
+            val logging = bridged(CapturingSink()) {
+                logger(NAME) { level = LogLevel.Debug }
+                logger("com.example.Inherited") { isAdditive = true }
             }
+            val root = LogManager.getLogManager().getLogger("")
+            val before = root.level
+            logging.bridgeJul(backgroundScope).use {
+                testScheduler.runCurrent()
+                val configured = Logger.getLogger(NAME).level
+
+                logging.levels.set("", LogLevel.Warn)
+                logging.levels.set("com.example.Other", LogLevel.Trace)
+                testScheduler.runCurrent()
+
+                root.level shouldBe Level.WARNING
+                configured shouldBe Level.FINE
+                Logger.getLogger("com.example.Other").level shouldBe Level.FINEST
+            }
+            root.level shouldBe before
+            Logger.getLogger(NAME).level shouldBe null
         }
     }
 })

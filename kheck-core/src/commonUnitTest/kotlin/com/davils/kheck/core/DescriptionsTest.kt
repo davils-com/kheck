@@ -29,22 +29,21 @@ import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.shouldNotBe
 import io.kotest.matchers.string.shouldContain
-import kotlinx.coroutines.test.runTest
 
 private const val WIDTH: Int = 5
 
 class DescriptionsTest : FunSpec({
+    coroutineTestScope = true
+
     context("the logging") {
         test("shows its sinks and whether it is closed") {
-            runTest {
-                val logging = testLogging()
+            val logging = testLogging()
 
-                logging.toString() shouldBe "Logging(sinks=[], isClosed=false)"
-                Reconfiguration.Applied.toString() shouldBe "Applied"
-                Reconfiguration.Closed.toString() shouldBe "Closed"
-                val rejected = logging.reconfigure { intake { capacity = WIDTH } }
-                rejected.toString() shouldBe "Rejected(errors=1)"
-            }
+            logging.toString() shouldBe "Logging(sinks=[], isClosed=false)"
+            Reconfiguration.Applied.toString() shouldBe "Applied"
+            Reconfiguration.Closed.toString() shouldBe "Closed"
+            val rejected = logging.reconfigure { intake { capacity = WIDTH } }
+            rejected.toString() shouldBe "Rejected(errors=1)"
         }
     }
 

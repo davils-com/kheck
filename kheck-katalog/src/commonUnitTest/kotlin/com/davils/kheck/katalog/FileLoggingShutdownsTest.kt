@@ -26,28 +26,28 @@ import com.davils.knot.shutdown.report.TaskOutcome
 import com.davils.knot.shutdown.shutdown
 import com.davils.kore.kheck.info
 import io.kotest.core.spec.style.FunSpec
+import io.kotest.engine.coroutines.backgroundScope
 import io.kotest.matchers.collections.shouldContainExactly
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeInstanceOf
-import kotlinx.coroutines.test.runTest
 
 class FileLoggingShutdownsTest : FunSpec({
+    coroutineTestScope = true
+
     test("closes the logging first and the file system after it") {
-        runTest {
-            val disk = Disk()
-            val files = files(this, disk)
-            val logging = fileLogging(files, disk)
-            logging.logger("app").info { "last words" }
+        val disk = Disk()
+        val files = files(this, disk)
+        val logging = fileLogging(files, disk)
+        logging.logger("app").info { "last words" }
 
-            val report = shutdown(backgroundScope) { fileLogging(logging = logging, fileSystem = files) }.initiate()
+        val report = shutdown(backgroundScope) { fileLogging(logging = logging, fileSystem = files) }.initiate()
 
-            report.tasks.map { task -> task.name.value } shouldContainExactly
-                listOf("logging-close", "logging-file-system-close")
-            report.tasks.forEach { task -> task.outcome.shouldBeInstanceOf<TaskOutcome.Completed>() }
-            logging.isClosed shouldBe true
-            files.isClosed shouldBe true
-            disk.memory.textOf("app/app.log") shouldBe "last words\n"
-            (files.exists(ACTIVE) is FileResult.Failure) shouldBe true
-        }
+        report.tasks.map { task -> task.name.value } shouldContainExactly
+            listOf("logging-close", "logging-file-system-close")
+        report.tasks.forEach { task -> task.outcome.shouldBeInstanceOf<TaskOutcome.Completed>() }
+        logging.isClosed shouldBe true
+        files.isClosed shouldBe true
+        disk.memory.textOf("app/app.log") shouldBe "last words\n"
+        (files.exists(ACTIVE) is FileResult.Failure) shouldBe true
     }
 })

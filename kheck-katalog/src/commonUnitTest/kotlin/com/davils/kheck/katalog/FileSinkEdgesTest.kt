@@ -41,7 +41,6 @@ import io.kotest.matchers.nulls.shouldBeNull
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldContain
 import io.kotest.matchers.types.shouldBeInstanceOf
-import kotlinx.coroutines.test.runTest
 import kotlinx.datetime.TimeZone
 import kotlin.time.Duration.Companion.days
 import kotlin.time.Duration.Companion.seconds
@@ -52,161 +51,145 @@ private const val LONG_LINE: Int = 599
 private const val CORRUPT: String = "app.2026-11-10.1.log.gz"
 
 class FileSinkEdgesTest : FunSpec({
+    coroutineTestScope = true
+
     test("keeps no anchor without an integrity chain") {
-        runTest {
-            val disk = Disk()
-            val files = files(this, disk)
-            val builder = FileSinkBuilder(
-                fileSystem = files,
-                path = ACTIVE,
-                clock = disk.clock,
-                diagnostics = RecordingDiagnostics(),
-            )
+        val disk = Disk()
+        val files = files(this, disk)
+        val builder = FileSinkBuilder(
+            fileSystem = files,
+            path = ACTIVE,
+            clock = disk.clock,
+            diagnostics = RecordingDiagnostics(),
+        )
 
-            val sink = FileSink(builder.build())
+        val sink = FileSink(builder.build())
 
-            sink.anchor().shouldBeNull()
-        }
+        sink.anchor().shouldBeNull()
     }
 
     test("starts a chain it could not open with at the origin and sets the stored chain aside") {
-        runTest {
-            val disk = Disk()
-            val files = files(this, disk)
-            val first = fileLogging(files, disk) { integrity { key = chainKey() } }
-            first.logger(APP).info { "first" }
-            first.flush()
-            val second = fileLogging(files, disk) {
-                integrity { key = chainKey() }
-                lockTimeout = 1.seconds
-            }
-            second.flush()
-            first.close()
-
-            second.logger(APP).info { "second" }
-            second.close()
-
-            val verification = files.verifyLog(path = ACTIVE, crypto = CRYPTO, key = chainKey())
-            val report = verification.shouldBeInstanceOf<LogVerification.Verified>().report
-            report.shouldBeInstanceOf<IntegrityReport.Intact>().anchor.sequence shouldBe 0L
-            files.namesIn() shouldContain "app.2026-11-10.1.log.chain"
+        val disk = Disk()
+        val files = files(this, disk)
+        val first = fileLogging(files, disk) { integrity { key = chainKey() } }
+        first.logger(APP).info { "first" }
+        first.flush()
+        val second = fileLogging(files, disk) {
+            integrity { key = chainKey() }
+            lockTimeout = 1.seconds
         }
+        second.flush()
+        first.close()
+
+        second.logger(APP).info { "second" }
+        second.close()
+
+        val verification = files.verifyLog(path = ACTIVE, crypto = CRYPTO, key = chainKey())
+        val report = verification.shouldBeInstanceOf<LogVerification.Verified>().report
+        report.shouldBeInstanceOf<IntegrityReport.Intact>().anchor.sequence shouldBe 0L
+        files.namesIn() shouldContain "app.2026-11-10.1.log.chain"
     }
 
     test("chains from the origin when the anchor of the application fails") {
-        runTest {
-            val disk = Disk()
-            val files = files(this, disk)
-            val logging = fileLogging(files, disk) {
-                integrity {
-                    key = chainKey()
-                    anchor { error("unreadable") }
-                }
+        val disk = Disk()
+        val files = files(this, disk)
+        val logging = fileLogging(files, disk) {
+            integrity {
+                key = chainKey()
+                anchor { error("unreadable") }
             }
-
-            logging.logger(APP).info { "first" }
-            logging.close()
-
-            logging.recorded.messages.joinToString() shouldContain "chains from the origin, its anchor failed"
         }
+
+        logging.logger(APP).info { "first" }
+        logging.close()
+
+        logging.recorded.messages.joinToString() shouldContain "chains from the origin, its anchor failed"
     }
 
     test("reports a flush that fails and writes on") {
-        runTest {
-            val disk = Disk()
-            val files = files(this, disk)
-            val logging = fileLogging(files, disk) { durability = Durability.OnClose }
+        val disk = Disk()
+        val files = files(this, disk)
+        val logging = fileLogging(files, disk) { durability = Durability.OnClose }
 
-            logging.logger(APP).info { "kept" }
-            disk.faults.isFlushFailing = true
-            logging.flush()
-            disk.faults.isFlushFailing = false
-            logging.logger(APP).info { "also kept" }
-            logging.close()
+        logging.logger(APP).info { "kept" }
+        disk.faults.isFlushFailing = true
+        logging.flush()
+        disk.faults.isFlushFailing = false
+        logging.logger(APP).info { "also kept" }
+        logging.close()
 
-            logging.recorded.messages.joinToString() shouldContain FAILED
-            files.textOf(ACTIVE) shouldBe linesOf("kept", "also kept")
-        }
+        logging.recorded.messages.joinToString() shouldContain FAILED
+        files.textOf(ACTIVE) shouldBe linesOf("kept", "also kept")
     }
 
     test("reports a close that fails") {
-        runTest {
-            val disk = Disk()
-            val files = files(this, disk)
-            val logging = fileLogging(files, disk)
+        val disk = Disk()
+        val files = files(this, disk)
+        val logging = fileLogging(files, disk)
 
-            logging.logger(APP).info { "last" }
-            logging.flush()
-            disk.faults.isCloseFailing = true
-            logging.close()
+        logging.logger(APP).info { "last" }
+        logging.flush()
+        disk.faults.isCloseFailing = true
+        logging.close()
 
-            logging.recorded.messages.joinToString() shouldContain FAILED
-        }
+        logging.recorded.messages.joinToString() shouldContain FAILED
     }
 
     test("never rotates by size without a size") {
-        runTest {
-            val disk = Disk()
-            val files = files(this, disk)
-            val logging = fileLogging(files, disk) { rotation { maxSize = null } }
+        val disk = Disk()
+        val files = files(this, disk)
+        val logging = fileLogging(files, disk) { rotation { maxSize = null } }
 
-            listOf("a", "b").forEach { letter -> logging.logger(APP).info { letter.repeat(LONG_LINE) } }
-            logging.close()
+        listOf("a", "b").forEach { letter -> logging.logger(APP).info { letter.repeat(LONG_LINE) } }
+        logging.close()
 
-            files.namesIn() shouldContainExactly listOf("app.log", "app.log.lock")
-        }
+        files.namesIn() shouldContainExactly listOf("app.log", "app.log.lock")
     }
 
     test("rotates by size alone without an interval") {
-        runTest {
-            val disk = Disk()
-            val files = files(this, disk)
-            val logging = fileLogging(files, disk) {
-                rotation {
-                    interval = null
-                    maxSize = 1.kibibytes
-                    zone = TimeZone.UTC
-                }
+        val disk = Disk()
+        val files = files(this, disk)
+        val logging = fileLogging(files, disk) {
+            rotation {
+                interval = null
+                maxSize = 1.kibibytes
+                zone = TimeZone.UTC
             }
-
-            listOf("a", "b").forEach { letter -> logging.logger(APP).info { letter.repeat(LONG_LINE) } }
-            logging.close()
-
-            files.namesIn() shouldContain CORRUPT
         }
+
+        listOf("a", "b").forEach { letter -> logging.logger(APP).info { letter.repeat(LONG_LINE) } }
+        logging.close()
+
+        files.namesIn() shouldContain CORRUPT
     }
 
     test("fails a batch when the log cannot be closed for a rotation") {
-        runTest {
-            val disk = Disk()
-            val files = files(this, disk)
-            val logging = fileLogging(files, disk) { rotation { zone = TimeZone.UTC } }
-            logging.logger(APP).info { "monday" }
-            logging.flush()
+        val disk = Disk()
+        val files = files(this, disk)
+        val logging = fileLogging(files, disk) { rotation { zone = TimeZone.UTC } }
+        logging.logger(APP).info { "monday" }
+        logging.flush()
 
-            disk.faults.isCloseFailing = true
-            disk.clock.advanceBy(1.days)
-            logging.logger(APP).info { "tuesday" }
-            logging.flush()
-            disk.faults.isCloseFailing = false
-            logging.close()
+        disk.faults.isCloseFailing = true
+        disk.clock.advanceBy(1.days)
+        logging.logger(APP).info { "tuesday" }
+        logging.flush()
+        disk.faults.isCloseFailing = false
+        logging.close()
 
-            logging.recorded.messages.joinToString() shouldContain FAILED
-        }
+        logging.recorded.messages.joinToString() shouldContain FAILED
     }
 
     test("leaves a root and a corrupt archive unchecked") {
-        runTest {
-            val disk = Disk()
-            val files = files(this, disk)
-            disk.memory.put(path = "app/$CORRUPT", text = "not gzip")
-            disk.memory.put(path = "app/app.2026-11-10.1.log.chain", text = "")
+        val disk = Disk()
+        val files = files(this, disk)
+        disk.memory.put(path = "app/$CORRUPT", text = "not gzip")
+        disk.memory.put(path = "app/app.2026-11-10.1.log.chain", text = "")
 
-            val root = files.verifyLog(path = Path.root(LOGS), crypto = CRYPTO, key = chainKey())
-            val corrupt = files.verifyLog(path = archive(CORRUPT), crypto = CRYPTO, key = chainKey())
+        val root = files.verifyLog(path = Path.root(LOGS), crypto = CRYPTO, key = chainKey())
+        val corrupt = files.verifyLog(path = archive(CORRUPT), crypto = CRYPTO, key = chainKey())
 
-            root.shouldBeInstanceOf<LogVerification.Unchecked>()
-            corrupt.shouldBeInstanceOf<LogVerification.Unchecked>()
-        }
+        root.shouldBeInstanceOf<LogVerification.Unchecked>()
+        corrupt.shouldBeInstanceOf<LogVerification.Unchecked>()
     }
 })

@@ -27,8 +27,10 @@ import com.davils.kheck.core.statistics.SinkStatistics
 import com.davils.kheck.testing.RecordingDiagnostics
 import com.davils.knot.environment.environment
 import com.davils.kore.testing.TestClock
+import io.kotest.core.test.TestScope
+import io.kotest.engine.coroutines.backgroundScope
+import io.kotest.engine.coroutines.testScheduler
 import kotlinx.coroutines.test.StandardTestDispatcher
-import kotlinx.coroutines.test.TestScope
 import kotlinx.datetime.TimeZone
 import kotlin.time.Instant
 

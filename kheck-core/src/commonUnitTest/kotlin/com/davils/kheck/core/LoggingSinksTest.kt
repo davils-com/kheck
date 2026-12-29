@@ -33,55 +33,52 @@ import com.davils.kore.kheck.LogLevel
 import com.davils.kore.kheck.info
 import com.davils.kore.kheck.record.LogEvent
 import io.kotest.core.spec.style.FunSpec
+import io.kotest.engine.coroutines.backgroundScope
+import io.kotest.engine.coroutines.testScheduler
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldContain
 import kotlinx.coroutines.test.StandardTestDispatcher
-import kotlinx.coroutines.test.runTest
 import kotlin.time.Duration.Companion.seconds
 
 private const val RECORDS: Int = 3
 
 class LoggingSinksTest : FunSpec({
+    coroutineTestScope = true
+
     context("custom sinks") {
         test("closes a sink that keeps the default lifecycle") {
-            runTest {
-                val sink = MinimalSink()
-                val logging = testLogging { sink("minimal", sink) }
+            val sink = MinimalSink()
+            val logging = testLogging { sink("minimal", sink) }
 
-                logging.logger(SERVICE).info { "written" }
-                logging.close()
+            logging.logger(SERVICE).info { "written" }
+            logging.close()
 
-                sink.written shouldBe listOf("written")
-            }
+            sink.written shouldBe listOf("written")
         }
 
         test("writes nothing for a batch of records it cannot encode") {
-            runTest {
-                val sink = CapturingSink()
-                val logging = testLogging { sink("custom", sink) { format = BrokenFormat } }
+            val sink = CapturingSink()
+            val logging = testLogging { sink("custom", sink) { format = BrokenFormat } }
 
-                logging.logger(SERVICE).info { BrokenFormat.BROKEN }
-                logging.flush()
+            logging.logger(SERVICE).info { BrokenFormat.BROKEN }
+            logging.flush()
 
-                sink.history.none { call -> call is SinkCall.Write } shouldBe true
-            }
+            sink.history.none { call -> call is SinkCall.Write } shouldBe true
         }
 
         test("drops a record when a blocked queue stays full") {
-            runTest {
-                val logging = testLogging {
-                    sink("slow", SlowSink()) {
-                        capacity = 1
-                        maxBatch = 1
-                        overflow = LogOverflow.Block(1.seconds)
-                    }
+            val logging = testLogging {
+                sink("slow", SlowSink()) {
+                    capacity = 1
+                    maxBatch = 1
+                    overflow = LogOverflow.Block(1.seconds)
                 }
-
-                repeat(RECORDS) { logging.logger(SERVICE).info { "record" } }
-                logging.flush()
-
-                logging.sinkStatistics("slow").dropped shouldBe 1L
             }
+
+            repeat(RECORDS) { logging.logger(SERVICE).info { "record" } }
+            logging.flush()
+
+            logging.sinkStatistics("slow").dropped shouldBe 1L
         }
 
         test("describes its configuration") {
@@ -93,41 +90,35 @@ class LoggingSinksTest : FunSpec({
 
     context("bridges") {
         test("skips an event emitted below the threshold") {
-            runTest {
-                val sink = CapturingSink()
-                val logging = testLogging { capture(sink) }
+            val sink = CapturingSink()
+            val logging = testLogging { capture(sink) }
 
-                logging.logger(SERVICE).emit(LogLevel.Debug, LogEvent("hidden"))
-                logging.logger(SERVICE).emit(LogLevel.Info, LogEvent("shown"))
-                logging.flush()
+            logging.logger(SERVICE).emit(LogLevel.Debug, LogEvent("hidden"))
+            logging.logger(SERVICE).emit(LogLevel.Info, LogEvent("shown"))
+            logging.flush()
 
-                sink.messages shouldBe listOf("shown")
-            }
+            sink.messages shouldBe listOf("shown")
         }
     }
 
     context("testing helpers") {
         test("clears captured lines and builds records with causes") {
-            runTest {
-                val sink = CapturingSink()
-                val logging = testLogging { capture(sink) }
-                logging.logger(SERVICE).info { "first" }
-                logging.flush()
+            val sink = CapturingSink()
+            val logging = testLogging { capture(sink) }
+            logging.logger(SERVICE).info { "first" }
+            logging.flush()
 
-                sink.clear()
+            sink.clear()
 
-                sink.lines shouldBe emptyList()
-                logRecord { cause = IllegalStateException("boom") }.cause?.message shouldBe "boom"
-            }
+            sink.lines shouldBe emptyList()
+            logRecord { cause = IllegalStateException("boom") }.cause?.message shouldBe "boom"
         }
 
         test("starts logging without a configuration block") {
-            runTest {
-                val logging = logging(backgroundScope, StandardTestDispatcher(testScheduler))
+            val logging = logging(backgroundScope, StandardTestDispatcher(testScheduler))
 
-                logging.configuration.sinks shouldBe emptyMap()
-                logging.close()
-            }
+            logging.configuration.sinks shouldBe emptyMap()
+            logging.close()
         }
     }
 })

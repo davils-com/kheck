@@ -41,11 +41,12 @@ import com.davils.kore.kheck.record.LogValue
 import com.davils.krypt.core.algorithm.MacAlgorithm
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.style.FunSpec
+import io.kotest.engine.coroutines.backgroundScope
+import io.kotest.engine.coroutines.testScheduler
 import io.kotest.matchers.collections.shouldContainAll
 import io.kotest.matchers.nulls.shouldNotBeNull
 import io.kotest.matchers.shouldBe
 import kotlinx.coroutines.test.StandardTestDispatcher
-import kotlinx.coroutines.test.runTest
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 
@@ -57,87 +58,83 @@ private const val WAIT_MS: Int = 100
 private const val CONSOLE: String = "console"
 
 class SettingsApplicationTest : FunSpec({
+    coroutineTestScope = true
+
     test("lays every section of a file over the logging") {
-        runTest {
-            val store = storeOf(this, storageOf(FULL))
-            val settings = store.openOrThrow(loggingConfiguration).value.value
-            val files = filesOf(this)
+        val store = storeOf(this, storageOf(FULL))
+        val settings = store.openOrThrow(loggingConfiguration).value.value
+        val files = filesOf(this)
 
-            val logging = logging(backgroundScope, StandardTestDispatcher(testScheduler)) {
-                diagnostics = RecordingDiagnostics()
-                settings(settings = settings, files = files)
-            }
-            val configuration = logging.configuration
-
-            configuration.level shouldBe LogLevel.Info
-            val logger = configuration.loggers.getValue("com.example.inventory")
-            logger.level shouldBe LogLevel.Debug
-            logger.isAdditive shouldBe false
-            logger.isCallerIncluded shouldBe true
-            logger.sinks shouldBe setOf("audit")
-            configuration.masking.keys shouldContainAll listOf("password", "token")
-            configuration.masking.rules shouldContainAll MaskingRules.PERSONAL_DATA
-            configuration.masking.hashKey.shouldNotBeNull()
-            configuration.sampling.rate shouldBe HALF
-            configuration.sampling.limit?.key shouldBe RateLimitKey.PerLogger
-            configuration.intake.capacity shouldBe INTAKE
-            configuration.intake.overflow shouldBe LogOverflow.DropNewest
-            configuration.enrichment["service"] shouldBe LogValue.Text("inventory")
-            val audit = configuration.sinks.getValue("audit").options
-            audit.isExclusive shouldBe true
-            audit.markers shouldBe setOf(LogMarker.AUDIT)
-            audit.fallback shouldBe CONSOLE
-            audit.capacity shouldBe CAPACITY
-            audit.maxBatch shouldBe BATCH
-            audit.overflow shouldBe LogOverflow.Block(WAIT_MS.milliseconds)
-            audit.integrity?.algorithm shouldBe MacAlgorithm.HmacSha512
-            val console = configuration.sinks.getValue(CONSOLE)
-            console.options.level shouldBe LogLevel.Warn
-            logging.close(1.seconds)
-            store.close()
+        val logging = logging(backgroundScope, StandardTestDispatcher(testScheduler)) {
+            diagnostics = RecordingDiagnostics()
+            settings(settings = settings, files = files)
         }
+        val configuration = logging.configuration
+
+        configuration.level shouldBe LogLevel.Info
+        val logger = configuration.loggers.getValue("com.example.inventory")
+        logger.level shouldBe LogLevel.Debug
+        logger.isAdditive shouldBe false
+        logger.isCallerIncluded shouldBe true
+        logger.sinks shouldBe setOf("audit")
+        configuration.masking.keys shouldContainAll listOf("password", "token")
+        configuration.masking.rules shouldContainAll MaskingRules.PERSONAL_DATA
+        configuration.masking.hashKey.shouldNotBeNull()
+        configuration.sampling.rate shouldBe HALF
+        configuration.sampling.limit?.key shouldBe RateLimitKey.PerLogger
+        configuration.intake.capacity shouldBe INTAKE
+        configuration.intake.overflow shouldBe LogOverflow.DropNewest
+        configuration.enrichment["service"] shouldBe LogValue.Text("inventory")
+        val audit = configuration.sinks.getValue("audit").options
+        audit.isExclusive shouldBe true
+        audit.markers shouldBe setOf(LogMarker.AUDIT)
+        audit.fallback shouldBe CONSOLE
+        audit.capacity shouldBe CAPACITY
+        audit.maxBatch shouldBe BATCH
+        audit.overflow shouldBe LogOverflow.Block(WAIT_MS.milliseconds)
+        audit.integrity?.algorithm shouldBe MacAlgorithm.HmacSha512
+        val console = configuration.sinks.getValue(CONSOLE)
+        console.options.level shouldBe LogLevel.Warn
+        logging.close(1.seconds)
+        store.close()
     }
 
     test("needs a file system for a file sink") {
-        runTest {
-            val store = storeOf(this, storageOf(FULL))
-            val settings = store.openOrThrow(loggingConfiguration).value.value
+        val store = storeOf(this, storageOf(FULL))
+        val settings = store.openOrThrow(loggingConfiguration).value.value
 
-            shouldThrow<IllegalArgumentException> {
-                logging(backgroundScope, StandardTestDispatcher(testScheduler)) { settings(settings) }
-            }
-            store.close()
+        shouldThrow<IllegalArgumentException> {
+            logging(backgroundScope, StandardTestDispatcher(testScheduler)) { settings(settings) }
         }
+        store.close()
     }
 
     test("leaves every value the file does not set to the code") {
-        runTest {
-            val files = filesOf(this)
-            val settings = LoggingSettings(
-                loggers = mapOf("app" to LoggerSettings()),
-                masking = MaskingSettings(),
-                sampling = SamplingSettings(),
-                intake = IntakeSettings(),
-                enrichment = EnrichmentSettings(),
-                sinks = mapOf(
-                    CONSOLE to ConsoleSinkSettings(format = FormatSettings()),
-                    "json" to ConsoleSinkSettings(format = FormatSettings(type = FormatType.Json)),
-                    "file" to FileSinkSettings(path = "logs://app.log"),
-                ),
-            )
+        val files = filesOf(this)
+        val settings = LoggingSettings(
+            loggers = mapOf("app" to LoggerSettings()),
+            masking = MaskingSettings(),
+            sampling = SamplingSettings(),
+            intake = IntakeSettings(),
+            enrichment = EnrichmentSettings(),
+            sinks = mapOf(
+                CONSOLE to ConsoleSinkSettings(format = FormatSettings()),
+                "json" to ConsoleSinkSettings(format = FormatSettings(type = FormatType.Json)),
+                "file" to FileSinkSettings(path = "logs://app.log"),
+            ),
+        )
 
-            val logging = logging(backgroundScope, StandardTestDispatcher(testScheduler)) {
-                diagnostics = RecordingDiagnostics()
-                settings(settings = settings, files = files)
-            }
-
-            logging.configuration.level shouldBe LogLevel.Info
-            logging.configuration.loggers
-                .getValue("app")
-                .isAdditive shouldBe true
-            logging.configuration.sampling.rate shouldBe 1.0
-            logging.configuration.sinks.keys shouldBe setOf(CONSOLE, "json", "file")
-            logging.close(1.seconds)
+        val logging = logging(backgroundScope, StandardTestDispatcher(testScheduler)) {
+            diagnostics = RecordingDiagnostics()
+            settings(settings = settings, files = files)
         }
+
+        logging.configuration.level shouldBe LogLevel.Info
+        logging.configuration.loggers
+            .getValue("app")
+            .isAdditive shouldBe true
+        logging.configuration.sampling.rate shouldBe 1.0
+        logging.configuration.sinks.keys shouldBe setOf(CONSOLE, "json", "file")
+        logging.close(1.seconds)
     }
 })

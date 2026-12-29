@@ -38,13 +38,14 @@ import com.davils.kore.kheck.LogLevel
 import com.davils.kore.kheck.info
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.style.FunSpec
+import io.kotest.engine.coroutines.backgroundScope
+import io.kotest.engine.coroutines.testScheduler
 import io.kotest.matchers.collections.shouldContain
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldContain
 import io.kotest.matchers.types.shouldBeInstanceOf
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.test.StandardTestDispatcher
-import kotlinx.coroutines.test.runTest
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -56,125 +57,113 @@ private const val RAISED_CAPACITY: Int = 8_192
 private val SETTLE: Duration = 1.milliseconds
 
 class FollowedLoggingTest : FunSpec({
+    coroutineTestScope = true
+
     test("starts from the file and writes to a file sink of katalog") {
-        runTest {
-            val provider = memoryProvider()
-            val files = filesOf(this, provider)
-            val storage = storageOf(linesOf("sinks:", "  file:", "    type: file", "    path: logs://app.log"))
-            val followed = storeOf(this, storage).logging(
-                scope = backgroundScope,
-                dispatcher = StandardTestDispatcher(testScheduler),
-                files = files,
-            ) { diagnostics = RecordingDiagnostics() }
+        val provider = memoryProvider()
+        val files = filesOf(this, provider)
+        val storage = storageOf(linesOf("sinks:", "  file:", "    type: file", "    path: logs://app.log"))
+        val followed = storeOf(this, storage).logging(
+            scope = backgroundScope,
+            dispatcher = StandardTestDispatcher(testScheduler),
+            files = files,
+        ) { diagnostics = RecordingDiagnostics() }
 
-            followed.logging.logger(APP).info { "written" }
-            followed.close().shouldBeInstanceOf<Closure.Completed>()
+        followed.logging.logger(APP).info { "written" }
+        followed.close().shouldBeInstanceOf<Closure.Completed>()
 
-            provider.textOf("app.log")?.endsWith("written\n") shouldBe true
-        }
+        provider.textOf("app.log")?.endsWith("written\n") shouldBe true
     }
 
     test("applies every change of the file and keeps the logging when a change is refused") {
-        runTest {
-            val capture = CapturingSink()
-            val diagnostics = RecordingDiagnostics()
-            val followed = storeOf(this, storageOf(linesOf(INFO))).logging(
-                scope = backgroundScope,
-                dispatcher = StandardTestDispatcher(testScheduler),
-            ) {
-                this.diagnostics = diagnostics
-                sink(CAPTURE, capture)
-            }
-            val logging = followed.logging
-
-            val applied = followed.config.update { settings -> settings.with(level = LogLevel.Debug) }
-            applied.shouldBeInstanceOf<ConfigResult.Applied>()
-            delay(SETTLE)
-            logging.configuration.level shouldBe LogLevel.Debug
-
-            followed.config.update { settings -> settings.with(sampling = SamplingSettings(rate = 0.5)) }
-            followed.config.update { settings -> settings.with(level = LogLevel.Warn) }
-            delay(SETTLE)
-
-            logging.configuration.level shouldBe LogLevel.Warn
-            followed.close()
+        val capture = CapturingSink()
+        val diagnostics = RecordingDiagnostics()
+        val followed = storeOf(this, storageOf(linesOf(INFO))).logging(
+            scope = backgroundScope,
+            dispatcher = StandardTestDispatcher(testScheduler),
+        ) {
+            this.diagnostics = diagnostics
+            sink(CAPTURE, capture)
         }
+        val logging = followed.logging
+
+        val applied = followed.config.update { settings -> settings.with(level = LogLevel.Debug) }
+        applied.shouldBeInstanceOf<ConfigResult.Applied>()
+        delay(SETTLE)
+        logging.configuration.level shouldBe LogLevel.Debug
+
+        followed.config.update { settings -> settings.with(sampling = SamplingSettings(rate = 0.5)) }
+        followed.config.update { settings -> settings.with(level = LogLevel.Warn) }
+        delay(SETTLE)
+
+        logging.configuration.level shouldBe LogLevel.Warn
+        followed.close()
     }
 
     test("reports a change the logging refuses and keeps the running logging") {
-        runTest {
-            val diagnostics = RecordingDiagnostics()
-            val followed = storeOf(this, storageOf(linesOf(INFO))).logging(
-                scope = backgroundScope,
-                dispatcher = StandardTestDispatcher(testScheduler),
-            ) { this.diagnostics = diagnostics }
+        val diagnostics = RecordingDiagnostics()
+        val followed = storeOf(this, storageOf(linesOf(INFO))).logging(
+            scope = backgroundScope,
+            dispatcher = StandardTestDispatcher(testScheduler),
+        ) { this.diagnostics = diagnostics }
 
-            followed.config.update { settings ->
-                settings.with(level = LogLevel.Error, sinks = mapOf("bad" to badConsole()))
-            }
-            delay(SETTLE)
-
-            followed.logging.configuration.level shouldBe LogLevel.Info
-            diagnostics.messages.joinToString() shouldContain "rejected the logging settings"
-            followed.close()
+        followed.config.update { settings ->
+            settings.with(level = LogLevel.Error, sinks = mapOf("bad" to badConsole()))
         }
+        delay(SETTLE)
+
+        followed.logging.configuration.level shouldBe LogLevel.Info
+        diagnostics.messages.joinToString() shouldContain "rejected the logging settings"
+        followed.close()
     }
 
     test("reports a change it cannot apply and keeps the running logging") {
-        runTest {
-            val diagnostics = RecordingDiagnostics()
-            val followed = storeOf(this, storageOf(linesOf(INFO))).logging(
-                scope = backgroundScope,
-                dispatcher = StandardTestDispatcher(testScheduler),
-            ) { this.diagnostics = diagnostics }
+        val diagnostics = RecordingDiagnostics()
+        val followed = storeOf(this, storageOf(linesOf(INFO))).logging(
+            scope = backgroundScope,
+            dispatcher = StandardTestDispatcher(testScheduler),
+        ) { this.diagnostics = diagnostics }
 
-            followed.config.update { settings ->
-                settings.with(sinks = mapOf("file" to FileSinkSettings(path = "logs://app.log")))
-            }
-            delay(SETTLE)
-
-            diagnostics.messages.joinToString() shouldContain "could not apply the logging settings"
-            followed.close()
+        followed.config.update { settings ->
+            settings.with(sinks = mapOf("file" to FileSinkSettings(path = "logs://app.log")))
         }
+        delay(SETTLE)
+
+        diagnostics.messages.joinToString() shouldContain "could not apply the logging settings"
+        followed.close()
     }
 
     test("holds a change of the intake back until a restart") {
-        runTest {
-            val followed = storeOf(this, storageOf(linesOf("intake:", "  capacity: $CAPACITY"))).logging(
-                scope = backgroundScope,
-                dispatcher = StandardTestDispatcher(testScheduler),
-            ) { diagnostics = RecordingDiagnostics() }
+        val followed = storeOf(this, storageOf(linesOf("intake:", "  capacity: $CAPACITY"))).logging(
+            scope = backgroundScope,
+            dispatcher = StandardTestDispatcher(testScheduler),
+        ) { diagnostics = RecordingDiagnostics() }
 
-            followed.config.update { settings -> settings.with(intake = IntakeSettings(capacity = RAISED_CAPACITY)) }
-            delay(SETTLE)
+        followed.config.update { settings -> settings.with(intake = IntakeSettings(capacity = RAISED_CAPACITY)) }
+        delay(SETTLE)
 
-            followed.logging.configuration.intake.capacity shouldBe CAPACITY
-            val pending = followed.config.pendingRestart.value
-            pending.map { pointer -> pointer.toString() } shouldContain "/intake"
-            followed.close()
-        }
+        followed.logging.configuration.intake.capacity shouldBe CAPACITY
+        val pending = followed.config.pendingRestart.value
+        pending.map { pointer -> pointer.toString() } shouldContain "/intake"
+        followed.close()
     }
 
     test("refuses to start from settings the logging refuses") {
-        runTest {
-            val store = storeOf(this, storageOf(linesOf("intake:", "  capacity: 0")))
+        val store = storeOf(this, storageOf(linesOf("intake:", "  capacity: 0")))
 
-            shouldThrow<ValidationException> {
-                store.logging(scope = backgroundScope, dispatcher = StandardTestDispatcher(testScheduler)) {
-                    diagnostics = RecordingDiagnostics()
-                }
+        shouldThrow<ValidationException> {
+            store.logging(scope = backgroundScope, dispatcher = StandardTestDispatcher(testScheduler)) {
+                diagnostics = RecordingDiagnostics()
             }
-            store.configs shouldBe emptyList()
         }
+        store.configs shouldBe emptyList()
     }
 
     test("refuses to start from a file it cannot read") {
-        runTest {
-            val store = storeOf(this, storageOf(linesOf("level: loud")))
+        val store = storeOf(this, storageOf(linesOf("level: loud")))
 
-            shouldThrow<ConfigOpenException> {
-                store.logging(scope = backgroundScope, dispatcher = StandardTestDispatcher(testScheduler))
-            }
+        shouldThrow<ConfigOpenException> {
+            store.logging(scope = backgroundScope, dispatcher = StandardTestDispatcher(testScheduler))
         }
     }
 })
